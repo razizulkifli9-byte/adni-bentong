@@ -231,60 +231,61 @@
     cursor: pointer;
   }
 
-  .adni-portal-nav {
-    background: #ffffff;
-    border-bottom: 2px solid #cbd5e1;
-    padding: 8px 14px;
-    box-shadow: 0 2px 8px rgba(15, 61, 62, 0.06);
-  }
-  .adni-portal-nav-inner {
-    max-width: 1420px;
-    margin: 0 auto;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 7px;
-    justify-content: center;
-    align-items: center;
-  }
-  .adni-nav-link {
-    text-decoration: none;
-    border: 1.5px solid #cbd5e1;
-    background: #f8fafc;
-    color: #0f3d3e;
-    padding: 6px 13px;
-    border-radius: 9px;
-    font-weight: 700;
-    font-size: 0.82rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    transition: all 0.15s ease;
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-  }
-  .adni-nav-link:hover {
-    background: #e2e8f0;
-  }
-  .adni-nav-link.adni-active {
-    background: #0f3d3e;
-    color: #ffffff;
-    border-color: #0f3d3e;
-  }
-  @media print {
-    .adni-portal-nav { display: none !important; }
-  }
+ .adni-portal-nav {
+ background: #ffffff;
+ border-bottom: 2px solid #cbd5e1;
+ padding: 8px 14px;
+ box-shadow: 0 2px 8px rgba(15, 61, 62, 0.06);
+ }
+ .adni-portal-nav-inner {
+ max-width: 1420px;
+ margin: 0 auto;
+ display: flex;
+ flex-wrap: wrap;
+ gap: 7px;
+ justify-content: center;
+ align-items: center;
+ }
+ .adni-nav-link {
+ text-decoration: none;
+ border: 1.5px solid #cbd5e1;
+ background: #f8fafc;
+ color: #0f3d3e;
+ padding: 6px 13px;
+ border-radius: 9px;
+ font-weight: 700;
+ font-size: 0.82rem;
+ display: inline-flex;
+ align-items: center;
+ gap: 5px;
+ transition: all 0.15s ease;
+ font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+ }
+ .adni-nav-link:hover {
+ background: #e2e8f0;
+ }
+ .adni-nav-link.adni-active {
+ background: #0f3d3e;
+ color: #ffffff;
+ border-color: #0f3d3e;
+ }
+ @media print {
+ .adni-portal-nav { display: none !important; }
+ }
 </style>
 </head>
 <body>
 <nav class="adni-portal-nav no-print" aria-label="Navigasi Portal ADNI">
-  <div class="adni-portal-nav-inner">
-    <a href="index.html" class="adni-nav-link">🏠 Portal Utama</a>
-    <a href="index.html?tab=esijil" class="adni-nav-link">🏆 e-Sijil (SK@S)</a>
-    <a href="dashboard.html" class="adni-nav-link">🚀 Dashboard PPD Bentong</a>
-    <a href="takwim.html" class="adni-nav-link">📅 Takwim ADNI 2027</a>
-    <a href="almaksurat.html" class="adni-nav-link adni-active">📿 Al-Ma'thurat Digital</a>
-  </div>
+ <div class="adni-portal-nav-inner">
+ <a href="index.html" class="adni-nav-link">🏠 Portal Utama</a>
+ <a href="index.html?tab=esijil" class="adni-nav-link">🏆 e-Sijil (SK@S)</a>
+ <a href="dashboard.html" class="adni-nav-link">🚀 Dashboard PPD Bentong</a>
+ <a href="takwim.html" class="adni-nav-link">📅 Takwim ADNI 2027</a>
+ <a href="almaksurat.html" class="adni-nav-link adni-active">📿 Al-Ma'thurat Digital</a>
+ <a href="https://online.anyflip.com/zqaht/ufng/mobile/index.html#isOldNeat" target="_blank" rel="noopener" class="adni-nav-link">📖 Surah Al-Kahfi (1–10)</a>
+ <a href="https://online.anyflip.com/wcrlv/ssvh/mobile/index.html" target="_blank" rel="noopener" class="adni-nav-link">🤲 Surah Yasin &amp; Tahlil</a>
+ </div>
 </nav>
-
 
 <nav class="top-nav">
   <div class="nav-inner">
@@ -302,7 +303,7 @@
         <button class="tasbih-reset" onclick="resetTasbih()" title="Set Semula">↺</button>
       </div>
       <select id="jumpMenu" class="jump-select" onchange="jumpToSection(this.value)"></select>
-      <a href="index.html" class="btn-back">🏠 Portal Utama</a>
+      <a href="index.html" class="btn-back">🏠 Portal Gerbang</a>
     </div>
   </div>
 </nav>
