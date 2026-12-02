@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Gerbang Pelaporan & e-Sijil ADNI | UPI PPD Bentong</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0f3d3e;
+            --primary-dark: #09292a;
+            --gold: #d97706;
+            --gold-dark: #b45309;
+            --bg: #f1f5f9;
+            --text: #1e293b;
+            --muted: #64748b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { background: var(--bg); color: var(--text); line-height: 1.6; }
+
+        /* HEADER */
+        .header {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            color: white;
+            padding: 1.85rem 1.25rem;
+            text-align: center;
+            border-bottom: 5px solid var(--gold);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+        }
+        .header-crest {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 64px;
+            height: 64px;
+            background: white;
+            border-radius: 50%;
+            border: 3px solid var(--gold);
+            margin-bottom: 0.65rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            font-weight: 800;
+            color: var(--primary);
+            font-size: 0.72rem;
+            line-height: 1.1;
+            text-align: center;
+        }
+        .badge-unit {
+            display: inline-block;
+            background: rgba(217, 119, 6, 0.22);
+            border: 1px solid var(--gold);
+            color: #fde68a;
+            padding: 0.35rem 1rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.55rem;
+        }
+        .header h1 { font-size: 1.7rem; font-weight: 800; margin-bottom: 0.35rem; }
+        .header p { color: #cbd5e1; font-size: 0.92rem; max-width: 740px; margin: 0 auto; }
+
+        /* TAB NAVIGATION BAR */
+        .tab-bar {
+            background: white;
+            border-bottom: 1px solid #cbd5e1;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .tab-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            padding: 0.65rem 1.25rem;
+            justify-content: center;
+        }
+        .tab-btn {
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafc;
+            color: var(--primary);
+            padding: 0.65rem 1.25rem;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+        .tab-btn:hover { background: #e2e8f0; }
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        .tab-btn.active-gold {
+            background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 100%);
+            color: white;
+            border-color: var(--gold-dark);
+            box-shadow: 0 3px 10px rgba(217, 119, 6, 0.28);
+        }
+
+        .container { max-width: 1120px; margin: 1.75rem auto; padding: 0 1.25rem; }
+        .section-view { display: none; }
+        .section-view.active { display: block; }
+
+        /* URGENT SK@S BANNER */
+        .urgent-banner {
+            background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%);
+            border: 2px solid var(--gold);
+            border-left: 8px solid var(--gold);
+            border-radius: 14px;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 1.75rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.12);
+        }
+        .urgent-text h2 { color: #92400e; font-size: 1.08rem; font-weight: 800; margin-bottom: 0.2rem; }
+        .urgent-text p { color: #78350f; font-size: 0.88rem; }
+        .btn-urgent {
+            background: var(--gold);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.35rem;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(217, 119, 6, 0.3);
+        }
+        .btn-urgent:hover { background: var(--gold-dark); }
+
+        /* CARDS GRID */
+        .grid-main {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+            gap: 1.4rem;
+            margin-bottom: 1.75rem;
+        }
+        .card {
+            background: white;
+            border-radius: 16px;
+            padding: 1.55rem;
+            box-shadow: 0 4px 15px rgba(15, 61, 62, 0.06);
+            border: 1px solid #e2e8f0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .card.highlight-esijil {
+            border: 2px solid var(--gold);
+            background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
+        }
+        .card-tag {
+            font-size: 0.74rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 0.25rem 0.7rem;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 0.75rem;
+            width: fit-content;
+        }
+        .tag-kpm { background: #dbeafe; color: #1e40af; }
+        .tag-ppd { background: #d1fae5; color: #065f46; }
+        .tag-sijil { background: #fef3c7; color: #92400e; }
+        .card h3 { font-size: 1.18rem; color: var(--primary); margin-bottom: 0.45rem; font-weight: 800; }
+        .card p { font-size: 0.9rem; color: var(--muted); margin-bottom: 1.2rem; }
+        .btn-group { display: flex; flex-direction: column; gap: 0.6rem; }
+        .btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            text-decoration: none;
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-secondary { background: #f1f5f9; color: var(--primary); border: 1px solid #cbd5e1; }
+        .btn-gold { background: var(--gold); color: white; }
+
+        .help-box {
+            background: white;
+            border-radius: 14px;
+            padding: 1.35rem;
+            border: 1px solid #cbd5e1;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+        .btn-wa {
+            background: #16a34a;
+            color: white;
+            text-decoration: none;
+            padding: 0.65rem 1.2rem;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        /* =========================================
+           e-SIJIL CONTROL PANEL & A4 CERTIFICATE
+           ========================================= */
+        .panel {
+            background: white;
+            border-radius: 14px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            border: 1px solid #cbd5e1;
+            margin-bottom: 1.5rem;
+        }
+        .panel h2 { color: var(--primary); font-size: 1.2rem; margin-bottom: 0.35rem; }
+        .panel p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.15rem; }
+
+        .search-grid {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        @media (max-width: 700px) {
+            .search-grid { grid-template-columns: 1fr; }
+        }
+        select, input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #0f172a;
+            background: #f8fafc;
+        }
+        select:focus, input:focus { outline: none; border-color: var(--primary); background: white; }
+
+        .action-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 0.75rem;
+            border-top: 1px solid #e2e8f0;
+        }
+        .btn-print {
+            background: linear-gradient(135deg, #b45309 0%, #d97706 100%);
+            color: white;
+            border: none;
+            padding: 0.85rem 1.6rem;
+            border-radius: 10px;
+            font-size: 0.96rem;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3);
+        }
+        .status-badge {
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 0.45rem 0.9rem;
+            border-radius: 8px;
+            background: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+        }
+
+        /* A4 PORTRAIT CERTIFICATE */
+        .cert-wrapper {
+            display: flex;
+            justify-content: center;
+            overflow-x: auto;
+            padding-bottom: 2rem;
+        }
+        .certificate {
+            width: 210mm;
+            min-height: 296mm;
+            background: #ffffff;
+            position: relative;
+            padding: 13mm;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .cert-border-outer {
+            border: 4px solid #0f3d3e;
+            height: 100%;
+            min-height: 270mm;
+            padding: 4mm;
+            display: flex;
+            flex-direction: column;
+        }
+        .cert-border-inner {
+            border: 2px solid #d97706;
+            height: 100%;
+            min-height: 258mm;
+            padding: 10mm 14mm;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            text-align: center;
+            background-image: radial-gradient(rgba(217, 119, 6, 0.05) 1px, transparent 1px);
+            background-size: 16px 16px;
+        }
+        .corner {
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border: 4px solid #0f3d3e;
+        }
+        .c-tl { top: -2px; left: -2px; border-right: none; border-bottom: none; }
+        .c-tr { top: -2px; right: -2px; border-left: none; border-bottom: none; }
+        .c-bl { bottom: -2px; left: -2px; border-right: none; border-top: none; }
+        .c-br { bottom: -2px; right: -2px; border-left: none; border-top: none; }
+
+        .cert-header { margin-top: 1mm; }
+        .cert-emblem {
+            width: 74px;
+            height: 74px;
+            margin: 0 auto 3mm auto;
+            border-radius: 50%;
+            border: 2.5px solid #d97706;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(15, 61, 62, 0.12);
+        }
+        .kpm-title {
+            font-size: 11pt;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            color: #0f3d3e;
+            text-transform: uppercase;
+        }
+        .ppd-title {
+            font-size: 13pt;
+            font-weight: 800;
+            color: #b45309;
+            margin-top: 2px;
+            letter-spacing: 0.04em;
+        }
+        .divider-gold {
+            width: 110px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #d97706, transparent);
+            margin: 10px auto;
+        }
+        .cert-main-title {
+            font-family: 'Cinzel', serif;
+            font-size: 26pt;
+            font-weight: 800;
+            color: #0f3d3e;
+            letter-spacing: 0.06em;
+            margin-top: 4mm;
+            line-height: 1.2;
+        }
+        .cert-sub-title {
+            font-size: 12pt;
+            font-weight: 700;
+            color: #b45309;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-top: 2mm;
+        }
+
+        .cert-body { margin: 5mm 0; }
+        .cert-intro {
+            font-size: 11.5pt;
+            color: #334155;
+            margin-bottom: 4mm;
+        }
+        .school-name-box {
+            background: #f8fafc;
+            border-top: 2px solid #cbd5e1;
+            border-bottom: 2px solid #cbd5e1;
+            padding: 5mm 4mm;
+            margin: 3mm 0 5mm 0;
+        }
+        .school-name {
+            font-size: 17pt;
+            font-weight: 800;
+            color: #09292a;
+            text-transform: uppercase;
+            line-height: 1.3;
+        }
+        .school-code {
+            font-size: 10.5pt;
+            font-weight: 700;
+            color: #b45309;
+            margin-top: 2mm;
+            letter-spacing: 0.06em;
+        }
+        .cert-desc {
+            font-size: 11.2pt;
+            line-height: 1.75;
+            color: #1e293b;
+            max-width: 155mm;
+            margin: 0 auto;
+        }
+        .cert-program-highlight {
+            font-weight: 800;
+            color: #0f3d3e;
+        }
+        .cert-date-info {
+            margin-top: 5mm;
+            font-size: 10.5pt;
+            font-weight: 700;
+            color: #475569;
+        }
+
+        /* SINGLE OFFICIAL PPD SIGNATURE BLOCK */
+        .cert-footer {
+            margin-top: 4mm;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            text-align: center;
+        }
+        .sig-block-center {
+            width: 68%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .sig-img-wrap {
+            height: 24mm;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            margin-bottom: -2mm;
+        }
+        .sig-img {
+            max-height: 23mm;
+            max-width: 65mm;
+            object-fit: contain;
+            mix-blend-mode: multiply;
+        }
+        .sig-line {
+            width: 100%;
+            border-top: 1.5px solid #0f3d3e;
+            padding-top: 2.5mm;
+        }
+        .sig-name { font-size: 10.5pt; font-weight: 800; color: #0f3d3e; text-transform: uppercase; letter-spacing: 0.03em; }
+        .sig-role { font-size: 9.2pt; color: #334155; line-height: 1.4; margin-top: 1.5px; font-weight: 600; }
+
+        .cert-serial {
+            margin-top: 5mm;
+            padding-top: 3mm;
+            border-top: 1px dashed #cbd5e1;
+            font-size: 8.5pt;
+            color: #64748b;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            color: var(--muted);
+            font-size: 0.85rem;
+            margin-top: 1.5rem;
+        }
+
+        /* PRINT STYLES: Print ONLY the A4 Certificate cleanly */
+        @media print {
+            body { background: white; }
+            .header, .tab-bar, .panel, footer, .no-print { display: none !important; }
+            #viewPortal { display: none !important; }
+            #viewEsijil { display: block !important; }
+            .container { margin: 0; padding: 0; max-width: 100%; }
+            .cert-wrapper { padding: 0; overflow: visible; }
+            .certificate {
+                box-shadow: none;
+                width: 210mm;
+                height: 297mm;
+                padding: 10mm;
+                page-break-after: avoid;
+            }
+            @page {
+                size: A4 portrait;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header no-print">
+    <div>
+        <div class="header-crest">PPD<br>BENTONG<br><span style="color:#d97706;font-size:0.62rem;">KPM</span></div>
+    </div>
+    <div class="badge-unit">UNIT PENDIDIKAN ISLAM • SEKTOR PEMBELAJARAN • PPD BENTONG</div>
+    <h1>PORTAL GERBANG PELAPORAN & e-SIJIL ADNI</h1>
+    <p>Pusat Sehenti Pelaporan Program Adab dan Nilai (ADNI), Takwim & Semakan Rasmi e-Sijil Pencapaian Terbaik Sekolah (Dokumentasi SK@S)</p>
+</header>
+
+<nav class="tab-bar no-print">
+    <div class="tab-inner">
+        <button id="btnTabPortal" class="tab-btn active" onclick="switchTab('portal')">🏠 Portal Utama & Pelaporan</button>
+        <button id="btnTabEsijil" class="tab-btn" onclick="switchTab('esijil')">🏆 Semak & Muat Turun e-Sijil (SK@S)</button>
+        <a href="https://portal-gerbang-adni-bentong.netlify.app/takwim.html" target="_blank" class="tab-btn" style="text-decoration:none;">📅 Takwim ADNI 2027</a>
+        <a href="https://portal-gerbang-adni-bentong.netlify.app/almaksurat.html" target="_blank" class="tab-btn" style="text-decoration:none;">📿 Al-Ma'thurat Digital</a>
+    </div>
+</nav>
+
+<main class="container">
+
+    <!-- ==========================================
+         PAPARAN 1: PORTAL GERBANG UTAMA
+         ========================================== -->
+    <div id="viewPortal" class="section-view active no-print">
+        <section class="urgent-banner">
+            <div class="urgent-text">
+                <h2>🏆 HEBAHAN RASMI: e-SIJIL PENCAPAIAN TERBAIK ADNI (UNTUK MUAT NAIK SK@S)</h2>
+                <p>Semua sekolah yang telah melaksanakan dan melaporkan program ADNI boleh terus memuat turun & menyimpan PDF e-Sijil rasmi bertandatangan PPD Bentong sebelum tarikh tutup SK@S (4 Disember 2026).</p>
+            </div>
+            <button class="btn-urgent" onclick="switchTab('esijil')">📜 Buka e-Sijil Sekolah Sekarang →</button>
+        </section>
+
+        <div class="grid-main">
+            <div class="card highlight-esijil">
+                <div>
+                    <span class="card-tag tag-sijil">Penting • Evidens SK@S</span>
+                    <h3>e-Sijil Pencapaian Terbaik ADNI</h3>
+                    <p>Pilih nama sekolah anda, semak paparan Sijil Pengiktirafan rasmi bertandatangan Pegawai Pendidikan Daerah Bentong, dan simpan sebagai PDF untuk SK@S.</p>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-gold" onclick="switchTab('esijil')">🏆 Semak & Cetak e-Sijil Sekolah</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <span class="card-tag tag-kpm">Laluan 1 • Peringkat KPM</span>
+                    <h3>Portal Utama SPPADNI BPI KPM</h3>
+                    <p>Pautan rasmi Bahagian Pendidikan Islam (BPI), Kementerian Pendidikan Malaysia bagi pengisian pelaporan pelaksanaan program ADNI peringkat kebangsaan.</p>
+                </div>
+                <div class="btn-group">
+                    <a href="https://bpikpm.my.canva.site/utama-portal-sppadni-2025" target="_blank" class="btn btn-primary">🌐 Ke Portal SPPADNI BPI KPM</a>
+                </div>
+            </div>
+
+            <div class="card">
+                <div>
+                    <span class="card-tag tag-ppd">Laluan 2 • Peringkat PPD Bentong</span>
+                    <h3>Takwim 2027 & Al-Ma'thurat Digital</h3>
+                    <p>Rujukan jadual pelaksanaan program ADNI peringkat zon, daerah dan negeri secara langsung (Live Sync) serta modul bacaan Al-Ma'thurat digital.</p>
+                </div>
+                <div class="btn-group">
+                    <a href="https://portal-gerbang-adni-bentong.netlify.app/takwim.html" target="_blank" class="btn btn-primary">📅 Takwim Program ADNI 2027</a>
+                    <a href="https://portal-gerbang-adni-bentong.netlify.app/almaksurat.html" target="_blank" class="btn btn-secondary">📿 Bacaan Al-Ma'thurat Digital</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="help-box">
+            <div>
+                <strong style="color: var(--primary); font-size: 1rem;">Meja Bantuan Penyelaras ADNI Daerah Bentong</strong>
+                <p style="font-size: 0.88rem; color: var(--muted);">Sebarang pertanyaan berkaitan pelaporan, takwim, atau pembetulan ejaan nama sekolah pada e-Sijil SK@S, sila hubungi Pegawai Meja ADNI.</p>
+            </div>
+            <a href="https://wa.me/60199317825?text=Assalamualaikum%20Ustaz%20Razi,%20saya%20ingin%20bertanya%20berkaitan%20Portal%20/%20e-Sijil%20ADNI%20PPD%20Bentong." target="_blank" class="btn-wa">💬 WhatsApp Pegawai Meja (Ustaz Razi)</a>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         PAPARAN 2: SEMAKAN & CETAKAN e-SIJIL SK@S
+         ========================================== -->
+    <div id="viewEsijil" class="section-view">
+        <div class="panel no-print">
+            <h2>Semakan & Cetakan Rasmi e-Sijil Sekolah (Dokumentasi SK@S)</h2>
+            <p>Pilih nama sekolah anda di bawah, kemudian tekan butang <strong>Simpan PDF / Cetak e-Sijil (SK@S)</strong> (pilih <em>Save as PDF</em> pada pilihan pencetak).</p>
+
+            <div class="search-grid">
+                <select id="schoolSelect" onchange="updateCertificate()"></select>
+                <input type="text" id="searchInput" placeholder="Taip nama atau kod sekolah untuk carian pantas..." onkeyup="filterSchools()" autocomplete="off">
+            </div>
+
+            <div class="action-bar">
+                <span class="status-badge">✅ Sedia dimuat turun (Format A4 Rasmi SK@S)</span>
+                <button class="btn-print" onclick="window.print()">🖨️ Simpan PDF / Cetak e-Sijil (SK@S)</button>
+            </div>
+        </div>
+
+        <div class="cert-wrapper">
+            <div class="certificate" id="certArea">
+                <div class="cert-border-outer">
+                    <div class="cert-border-inner">
+                        <div class="corner c-tl"></div>
+                        <div class="corner c-tr"></div>
+                        <div class="corner c-bl"></div>
+                        <div class="corner c-br"></div>
+
+                        <div class="cert-header">
+                            <div class="cert-emblem">
+                                <span style="font-size:0.75rem;font-weight:800;color:#0f3d3e;line-height:1.1;">PPD<br>BENTONG</span>
+                                <span style="font-size:0.6rem;font-weight:800;color:#b45309;margin-top:2px;">KPM</span>
+                            </div>
+                            <div class="kpm-title">Kementerian Pendidikan Malaysia</div>
+                            <div class="ppd-title">Pejabat Pendidikan Daerah Bentong</div>
+                            <div class="divider-gold"></div>
+                            <div class="cert-main-title">SIJIL PENGIKTIRAFAN</div>
+                            <div class="cert-sub-title">Pencapaian Terbaik Pelaksanaan Program Adab dan Nilai (ADNI)</div>
+                        </div>
+
+                        <div class="cert-body">
+                            <div class="cert-intro">Dengan penuh takzimnya sijil ini dianugerahkan kepada</div>
+
+                            <div class="school-name-box">
+                                <div class="school-name" id="certSchoolName">SMK SULAIMAN</div>
+                                <div class="school-code" id="certSchoolCode">KOD SEKOLAH: CEA0014</div>
+                            </div>
+
+                            <div class="cert-desc">
+                                atas kejayaan dan komitmen cemerlang dalam melaksanakan serta melengkapkan pelaporan
+                                <span class="cert-program-highlight">Pencapaian Terbaik Pelaksanaan &amp; Pelaporan Program Adab dan Nilai (ADNI) Peringkat Daerah Bentong Tahun 2026</span>
+                                dengan penuh dedikasi dan berimpak tinggi.
+                            </div>
+
+                            <div class="cert-date-info">Tarikh Pengiktirafan: 2 Disember 2026</div>
+                        </div>
+
+                        <div>
+                            <div class="cert-footer">
+                                <div class="sig-block-center">
+                                    <div class="sig-img-wrap">
+                                        <img
+                                            src="https://lh3.googleusercontent.com/d/175eBfOWb8V5zO_HHSkaZ8YsWpxzd9wka"
+                                            onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=175eBfOWb8V5zO_HHSkaZ8YsWpxzd9wka&sz=w600';"
+                                            alt="Tandatangan Pegawai Pendidikan Daerah Bentong"
+                                            class="sig-img"
+                                        >
+                                    </div>
+                                    <div class="sig-line">
+                                        <div class="sig-name">ENCIK HANIFAH</div>
+                                        <div class="sig-role">Pegawai Pendidikan Daerah<br>Pejabat Pendidikan Daerah Bentong<br>28700 Bentong, Pahang Darul Makmur</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="cert-serial">
+                                <span id="certSerialNo">No. Siri Sijil: PPDB/UPI/ADNI/2026/001</span>
+                                <span>Sah untuk dokumentasi evidens SK@S KPM</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<footer class="no-print">
+    Unit Pendidikan Islam, Sektor Pembelajaran • Pejabat Pendidikan Daerah Bentong, Pahang Darul Makmur
+</footer>
+
+<script>
+    const schoolsData = [
+        { code: "CEA0014", name: "SMK SULAIMAN" },
+        { code: "CEA0015", name: "SMK KETARI" },
+        { code: "CEA0054", name: "SMK BENTONG" },
+        { code: "CEA0055", name: "SMK SERI PELANGAI" },
+        { code: "CEA0056", name: "SMK TELEMONG" },
+        { code: "CEA0057", name: "SMK (FELDA) CHEMOMOI" },
+        { code: "CEA0058", name: "SMK (FELDA) LURAH BILUT" },
+        { code: "CEA0059", name: "SMK KARAK" },
+        { code: "CEA0060", name: "SMK KARAK SETIA" },
+        { code: "CEA0061", name: "SMK BUKIT TINGGI" },
+        { code: "CEA0062", name: "SMK KUALA REPAS" },
+        { code: "CEA0063", name: "SMK SERI BENTONG" },
+        { code: "CEB0018", name: "SMK KATHOLIK (CF)" },
+        { code: "CEB0019", name: "SMK KHAI MUN (CF)" },
+        { code: "CFT0001", name: "SMA AL-MAARIF" },
+        { code: "CRA0001", name: "SM AGAMA PERSEKUTUAN BENTONG" },
+        { code: "CBA0001", name: "SK SULAIMAN" },
+        { code: "CBA0002", name: "SK TUANKU FATIMAH" },
+        { code: "CBA0003", name: "SK BUKIT PIATU" },
+        { code: "CBA0004", name: "SK JAMBU RIAS" },
+        { code: "CBA0005", name: "SK KARAK" },
+        { code: "CBA0006", name: "SK PELANGAI" },
+        { code: "CBA0007", name: "SK SIMPANG PELANGAI" },
+        { code: "CBA0008", name: "SK TELEMONG" },
+        { code: "CBA0009", name: "SK LENTANG" },
+        { code: "CBA0010", name: "SK SUNGAI DUA" },
+        { code: "CBA0011", name: "SK (FELDA) LURAH BILUT" },
+        { code: "CBA0012", name: "SK (FELDA) SERTIK" },
+        { code: "CBA0013", name: "SK (FELDA) MEMPAGA 1" },
+        { code: "CBA0014", name: "SK (FELDA) MEMPAGA 2" },
+        { code: "CBA0015", name: "SK (FELDA) CHEMOMOI" },
+        { code: "CBA0016", name: "SK (FELDA) KEMASUL" },
+        { code: "CBA0017", name: "SK (FELDA) SUNGAI KEMAHAL" },
+        { code: "CBA0018", name: "SK SRI LAYANG" },
+        { code: "CBA0019", name: "SK SUNGAI MARONG" },
+        { code: "CBA0020", name: "SK (FELDA) LAKUM" },
+        { code: "CBA0021", name: "SK (FELDA) BUKIT MENDI" },
+        { code: "CBA0022", name: "SK (FELDA) BUKIT PUCHONG" },
+        { code: "CBA0023", name: "SK LEBU" },
+        { code: "CBA0024", name: "SK JANDA BAIK" },
+        { code: "CBB0014", name: "SK ST THOMAS" },
+        { code: "CBC0025", name: "SJK(C) KHAI MUN PAGI" },
+        { code: "CBC0026", name: "SJK(C) KHAI MUN REPAS" },
+        { code: "CBC0027", name: "SJK(C) KHAI MUN CHAMANG" },
+        { code: "CBC0028", name: "SJK(C) PERTING" },
+        { code: "CBC0029", name: "SJK(C) SUNGAI DUA" },
+        { code: "CBC0030", name: "SJK(C) KARAK" },
+        { code: "CBC0031", name: "SJK(C) TELEMONG" },
+        { code: "CBC0032", name: "SJK(C) MANCHIS" },
+        { code: "CBC0033", name: "SJK(C) SUNGAI PENJURING" },
+        { code: "CBC0034", name: "SJK(C) BUKIT TINGGI" },
+        { code: "CBC0035", name: "SJK(C) LURAH BILUT" },
+        { code: "CBD0036", name: "SJK(T) BENTONG" },
+        { code: "CBD0037", name: "SJK(T) KARAK" },
+        { code: "CBD0038", name: "SJK(T) LURAH BILUT" },
+        { code: "CBD0039", name: "SJK(T) SRI TELEMONG" }
+    ];
+
+    function switchTab(tab) {
+        const viewPortal = document.getElementById("viewPortal");
+        const viewEsijil = document.getElementById("viewEsijil");
+        const btnPortal = document.getElementById("btnTabPortal");
+        const btnEsijil = document.getElementById("btnTabEsijil");
+
+        if (tab === "esijil") {
+            viewPortal.classList.remove("active");
+            viewEsijil.classList.add("active");
+            btnPortal.className = "tab-btn";
+            btnEsijil.className = "tab-btn active-gold";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+            viewEsijil.classList.remove("active");
+            viewPortal.classList.add("active");
+            btnEsijil.className = "tab-btn";
+            btnPortal.className = "tab-btn active";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+    }
+
+    function populateDropdown(list) {
+        const select = document.getElementById("schoolSelect");
+        select.innerHTML = "";
+        list.forEach((s, idx) => {
+            const opt = document.createElement("option");
+            opt.value = idx;
+            opt.textContent = `${s.code} — ${s.name}`;
+            select.appendChild(opt);
+        });
+        if (list.length > 0) {
+            renderCertificate(list[0], 1);
+        }
+    }
+
+    function filterSchools() {
+        const q = document.getElementById("searchInput").value.toLowerCase();
+        const filtered = schoolsData.filter(s =>
+            s.name.toLowerCase().includes(q) || s.code.toLowerCase().includes(q)
+        );
+        const select = document.getElementById("schoolSelect");
+        select.innerHTML = "";
+        filtered.forEach((s) => {
+            const originalIndex = schoolsData.indexOf(s);
+            const opt = document.createElement("option");
+            opt.value = originalIndex;
+            opt.textContent = `${s.code} — ${s.name}`;
+            select.appendChild(opt);
+        });
+        if (filtered.length > 0) {
+            const firstIdx = parseInt(select.options[0].value);
+            renderCertificate(schoolsData[firstIdx], firstIdx + 1);
+        }
+    }
+
+    function updateCertificate() {
+        const select = document.getElementById("schoolSelect");
+        const idx = parseInt(select.value);
+        if (!isNaN(idx) && schoolsData[idx]) {
+            renderCertificate(schoolsData[idx], idx + 1);
+        }
+    }
+
+    function renderCertificate(school, serialNum) {
+        document.getElementById("certSchoolName").textContent = school.name;
+        document.getElementById("certSchoolCode").textContent = "KOD SEKOLAH: " + school.code;
+        const padded = String(serialNum).padStart(3, "0");
+        document.getElementById("certSerialNo").textContent = `No. Siri Sijil: PPDB/UPI/ADNI/2026/${padded}`;
+    }
+
+    populateDropdown(schoolsData);
+</script>
+
+</body>
+</html>
