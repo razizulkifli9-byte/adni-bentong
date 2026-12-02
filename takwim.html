@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Takwim 2027 — Unit Pendidikan Islam, PPD Bentong</title>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+ :root {
+ --primary: #0f3d3e;
+ --primary-dark: #09292a;
+ --primary-light: #17595b;
+ --gold: #d97706;
+ --gold-soft: #fef3c7;
+ --bg: #f1f5f9;
+ --card: #ffffff;
+ --text: #1e293b;
+ --muted: #64748b;
+ --border: #cbd5e1;
+ --grey-cell: #d9d9d9;
+ }
+ * { box-sizing: border-box; margin: 0; padding: 0; }
+ body {
+ font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+ background: var(--bg);
+ color: var(--text);
+ line-height: 1.45;
+ }
+
+ /* Top Header */
+ .topbar {
+ background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 65%, #134e4a 100%);
+ color: #fff;
+ padding: 18px 24px;
+ border-bottom: 4px solid var(--gold);
+ box-shadow: 0 3px 14px rgba(0,0,0,0.16);
+ }
+ .topbar-inner {
+ max-width: 1420px;
+ margin: 0 auto;
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ justify-content: space-between;
+ gap: 14px;
+ }
+ .brand-wrap {
+ display: flex;
+ align-items: center;
+ gap: 14px;
+ }
+ .brand-logo {
+ height: 68px;
+ width: auto;
+ background: #ffffff;
+ padding: 6px 12px;
+ border-radius: 10px;
+ box-shadow: 0 3px 10px rgba(0,0,0,0.22);
+ object-fit: contain;
+ }
+ .brand h1 {
+ font-size: 1.22rem;
+ font-weight: 800;
+ letter-spacing: 0.2px;
+ }
+ .brand p {
+ font-size: 0.84rem;
+ color: #cbd5e1;
+ margin-top: 2px;
+ }
+ .top-actions {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 8px;
+ align-items: center;
+ }
+ .btn {
+ border: none;
+ border-radius: 8px;
+ padding: 8px 14px;
+ font-size: 0.82rem;
+ font-weight: 700;
+ cursor: pointer;
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ transition: all 0.15s ease;
+ text-decoration: none;
+ }
+ .btn-sm { padding: 5px 9px; font-size: 0.76rem; border-radius: 6px; }
+ .btn-light { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.28); }
+ .btn-light:hover { background: rgba(255,255,255,0.26); }
+ .btn-gold { background: var(--gold); color: #fff; }
+ .btn-gold:hover { background: #b45309; }
+ .btn-primary { background: var(--primary); color: #fff; }
+ .btn-primary:hover { background: var(--primary-light); }
+ .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+ .btn-outline:hover { background: #f8fafc; }
+ .btn-danger { background: #dc2626; color: #fff; }
+ .btn-danger:hover { background: #b91c1c; }
+ .btn-success { background: #059669; color: #fff; }
+ .btn-success:hover { background: #047857; }
+
+ .container {
+ max-width: 1420px;
+ margin: 20px auto;
+ padding: 0 20px 44px;
+ }
+
+ /* Status & KPI Cards */
+ .status-banner {
+ background: #fffbeb;
+ border: 1px solid #fde68a;
+ border-left: 5px solid var(--gold);
+ border-radius: 10px;
+ padding: 12px 16px;
+ margin-bottom: 18px;
+ font-size: 0.86rem;
+ color: #78350f;
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ justify-content: space-between;
+ gap: 10px;
+ }
+ .sync-badge {
+ display: inline-flex;
+ align-items: center;
+ gap: 6px;
+ background: #ecfdf5;
+ color: #065f46;
+ border: 1px solid #a7f3d0;
+ padding: 4px 10px;
+ border-radius: 999px;
+ font-size: 0.76rem;
+ font-weight: 700;
+ }
+
+ .kpi-row {
+ display: grid;
+ grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+ gap: 14px;
+ margin-bottom: 18px;
+ }
+ .kpi-card {
+ background: #fff;
+ border-radius: 12px;
+ padding: 14px 18px;
+ border: 1px solid #e2e8f0;
+ border-left: 4px solid var(--primary);
+ box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+ }
+ .kpi-card.gold { border-left-color: var(--gold); }
+ .kpi-card.emerald { border-left-color: #059669; }
+ .kpi-card.blue { border-left-color: #2563eb; }
+ .kpi-title { font-size: 0.75rem; font-weight: 700; color: var(--muted); text-transform: uppercase; }
+ .kpi-val { font-size: 1.55rem; font-weight: 800; color: var(--text); margin: 3px 0; }
+ .kpi-sub { font-size: 0.77rem; color: var(--muted); }
+
+ /* Filter & Legend Bar */
+ .card {
+ background: #fff;
+ border-radius: 14px;
+ padding: 18px 20px;
+ border: 1px solid #e2e8f0;
+ box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+ }
+ .toolbar {
+ display: flex;
+ flex-wrap: wrap;
+ justify-content: space-between;
+ align-items: center;
+ gap: 12px;
+ margin-bottom: 14px;
+ }
+ .filter-inputs {
+ display: flex;
+ flex-wrap: wrap;
+ gap: 10px;
+ flex: 1;
+ }
+ input[type="text"], input[type="password"], select, textarea {
+ padding: 8px 11px;
+ border: 1px solid #cbd5e1;
+ border-radius: 8px;
+ font-size: 0.85rem;
+ color: var(--text);
+ background: #fff;
+ }
+ input:focus, select:focus {
+ outline: none;
+ border-color: var(--primary);
+ box-shadow: 0 0 0 3px rgba(15,61,62,0.1);
+ }
+ .legend-box {
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ gap: 14px;
+ font-size: 0.8rem;
+ color: var(--muted);
+ background: #f8fafc;
+ padding: 8px 14px;
+ border-radius: 8px;
+ border: 1px solid #e2e8f0;
+ margin-bottom: 14px;
+ }
+ .leg-swatch {
+ display: inline-block;
+ width: 18px;
+ height: 14px;
+ border-radius: 3px;
+ border: 1px solid #94a3b8;
+ vertical-align: middle;
+ margin-right: 5px;
+ }
+
+ /* Sticky / Freeze Header Table */
+ .table-scroll {
+ max-height: 72vh;
+ overflow: auto;
+ border: 1px solid #94a3b8;
+ border-radius: 10px;
+ background: #fff;
+ }
+ #takwimTable {
+ width: 100%;
+ border-collapse: separate;
+ border-spacing: 0;
+ font-size: 0.84rem;
+ }
+ #takwimTable th, #takwimTable td {
+ padding: 10px 12px;
+ border-right: 1px solid #cbd5e1;
+ border-bottom: 1px solid #cbd5e1;
+ vertical-align: middle;
+ }
+ /* Freeze Row 1 & Row 2 of Table Header */
+ #takwimTable thead tr:nth-child(1) th {
+ position: sticky;
+ top: 0;
+ z-index: 30;
+ background: #09292a;
+ color: #ffffff;
+ font-weight: 800;
+ text-align: center;
+ height: 44px;
+ border-bottom: 1px solid rgba(255,255,255,0.22);
+ }
+ #takwimTable thead tr:nth-child(2) th {
+ position: sticky;
+ top: 44px;
+ z-index: 29;
+ background: #0f3d3e;
+ color: #fde68a;
+ font-weight: 700;
+ text-align: center;
+ height: 38px;
+ border-bottom: 3px solid var(--gold);
+ box-shadow: 0 3px 6px rgba(0,0,0,0.14);
+ }
+ /* Freeze BIL & AKTIVITI columns when scrolling horizontally on mobile */
+ #takwimTable thead tr:nth-child(1) th:nth-child(1),
+ #takwimTable tbody td:nth-child(1) {
+ position: sticky;
+ left: 0;
+ z-index: 20;
+ text-align: center;
+ width: 52px;
+ min-width: 52px;
+ }
+ #takwimTable thead tr:nth-child(1) th:nth-child(1) {
+ z-index: 40;
+ background: #09292a;
+ }
+ #takwimTable tbody td:nth-child(1) {
+ background: #f8fafc;
+ font-weight: 800;
+ color: var(--primary);
+ }
+ #takwimTable thead tr:nth-child(1) th:nth-child(2),
+ #takwimTable tbody td:nth-child(2) {
+ position: sticky;
+ left: 52px;
+ z-index: 19;
+ min-width: 270px;
+ max-width: 360px;
+ }
+ #takwimTable thead tr:nth-child(1) th:nth-child(2) {
+ z-index: 39;
+ background: #09292a;
+ text-align: left;
+ }
+ #takwimTable tbody td:nth-child(2) {
+ background: #ffffff;
+ font-weight: 700;
+ color: #0f172a;
+ border-right: 2px solid #94a3b8;
+ }
+ #takwimTable tbody tr:hover td:nth-child(2) {
+ background: #f0fdf4;
+ }
+
+ td.cell-grey {
+ background-color: var(--grey-cell) !important;
+ background-image: repeating-linear-gradient(
+ 45deg,
+ rgba(255,255,255,0.18),
+ rgba(255,255,255,0.18) 6px,
+ transparent 6px,
+ transparent 12px
+ );
+ text-align: center;
+ color: #64748b;
+ font-size: 0.74rem;
+ }
+ td.cell-open {
+ background: #ffffff;
+ text-align: center;
+ min-width: 120px;
+ }
+ .tbd-pill {
+ display: inline-block;
+ background: #fef3c7;
+ color: #92400e;
+ border: 1px dashed #f59e0b;
+ padding: 2px 8px;
+ border-radius: 999px;
+ font-size: 0.73rem;
+ font-weight: 600;
+ }
+ .date-pill {
+ display: inline-block;
+ background: #d1fae5;
+ color: #065f46;
+ border: 1px solid #6ee7b7;
+ padding: 3px 9px;
+ border-radius: 6px;
+ font-size: 0.78rem;
+ font-weight: 700;
+ }
+ .loc-text {
+ font-weight: 600;
+ color: #1e3a8a;
+ font-size: 0.8rem;
+ }
+ .cat-sub {
+ display: inline-block;
+ margin-top: 4px;
+ font-size: 0.71rem;
+ font-weight: 600;
+ color: #0f766e;
+ background: #f0fdfa;
+ border: 1px solid #ccfbf1;
+ padding: 1px 7px;
+ border-radius: 999px;
+ }
+
+ /* Modal */
+ .modal-backdrop {
+ display: none;
+ position: fixed;
+ inset: 0;
+ background: rgba(15, 23, 42, 0.65);
+ z-index: 200;
+ align-items: center;
+ justify-content: center;
+ padding: 16px;
+ }
+ .modal-backdrop.open { display: flex; }
+ .modal-box {
+ background: #fff;
+ border-radius: 14px;
+ max-width: 740px;
+ width: 100%;
+ max-height: 90vh;
+ overflow-y: auto;
+ padding: 22px 24px;
+ box-shadow: 0 20px 45px rgba(0,0,0,0.28);
+ }
+ .modal-header {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ border-bottom: 1px solid #e2e8f0;
+ padding-bottom: 10px;
+ margin-bottom: 14px;
+ }
+ .modal-header h3 { color: var(--primary); font-size: 1.05rem; }
+ .form-grid-2 {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 12px;
+ margin-bottom: 12px;
+ }
+ @media (max-width: 640px) {
+ .form-grid-2 { grid-template-columns: 1fr; }
+ }
+ .form-group label {
+ display: block;
+ font-size: 0.75rem;
+ font-weight: 700;
+ color: var(--muted);
+ text-transform: uppercase;
+ margin-bottom: 4px;
+ }
+ .form-group input, .form-group select {
+ width: 100%;
+ }
+ .chk-row {
+ display: flex;
+ align-items: center;
+ gap: 6px;
+ margin-top: 5px;
+ font-size: 0.78rem;
+ color: #475569;
+ cursor: pointer;
+ }
+ .toast {
+ position: fixed;
+ bottom: 20px;
+ right: 20px;
+ background: #0f3d3e;
+ color: #fff;
+ padding: 12px 18px;
+ border-radius: 10px;
+ font-size: 0.85rem;
+ font-weight: 600;
+ box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+ z-index: 999;
+ display: none;
+ }
+
+ @media print {
+ .no-print { display: none !important; }
+ .table-scroll { max-height: none !important; overflow: visible !important; border: none !important; }
+ #takwimTable thead tr th { position: static !important; }
+ #takwimTable tbody td:nth-child(1), #takwimTable tbody td:nth-child(2) { position: static !important; }
+ @page { size: A4 landscape; margin: 10mm; }
+ }
+
+ .adni-portal-nav {
+ background: #ffffff;
+ border-bottom: 2px solid #cbd5e1;
+ padding: 8px 14px;
+ box-shadow: 0 2px 8px rgba(15, 61, 62, 0.06);
+ }
+ .adni-portal-nav-inner {
+ max-width: 1420px;
+ margin: 0 auto;
+ display: flex;
+ flex-wrap: wrap;
+ gap: 7px;
+ justify-content: center;
+ align-items: center;
+ }
+ .adni-nav-link {
+ text-decoration: none;
+ border: 1.5px solid #cbd5e1;
+ background: #f8fafc;
+ color: #0f3d3e;
+ padding: 6px 13px;
+ border-radius: 9px;
+ font-weight: 700;
+ font-size: 0.82rem;
+ display: inline-flex;
+ align-items: center;
+ gap: 5px;
+ transition: all 0.15s ease;
+ font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+ }
+ .adni-nav-link:hover {
+ background: #e2e8f0;
+ }
+ .adni-nav-link.adni-active {
+ background: #0f3d3e;
+ color: #ffffff;
+ border-color: #0f3d3e;
+ }
+ @media print {
+ .adni-portal-nav { display: none !important; }
+ }
+</style>
+</head>
+<body>
+<nav class="adni-portal-nav no-print" aria-label="Navigasi Portal ADNI">
+ <div class="adni-portal-nav-inner">
+ <a href="index.html" class="adni-nav-link">🏠 Portal Utama</a>
+ <a href="index.html?tab=esijil" class="adni-nav-link">🏆 e-Sijil (SK@S)</a>
+ <a href="dashboard.html" class="adni-nav-link">🚀 Dashboard PPD Bentong</a>
+ <a href="takwim.html" class="adni-nav-link adni-active">📅 Takwim ADNI 2027</a>
+ <a href="almaksurat.html" class="adni-nav-link">📿 Al-Ma'thurat Digital</a>
+ <a href="https://online.anyflip.com/yjgqi/qcmk/mobile/index.html" target="_blank" rel="noopener" class="adni-nav-link">📖 Surah Al-Kahfi (1–10)</a>
+ <a href="https://online.anyflip.com/wcrlv/ssvh/mobile/index.html" target="_blank" rel="noopener" class="adni-nav-link">🤲 Surah Yasin &amp; Tahlil</a>
+ </div>
+</nav>
+
+
+<header class="topbar">
+ <div class="topbar-inner">
+ <div class="brand-wrap">
+ <img class="brand-logo" src="data:image/jpeg;base64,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" alt="Logo PPD Bentong">
+ <div class="brand">
+ <h1 id="uiTitle">TAKWIM UNIT PENDIDIKAN ISLAM, SEKTOR PEMBELAJARAN, PPD BENTONG TAHUN 2027</h1>
+ <p id="uiSub">Pejabat Pendidikan Daerah Bentong, Kementerian Pendidikan Malaysia</p>
+ </div>
+ </div>
+ <div class="top-actions no-print">
+ <a href="index.html" class="btn btn-light">🏠 Portal Utama</a>
+ <button class="btn btn-light" onclick="syncSheetData(true)">🔄 Segerak Langsung</button>
+ <button class="btn btn-light" onclick="exportTakwimExcel()">📊 Eksport Excel</button>
+ <button class="btn btn-light" onclick="window.print()">🖨️ Cetak Takwim</button>
+ <button id="btnAdmin" class="btn btn-gold" onclick="openAdminPanel()">🔐 Pentadbir</button>
+ </div>
+ </div>
+</header>
+
+<main class="container">
+ <div class="status-banner no-print">
+ <div>
+ <strong>📌 Status Draf Takwim 2027:</strong> Senarai program di bawah berasaskan ketetapan tahun 2026 yang dijangka kekal dilaksanakan pada tahun 2027. Tajuk rasmi BPI KPM dan tarikh muktamad akan dikemas kini secara langsung dari semasa ke semasa.
+ </div>
+ <div class="sync-badge" id="syncStatusPill">⚡ Sedia &amp; Auto-Segerak Aktif</div>
+ </div>
+
+ <div class="kpi-row no-print" id="kpiRow"></div>
+
+ <div class="card">
+ <div class="toolbar no-print">
+ <div class="filter-inputs">
+ <input type="text" id="searchBox" placeholder="🔍 Cari nama aktiviti / program..." style="min-width:250px; flex:1;" oninput="renderTable()">
+ <select id="filterKat" onchange="renderTable()">
+ <option value="ALL">Semua Kategori Program</option>
+ <option value="Ko-Akademik & Dakwah">Ko-Akademik &amp; Dakwah</option>
+ <option value="Profesionalisme Guru">Profesionalisme Guru</option>
+ <option value="Program ADNI">Program ADNI (Semua Sekolah)</option>
+ <option value="Program ADNI (Terpilih)">Program ADNI (Sekolah Terpilih)</option>
+ </select>
+ <select id="filterPeringkat" onchange="renderTable()">
+ <option value="ALL">Semua Peringkat Pelaksanaan</option>
+ <option value="ZON">Ada Peringkat Sekolah / Zon</option>
+ <option value="DAERAH">Ada Peringkat Daerah Bentong</option>
+ <option value="NEGERI">Ada Peringkat Negeri Pahang</option>
+ <option value="KEBANGSAAN">Ada Peringkat Kebangsaan</option>
+ </select>
+ <button id="btnAddProg" class="btn btn-success" style="display:none;" onclick="openRowEditor(null)">➕ Tambah Program</button>
+ </div>
+ </div>
+
+ <div class="legend-box">
+ <span><strong>Petunjuk Jadual:</strong></span>
+ <span><span class="leg-swatch" style="background:#d9d9d9;"></span> <strong>Kotak Kelabu:</strong> Tiada pelaksanaan di peringkat tersebut bagi program berkenaan</span>
+ <span><span class="tbd-pill">Belum Diputuskan</span> Menunggu ketetapan tarikh / tempat</span>
+ <span><span class="date-pill">Tarikh Tetap</span> Sudah dimuktamadkan</span>
+ </div>
+
+ <div class="table-scroll">
+ <table id="takwimTable">
+ <thead>
+ <tr>
+ <th rowspan="2">BIL.</th>
+ <th rowspan="2">AKTIVITI / PROGRAM</th>
+ <th>PERINGKAT SEKOLAH / ZON</th>
+ <th>PERINGKAT DAERAH BENTONG</th>
+ <th colspan="2">PERINGKAT NEGERI PAHANG</th>
+ <th colspan="2">PERINGKAT KEBANGSAAN</th>
+ <th rowspan="2" id="thAdminCol" style="display:none; min-width:110px;">TINDAKAN</th>
+ </tr>
+ <tr>
+ <th>TARIKH ZON</th>
+ <th>TARIKH DAERAH</th>
+ <th>TARIKH</th>
+ <th>DAERAH</th>
+ <th>TARIKH</th>
+ <th>NEGERI</th>
+ </tr>
+ </thead>
+ <tbody id="takwimBody"></tbody>
+ </table>
+ </div>
+ </div>
+</main>
+
+<!-- ADMIN MODAL -->
+<div id="adminModal" class="modal-backdrop">
+ <div class="modal-box">
+ <div class="modal-header">
+ <h3>🔐 Panel Pentadbir Takwim 2027 (PPD Bentong)</h3>
+ <button class="btn btn-outline btn-sm" onclick="closeModal('adminModal')">✕</button>
+ </div>
+
+ <div id="loginSection">
+ <p style="font-size:0.85rem; color:var(--muted); margin-bottom:12px;">Masukkan kata laluan pentadbir Unit Pendidikan Islam PPD Bentong untuk mengemas kini tajuk program, tarikh, tempat, atau pautan Google Sheet langsung.</p>
+ <div class="form-group" style="margin-bottom:14px;">
+ <label>Kata Laluan Pentadbir</label>
+ <input type="password" id="pwdInput" placeholder="Masukkan kata laluan..." onkeydown="if(event.key==='Enter') doAdminLogin()">
+ </div>
+ <div style="display:flex; justify-content:flex-end; gap:8px;">
+ <button class="btn btn-outline" onclick="closeModal('adminModal')">Batal</button>
+ <button class="btn btn-primary" onclick="doAdminLogin()">🔓 Log Masuk</button>
+ </div>
+ </div>
+
+ <div id="settingsSection" style="display:none;">
+ <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-left:4px solid #059669; padding:10px 14px; border-radius:8px; font-size:0.82rem; color:#14532d; margin-bottom:14px;">
+ <strong>💡 Kemas Kini Masa Nyata (Live Tanpa Refresh):</strong> Untuk memastikan setiap perubahan yang anda simpan terus muncul di skrin semua sekolah secara automatik tanpa perlu <em>refresh</em>, masukkan pautan <strong>Google Sheet (Publish to Web → CSV)</strong> di bawah. Dashboard ini akan menyemak kemas kini secara automatik setiap 20 saat!
+ </div>
+
+ <div class="form-group" style="margin-bottom:12px;">
+ <label>Pautan CSV Google Sheet Takwim 2027 (Untuk Paparan Langsung Semua Pengguna)</label>
+ <input type="text" id="cfgCsvUrl" placeholder="https://docs.google.com/spreadsheets/d/.../pub?output=csv">
+ </div>
+
+ <div class="form-grid-2">
+ <div class="form-group">
+ <label>Tukar Kata Laluan Pentadbir (Pilihan)</label>
+ <input type="password" id="cfgNewPwd" placeholder="Biarkan kosong jika kekal">
+ </div>
+ <div class="form-group" style="display:flex; align-items:end;">
+ <button class="btn btn-primary" style="width:100%;" onclick="saveAdminSettings()">💾 Simpan Tetapan</button>
+ </div>
+ </div>
+
+ <hr style="border:none; border-top:1px solid #e2e8f0; margin:14px 0;">
+ <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center;">
+ <div style="display:flex; gap:8px; flex-wrap:wrap;">
+ <button class="btn btn-outline btn-sm" onclick="exportTakwimCsvForSheet()">⬇️ Muat Turun Templat CSV Google Sheet</button>
+ <button class="btn btn-outline btn-sm" onclick="resetTakwimDefault()">↺ Reset Draf Asal</button>
+ </div>
+ <button class="btn btn-danger btn-sm" onclick="doAdminLogout()">🔒 Log Keluar Admin</button>
+ </div>
+ </div>
+ </div>
+</div>
+
+<!-- ROW EDITOR MODAL -->
+<div id="rowModal" class="modal-backdrop">
+ <div class="modal-box">
+ <div class="modal-header">
+ <h3 id="rowModalTitle">✏️ Kemas Kini Program &amp; Tarikh Takwim 2027</h3>
+ <button class="btn btn-outline btn-sm" onclick="closeModal('rowModal')">✕</button>
+ </div>
+ <form onsubmit="saveRowEdit(event)">
+ <input type="hidden" id="editRowId">
+ <div class="form-group" style="margin-bottom:10px;">
+ <label>Nama Aktiviti / Program (Tajuk Rasmi BPI KPM) *</label>
+ <input type="text" id="edAktiviti" required>
+ </div>
+ <div class="form-grid-2">
+ <div class="form-group">
+ <label>Kategori Program</label>
+ <select id="edKategori">
+ <option value="Ko-Akademik & Dakwah">Ko-Akademik &amp; Dakwah</option>
+ <option value="Profesionalisme Guru">Profesionalisme Guru</option>
+ <option value="Program ADNI">Program ADNI (Semua Sekolah)</option>
+ <option value="Program ADNI (Terpilih)">Program ADNI (Sekolah Terpilih)</option>
+ </select>
+ </div>
+ <div class="form-group">
+ <label>Catatan Tambahan (Pilihan)</label>
+ <input type="text" id="edCatatan" placeholder="Cth: Tertakluk surat siaran BPI">
+ </div>
+ </div>
+
+ <div class="form-grid-2">
+ <div class="form-group" style="background:#f8fafc; padding:10px; border-radius:8px; border:1px solid #e2e8f0;">
+ <label>1. Peringkat Sekolah / Zon (Tarikh)</label>
+ <input type="text" id="edTarikhZon" placeholder="Cth: 15 - 20 April 2027">
+ <label class="chk-row"><input type="checkbox" id="edGreyZon"> Tandakan kotak kelabu (Tiada di peringkat ini)</label>
+ </div>
+ <div class="form-group" style="background:#f8fafc; padding:10px; border-radius:8px; border:1px solid #e2e8f0;">
+ <label>2. Peringkat Daerah Bentong (Tarikh)</label>
+ <input type="text" id="edTarikhDaerah" placeholder="Cth: 12 Mei 2027">
+ <label class="chk-row"><input type="checkbox" id="edGreyDaerah"> Tandakan kotak kelabu (Tiada di peringkat ini)</label>
+ </div>
+ </div>
+
+ <div class="form-grid-2">
+ <div class="form-group" style="background:#f8fafc; padding:10px; border-radius:8px; border:1px solid #e2e8f0;">
+ <label>3. Peringkat Negeri Pahang (Tarikh &amp; Daerah Tuan Rumah)</label>
+ <input type="text" id="edTarikhNegeri" placeholder="Tarikh (cth: 24 Jun 2027)" style="margin-bottom:6px;">
+ <input type="text" id="edDaerahNegeri" placeholder="Daerah Tuan Rumah (cth: Kuantan)">
+ <label class="chk-row"><input type="checkbox" id="edGreyNegeri"> Tandakan kotak kelabu (Tiada di peringkat ini)</label>
+ </div>
+ <div class="form-group" style="background:#f8fafc; padding:10px; border-radius:8px; border:1px solid #e2e8f0;">
+ <label>4. Peringkat Kebangsaan (Tarikh &amp; Negeri Tuan Rumah)</label>
+ <input type="text" id="edTarikhKeb" placeholder="Tarikh (cth: 18 Ogos 2027)" style="margin-bottom:6px;">
+ <input type="text" id="edNegeriKeb" placeholder="Negeri Tuan Rumah (cth: Selangor)">
+ <label class="chk-row"><input type="checkbox" id="edGreyKeb"> Tandakan kotak kelabu (Tiada di peringkat ini)</label>
+ </div>
+ </div>
+
+ <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+ <button type="button" class="btn btn-outline" onclick="closeModal('rowModal')">Batal</button>
+ <button type="submit" class="btn btn-primary">💾 Simpan Perubahan</button>
+ </div>
+ </form>
+ </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const DEFAULT_TAKWIM = [{"id": "t1", "aktiviti": "MAHRAJAN AL-QURAN, NASYID DAN KHAT SEKOLAH-SEKOLAH (MQNKSS) KEMENTERIAN PENDIDIKAN", "kategori": "Ko-Akademik & Dakwah", "tarikhZon": "", "greyZon": false, "tarikhDaerah": "", "greyDaerah": false, "tarikhNegeri": "", "daerahNegeri": "", "greyNegeri": false, "tarikhKebangsaan": "", "negeriKebangsaan": "", "greyKebangsaan": false, "catatan": ""}, {"id": "t2", "aktiviti": "KARNIVAL FITRAH MURID ORANG ASLI (KAFOA)", "kategori": "Ko-Akademik & Dakwah", "tarikhZon": "", "greyZon": true, "tarikhDaerah": "", "greyDaerah": true, "tarikhNegeri": "", "daerahNegeri": "", "greyNegeri": false, "tarikhKebangsaan": "", "negeriKebangsaan": "", "greyKebangsaan": false, "catatan": ""}, {"id": "t3", "aktiviti": "KEM DAIE PENA MUDA (KDPM)", "kategori": "Ko-Akademik & Dakwah", "tarikhZon": "", "greyZon": false, "tarikhDaerah": "", "greyDaerah": false, "tarikhNegeri": "", "daerahNegeri": "", "greyNegeri": false, "tarikhKebangsaan": "", "negeriKebangsaan": "", "greyKebangsaan": false, "catatan": ""}, {"id": "t4", "aktiviti": "MAHRAJAN AL-QURAN, NASYID DAN KHAT SEKOLAH-SEKOLAH JENIS KEBANGSAAN (MQNKSSJK) KEMENTERIAN PENDIDIKAN", "kategori": "Ko-Akademik & Dakwah", "tarikhZon": "", "greyZon": false, "tarikhDaerah": "", "greyDaerah": false, "tarikhNegeri": "", "daerahNegeri": "", "greyNegeri": true, "tarikhKebangsaan": "", "negeriKebangsaan": "", "greyKebangsaan": true, "catatan": ""}, {"id": "t5", "aktiviti": "MULTAQA GURU-GURU PENDIDIKAN ISLAM", "kategori": "Profesionalisme Guru", "tarikhZon": "", "greyZon": true, "tarikhDaerah": "", "greyDaerah": false, "tarikhNegeri": "", "daerahNegeri": "", "greyNegeri": true, "tarikhKebangsaan": "", "negeriKebangsaan": "", "greyKebangsaan": true, "catatan": ""}, {"id": "t6", "aktiviti": "AKTIVITI ADAB DAN NILAI", "kategori": "Program ADNI", "tarikhZon": "", "greyZon": false, "tarikhDaerah": "", "greyDaerah": true, "tarikhNegeri": "", "daerahNegeri": "", "greyNegeri": true, "tarikhKebangsaan": "", "negeriKebangsaan": "", "greyKebangsaan": true, "catatan": ""}, {"id": "t7", "aktiviti": "PENGHAYATAN HADIS 40 IMAM NAWAWI", "kategori": "Program ADNI", "tarikhZon": "", "greyZon": false, "tarikhDaerah": "", "greyDaerah": true, "tarikhNegeri": "", "daerahNegeri": "", "greyNegeri": true, "tarikhKebangsaan": "", "negeriKebangsaan": "", "greyKebangsaan": true, "catatan": ""}, {"id": "t8", "aktiviti": "KELAS TAKMIR KPM (SEKOLAH MENENGAH BERASRAMA)", "kategori": "Program ADNI", "tarikhZon": "", "greyZon": false, "tarikhDaerah": "", "greyDaerah": true, "tarikhNegeri": "", "daerahNegeri": "", "greyNegeri": true, "tarikhKebangsaan": "", "negeriKebangsaan": "", "greyKebangsaan": true, "catatan": ""}, {"id": "t9", "aktiviti": "MANUAL KESEDARAN SIVIK DAN AMALAN NILAI MURNI", "kategori": "Program ADNI", "tarikhZon": "", "greyZon": false, "tarikhDaerah": "", "greyDaerah": true, "tarikhNegeri": "", "daerahNegeri": "", "greyNegeri": true, "tarikhKebangsaan": "", "negeriKebangsaan": "", "greyKebangsaan": true, "catatan": ""}, {"id": "t10", "aktiviti": "PENARAFAN SURAU IMARAH SEKOLAH-SEKOLAH (PERSISS)", "kategori": "Program ADNI", "tarikhZon": "", "greyZon": false, "tarikhDaerah": "", "greyDaerah": true, "tarikhNegeri": "", "daerahNegeri": "", "greyNegeri": true, "tarikhKebangsaan": "", "negeriKebangsaan": "", "greyKebangsaan": true, "catatan": ""}, {"id": "t11", "aktiviti": "SEKOLAH SHOWCASE HADIS 40 IMAM NAWAWI (SEKOLAH TERPILIH)", "kategori": "Program ADNI (Terpilih)", "tarikhZon": "", "greyZon": true, "tarikhDaerah": "", "greyDaerah": true, "tarikhNegeri": "", "daerahNegeri": "", "greyNegeri": false, "tarikhKebangsaan": "", "negeriKebangsaan": "", "greyKebangsaan": true, "catatan": ""}, {"id": "t12", "aktiviti": "PROGRAM LESTARI ADAB DAN NILAI (SEKOLAH TERPILIH)", "kategori": "Program ADNI (Terpilih)", "tarikhZon": "", "greyZon": true, "tarikhDaerah": "", "greyDaerah": true, "tarikhNegeri": "", "daerahNegeri": "", "greyNegeri": false, "tarikhKebangsaan": "", "negeriKebangsaan": "", "greyKebangsaan": true, "catatan": ""}];
+const TAKWIM_DATA_KEY = 'ppd_bentong_takwim_2027_data_v1';
+const TAKWIM_CFG_KEY = 'ppd_bentong_takwim_2027_cfg_v1';
+const DEFAULT_PWD = 'PPDBentong2026';
+
+let takwimList = [];
+let isAdmin = false;
+let lastHash = '';
+
+function showToast(msg) {
+ const t = document.getElementById('toast');
+ t.textContent = msg;
+ t.style.display = 'block';
+ setTimeout(() => { t.style.display = 'none'; }, 3200);
+}
+
+function getConfig() {
+ try {
+ const raw = localStorage.getItem(TAKWIM_CFG_KEY);
+ if (raw) return JSON.parse(raw);
+ } catch (e) {}
+ return { pwd: DEFAULT_PWD, csvUrl: 'https://docs.google.com/spreadsheets/d/139JEvsHMH9fagXkQzZmdw73NUfZRpRylo2C8rl31f7A/gviz/tq?tqx=out:csv' };
+}
+
+function saveConfig(cfg) {
+ localStorage.setItem(TAKWIM_CFG_KEY, JSON.stringify(cfg));
+}
+
+function loadLocalTakwim() {
+ try {
+ const raw = localStorage.getItem(TAKWIM_DATA_KEY);
+ if (raw) {
+ const parsed = JSON.parse(raw);
+ if (Array.isArray(parsed) && parsed.length > 0) {
+ takwimList = parsed;
+ return;
+ }
+ }
+ } catch (e) {}
+ takwimList = JSON.parse(JSON.stringify(DEFAULT_TAKWIM));
+}
+
+function saveLocalTakwim() {
+ localStorage.setItem(TAKWIM_DATA_KEY, JSON.stringify(takwimList));
+}
+
+function renderKPIs() {
+ const total = takwimList.length;
+ const daerahCount = takwimList.filter(x => !x.greyDaerah).length;
+ const negeriCount = takwimList.filter(x => !x.greyNegeri).length;
+ const confirmedCount = takwimList.filter(x =>
+ (x.tarikhZon && x.tarikhZon.trim()) ||
+ (x.tarikhDaerah && x.tarikhDaerah.trim()) ||
+ (x.tarikhNegeri && x.tarikhNegeri.trim()) ||
+ (x.tarikhKebangsaan && x.tarikhKebangsaan.trim())
+ ).length;
+
+ document.getElementById('kpiRow').innerHTML = `
+ <div class="kpi-card">
+ <div class="kpi-title">Jumlah Program Takwim</div>
+ <div class="kpi-val">${total}</div>
+ <div class="kpi-sub">Program utama UPI PPD Bentong</div>
+ </div>
+ <div class="kpi-card emerald">
+ <div class="kpi-title">Peringkat Daerah Bentong</div>
+ <div class="kpi-val">${daerahCount}</div>
+ <div class="kpi-sub">Program dilaksanakan di peringkat daerah</div>
+ </div>
+ <div class="kpi-card blue">
+ <div class="kpi-title">Peringkat Negeri Pahang</div>
+ <div class="kpi-val">${negeriCount}</div>
+ <div class="kpi-sub">Melibatkan kontinjen / sekolah Bentong</div>
+ </div>
+ <div class="kpi-card gold">
+ <div class="kpi-title">Tarikh Telah Ditetapkan</div>
+ <div class="kpi-val">${confirmedCount} <span style="font-size:0.9rem; color:var(--muted);">/ ${total}</span></div>
+ <div class="kpi-sub">Status pengemaskinian tarikh 2027</div>
+ </div>
+ `;
+}
+
+function formatCellValue(val, isDate) {
+ const v = (val || '').trim();
+ if (!v) return `<span class="tbd-pill">Belum Diputuskan</span>`;
+ return isDate ? `<span class="date-pill">${v}</span>` : `<span class="loc-text">${v}</span>`;
+}
+
+function renderTable() {
+ const q = (document.getElementById('searchBox').value || '').toUpperCase();
+ const fKat = document.getElementById('filterKat').value;
+ const fPer = document.getElementById('filterPeringkat').value;
+
+ const filtered = takwimList.filter(item => {
+ if (q && !item.aktiviti.toUpperCase().includes(q) && !(item.catatan || '').toUpperCase().includes(q)) return false;
+ if (fKat !== 'ALL' && item.kategori !== fKat) return false;
+ if (fPer === 'ZON' && item.greyZon) return false;
+ if (fPer === 'DAERAH' && item.greyDaerah) return false;
+ if (fPer === 'NEGERI' && item.greyNegeri) return false;
+ if (fPer === 'KEBANGSAAN' && item.greyKebangsaan) return false;
+ return true;
+ });
+
+ document.getElementById('thAdminCol').style.display = isAdmin ? 'table-cell' : 'none';
+ document.getElementById('btnAddProg').style.display = isAdmin ? 'inline-flex' : 'none';
+
+ const tbody = document.getElementById('takwimBody');
+ if (filtered.length === 0) {
+ tbody.innerHTML = `<tr><td colspan="${isAdmin ? 9 : 8}" style="text-align:center; padding:24px; color:var(--muted);">Tiada program ditemui berdasarkan carian atau penapis dipilih.</td></tr>`;
+ return;
+ }
+
+ tbody.innerHTML = filtered.map((item, idx) => {
+ const cZon = item.greyZon
+ ? `<td class="cell-grey">—</td>`
+ : `<td class="cell-open">${formatCellValue(item.tarikhZon, true)}</td>`;
+
+ const cDaerah = item.greyDaerah
+ ? `<td class="cell-grey">—</td>`
+ : `<td class="cell-open">${formatCellValue(item.tarikhDaerah, true)}</td>`;
+
+ const cNegeri = item.greyNegeri
+ ? `<td class="cell-grey">—</td><td class="cell-grey">—</td>`
+ : `<td class="cell-open">${formatCellValue(item.tarikhNegeri, true)}</td><td class="cell-open">${formatCellValue(item.daerahNegeri, false)}</td>`;
+
+ const cKeb = item.greyKebangsaan
+ ? `<td class="cell-grey">—</td><td class="cell-grey">—</td>`
+ : `<td class="cell-open">${formatCellValue(item.tarikhKebangsaan, true)}</td><td class="cell-open">${formatCellValue(item.negeriKebangsaan, false)}</td>`;
+
+ const adminCol = isAdmin
+ ? `<td style="text-align:center; white-space:nowrap;">
+ <button class="btn btn-outline btn-sm" onclick="openRowEditor('${item.id}')" title="Sunting">✏️</button>
+ <button class="btn btn-danger btn-sm" onclick="deleteRow('${item.id}')" title="Padam">🗑️</button>
+ </td>`
+ : '';
+
+ return `
+ <tr>
+ <td>${idx + 1}</td>
+ <td>
+ <div>${item.aktiviti}</div>
+ <div>
+ <span class="cat-sub">${item.kategori || 'Program UPI'}</span>
+ ${item.catatan ? `<span style="font-size:0.73rem; color:#b45309; margin-left:6px;">• ${item.catatan}</span>` : ''}
+ </div>
+ </td>
+ ${cZon}
+ ${cDaerah}
+ ${cNegeri}
+ ${cKeb}
+ ${adminCol}
+ </tr>
+ `;
+ }).join('');
+}
+
+function openAdminPanel() {
+ const cfg = getConfig();
+ document.getElementById('adminModal').classList.add('open');
+ if (isAdmin) {
+ document.getElementById('loginSection').style.display = 'none';
+ document.getElementById('settingsSection').style.display = 'block';
+ document.getElementById('cfgCsvUrl').value = cfg.csvUrl || '';
+ document.getElementById('cfgNewPwd').value = '';
+ } else {
+ document.getElementById('loginSection').style.display = 'block';
+ document.getElementById('settingsSection').style.display = 'none';
+ document.getElementById('pwdInput').value = '';
+ setTimeout(() => document.getElementById('pwdInput').focus(), 80);
+ }
+}
+
+function closeModal(id) {
+ document.getElementById(id).classList.remove('open');
+}
+
+function doAdminLogin() {
+ const pwd = document.getElementById('pwdInput').value;
+ const cfg = getConfig();
+ if (pwd === (cfg.pwd || DEFAULT_PWD)) {
+ isAdmin = true;
+ document.getElementById('btnAdmin').textContent = '⚙️ Mod Pentadbir Aktif';
+ document.getElementById('btnAdmin').classList.remove('btn-gold');
+ document.getElementById('btnAdmin').classList.add('btn-success');
+ renderTable();
+ openAdminPanel();
+ showToast('🔓 Log masuk pentadbir berjaya!');
+ } else {
+ alert('❌ Kata laluan tidak tepat.');
+ }
+}
+
+function doAdminLogout() {
+ isAdmin = false;
+ document.getElementById('btnAdmin').textContent = '🔐 Pentadbir';
+ document.getElementById('btnAdmin').classList.remove('btn-success');
+ document.getElementById('btnAdmin').classList.add('btn-gold');
+ closeModal('adminModal');
+ renderTable();
+ showToast('🔒 Mod pentadbir telah dikunci.');
+}
+
+function saveAdminSettings() {
+ const cfg = getConfig();
+ cfg.csvUrl = document.getElementById('cfgCsvUrl').value.trim();
+ const np = document.getElementById('cfgNewPwd').value.trim();
+ if (np.length >= 4) cfg.pwd = np;
+ saveConfig(cfg);
+ closeModal('adminModal');
+ showToast('💾 Tetapan pentadbir disimpan!');
+ if (cfg.csvUrl) syncSheetData(true);
+}
+
+function openRowEditor(id) {
+ if (!isAdmin) return;
+ document.getElementById('rowModal').classList.add('open');
+ if (id) {
+ const item = takwimList.find(x => x.id === id);
+ if (!item) return;
+ document.getElementById('rowModalTitle').textContent = '✏️ Kemas Kini Program & Tarikh Takwim 2027';
+ document.getElementById('editRowId').value = item.id;
+ document.getElementById('edAktiviti').value = item.aktiviti;
+ document.getElementById('edKategori').value = item.kategori || 'Program ADNI';
+ document.getElementById('edCatatan').value = item.catatan || '';
+ document.getElementById('edTarikhZon').value = item.tarikhZon || '';
+ document.getElementById('edGreyZon').checked = !!item.greyZon;
+ document.getElementById('edTarikhDaerah').value = item.tarikhDaerah || '';
+ document.getElementById('edGreyDaerah').checked = !!item.greyDaerah;
+ document.getElementById('edTarikhNegeri').value = item.tarikhNegeri || '';
+ document.getElementById('edDaerahNegeri').value = item.daerahNegeri || '';
+ document.getElementById('edGreyNegeri').checked = !!item.greyNegeri;
+ document.getElementById('edTarikhKeb').value = item.tarikhKebangsaan || '';
+ document.getElementById('edNegeriKeb').value = item.negeriKebangsaan || '';
+ document.getElementById('edGreyKeb').checked = !!item.greyKebangsaan;
+ } else {
+ document.getElementById('rowModalTitle').textContent = '➕ Tambah Program Baharu Takwim 2027';
+ document.getElementById('editRowId').value = '';
+ document.getElementById('edAktiviti').value = '';
+ document.getElementById('edKategori').value = 'Program ADNI';
+ document.getElementById('edCatatan').value = '';
+ document.getElementById('edTarikhZon').value = '';
+ document.getElementById('edGreyZon').checked = false;
+ document.getElementById('edTarikhDaerah').value = '';
+ document.getElementById('edGreyDaerah').checked = false;
+ document.getElementById('edTarikhNegeri').value = '';
+ document.getElementById('edDaerahNegeri').value = '';
+ document.getElementById('edGreyNegeri').checked = false;
+ document.getElementById('edTarikhKeb').value = '';
+ document.getElementById('edNegeriKeb').value = '';
+ document.getElementById('edGreyKeb').checked = false;
+ }
+}
+
+function saveRowEdit(e) {
+ e.preventDefault();
+ const id = document.getElementById('editRowId').value;
+ const obj = {
+ id: id || ('t_' + Date.now()),
+ aktiviti: document.getElementById('edAktiviti').value.trim().toUpperCase(),
+ kategori: document.getElementById('edKategori').value,
+ catatan: document.getElementById('edCatatan').value.trim(),
+ tarikhZon: document.getElementById('edTarikhZon').value.trim(),
+ greyZon: document.getElementById('edGreyZon').checked,
+ tarikhDaerah: document.getElementById('edTarikhDaerah').value.trim(),
+ greyDaerah: document.getElementById('edGreyDaerah').checked,
+ tarikhNegeri: document.getElementById('edTarikhNegeri').value.trim(),
+ daerahNegeri: document.getElementById('edDaerahNegeri').value.trim().toUpperCase(),
+ greyNegeri: document.getElementById('edGreyNegeri').checked,
+ tarikhKebangsaan: document.getElementById('edTarikhKeb').value.trim(),
+ negeriKebangsaan: document.getElementById('edNegeriKeb').value.trim().toUpperCase(),
+ greyKebangsaan: document.getElementById('edGreyKeb').checked
+ };
+
+ if (id) {
+ const idx = takwimList.findIndex(x => x.id === id);
+ if (idx !== -1) takwimList[idx] = obj;
+ } else {
+ takwimList.push(obj);
+ }
+
+ saveLocalTakwim();
+ closeModal('rowModal');
+ renderKPIs();
+ renderTable();
+ showToast('✅ Kemas kini Takwim 2027 berjaya disimpan!');
+}
+
+function deleteRow(id) {
+ if (!confirm('Padam program ini daripada Takwim 2027?')) return;
+ takwimList = takwimList.filter(x => x.id !== id);
+ saveLocalTakwim();
+ renderKPIs();
+ renderTable();
+ showToast('🗑️ Program telah dipadam.');
+}
+
+function resetTakwimDefault() {
+ if (!confirm('Kembalikan senarai takwim kepada draf asal?')) return;
+ localStorage.removeItem(TAKWIM_DATA_KEY);
+ loadLocalTakwim();
+ renderKPIs();
+ renderTable();
+ closeModal('adminModal');
+ showToast('↺ Takwim dikembalikan kepada draf asal.');
+}
+
+function exportTakwimExcel() {
+ const rows = takwimList.map((x, i) => ({
+ 'BIL.': i + 1,
+ 'AKTIVITI': x.aktiviti,
+ 'KATEGORI': x.kategori,
+ 'TARIKH ZON': x.greyZon ? 'TIADA' : (x.tarikhZon || 'BELUM DIPUTUSKAN'),
+ 'TARIKH DAERAH': x.greyDaerah ? 'TIADA' : (x.tarikhDaerah || 'BELUM DIPUTUSKAN'),
+ 'TARIKH NEGERI': x.greyNegeri ? 'TIADA' : (x.tarikhNegeri || 'BELUM DIPUTUSKAN'),
+ 'DAERAH TUAN RUMAH': x.greyNegeri ? 'TIADA' : (x.daerahNegeri || '-'),
+ 'TARIKH KEBANGSAAN': x.greyKebangsaan ? 'TIADA' : (x.tarikhKebangsaan || 'BELUM DIPUTUSKAN'),
+ 'NEGERI TUAN RUMAH': x.greyKebangsaan ? 'TIADA' : (x.negeriKebangsaan || '-'),
+ 'CATATAN': x.catatan || ''
+ }));
+ const ws = XLSX.utils.json_to_sheet(rows);
+ const wb = XLSX.utils.book_new();
+ XLSX.utils.book_append_sheet(wb, ws, 'Takwim_UPI_2027');
+ XLSX.writeFile(wb, 'Takwim_UPI_PPD_Bentong_2027.xlsx');
+ showToast('📊 Fail Excel Takwim 2027 berjaya dimuat turun!');
+}
+
+function exportTakwimCsvForSheet() {
+ const rows = takwimList.map((x, i) => ({
+ 'BIL': i + 1,
+ 'AKTIVITI': x.aktiviti,
+ 'KATEGORI': x.kategori,
+ 'TARIKH_ZON': x.greyZon ? 'TIADA' : x.tarikhZon,
+ 'TARIKH_DAERAH': x.greyDaerah ? 'TIADA' : x.tarikhDaerah,
+ 'TARIKH_NEGERI': x.greyNegeri ? 'TIADA' : x.tarikhNegeri,
+ 'DAERAH_NEGERI': x.greyNegeri ? 'TIADA' : x.daerahNegeri,
+ 'TARIKH_KEBANGSAAN': x.greyKebangsaan ? 'TIADA' : x.tarikhKebangsaan,
+ 'NEGERI_KEBANGSAAN': x.greyKebangsaan ? 'TIADA' : x.negeriKebangsaan,
+ 'CATATAN': x.catatan || ''
+ }));
+ const ws = XLSX.utils.json_to_sheet(rows);
+ const csv = XLSX.utils.sheet_to_csv(ws);
+ const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+ const a = document.createElement('a');
+ a.href = URL.createObjectURL(blob);
+ a.download = 'Templat_GoogleSheet_Takwim_2027.csv';
+ a.click();
+ showToast('⬇️ Templat CSV untuk Google Sheet dimuat turun!');
+}
+
+async function syncSheetData(manual) {
+ const cfg = getConfig();
+ const pill = document.getElementById('syncStatusPill');
+ if (!cfg.csvUrl || !cfg.csvUrl.startsWith('http')) {
+ if (manual) showToast('ℹ️ Tiada pautan Google Sheet CSV ditetapkan (Mod Tempatan).');
+ return;
+ }
+ try {
+ const sep = cfg.csvUrl.includes('?') ? '&' : '?';
+ const res = await fetch(cfg.csvUrl + sep + '_t=' + Date.now());
+ if (!res.ok) throw new Error('Ralat rangkaian');
+ const csvText = await res.text();
+ if (csvText === lastHash && !manual) return;
+ lastHash = csvText;
+
+ const wb = XLSX.read(csvText, { type: 'string' });
+ const sheet = wb.Sheets[wb.SheetNames[0]];
+ const rows = XLSX.utils.sheet_to_json(sheet);
+ const validRows = (rows || []).filter(r => {
+ const akt = r['AKTIVITI'] || r['AKTIVITI / PROGRAM'] || r['PROGRAM'] || r['Aktiviti'];
+ return akt && String(akt).trim().length > 0;
+ });
+ if (validRows.length > 0) {
+ const isGrey = v => String(v || '').trim().toUpperCase() === 'TIADA' || String(v || '').trim() === '-';
+ const cleanVal = v => isGrey(v) ? '' : String(v || '').trim();
+ takwimList = validRows.map((r, idx) => {
+ const akt = r['AKTIVITI'] || r['AKTIVITI / PROGRAM'] || r['PROGRAM'] || r['Aktiviti'];
+ return {
+ id: 'gs_' + idx,
+ aktiviti: String(akt || '').trim().toUpperCase(),
+ kategori: String(r['KATEGORI'] || r['Kategori'] || 'Program ADNI').trim(),
+ tarikhZon: cleanVal(r['TARIKH_ZON'] || r['TARIKH ZON']),
+ greyZon: isGrey(r['TARIKH_ZON'] || r['TARIKH ZON']),
+ tarikhDaerah: cleanVal(r['TARIKH_DAERAH'] || r['TARIKH DAERAH']),
+ greyDaerah: isGrey(r['TARIKH_DAERAH'] || r['TARIKH DAERAH']),
+ tarikhNegeri: cleanVal(r['TARIKH_NEGERI'] || r['TARIKH NEGERI']),
+ daerahNegeri: cleanVal(r['DAERAH_NEGERI'] || r['DAERAH']),
+ greyNegeri: isGrey(r['TARIKH_NEGERI'] || r['TARIKH NEGERI']),
+ tarikhKebangsaan: cleanVal(r['TARIKH_KEBANGSAAN'] || r['TARIKH KEBANGSAAN']),
+ negeriKebangsaan: cleanVal(r['NEGERI_KEBANGSAAN'] || r['NEGERI']),
+ greyKebangsaan: isGrey(r['TARIKH_KEBANGSAAN'] || r['TARIKH KEBANGSAAN']),
+ catatan: String(r['CATATAN'] || r['Catatan'] || '').trim()
+ };
+ });
+ saveLocalTakwim();
+ renderKPIs();
+ renderTable();
+ const nowStr = new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+ pill.textContent = '🟢 Kemas Kini Langsung: ' + nowStr;
+ if (manual) showToast('✅ Takwim 2027 berjaya disegerakkan secara langsung!');
+ }
+ } catch (err) {
+ if (manual) alert('⚠️ Gagal menyegerakkan Google Sheet. Pastikan pautan telah di-Publish to Web sebagai CSV.');
+ }
+}
+
+// Auto-poll every 20 seconds so any update appears live without user refreshing
+setInterval(() => syncSheetData(false), 20000);
+window.addEventListener('storage', () => {
+ loadLocalTakwim();
+ renderKPIs();
+ renderTable();
+});
+
+loadLocalTakwim();
+renderKPIs();
+renderTable();
+syncSheetData(false);
+</script>
+</body>
+</html>
