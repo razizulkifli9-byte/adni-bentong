@@ -226,6 +226,24 @@
         .panel h2 { color: var(--primary); font-size: 1.2rem; margin-bottom: 0.35rem; }
         .panel p { color: var(--muted); font-size: 0.9rem; margin-bottom: 1.15rem; }
 
+        .field-label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.35rem;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+        }
+        .category-box {
+            margin-bottom: 1rem;
+        }
+        .category-select {
+            border-color: var(--gold) !important;
+            background: #fffbeb !important;
+            color: #78350f !important;
+        }
+
         .search-grid {
             display: grid;
             grid-template-columns: 1.3fr 1fr;
@@ -374,12 +392,14 @@
             line-height: 1.2;
         }
         .cert-sub-title {
-            font-size: 12pt;
-            font-weight: 700;
+            font-size: 11.5pt;
+            font-weight: 800;
             color: #b45309;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.06em;
             text-transform: uppercase;
-            margin-top: 2mm;
+            margin-top: 2.5mm;
+            padding: 0 6mm;
+            line-height: 1.4;
         }
 
         .cert-body { margin: 5mm 0; }
@@ -510,13 +530,13 @@
     </div>
     <div class="badge-unit">UNIT PENDIDIKAN ISLAM • SEKTOR PEMBELAJARAN • PPD BENTONG</div>
     <h1>PORTAL GERBANG PELAPORAN & e-SIJIL ADNI</h1>
-    <p>Pusat Sehenti Pelaporan Program Adab dan Nilai (ADNI), Takwim & Semakan Rasmi e-Sijil Pencapaian Terbaik Sekolah (Dokumentasi SK@S)</p>
+    <p>Pusat Sehenti Pelaporan Program Adab dan Nilai (ADNI), Takwim & Semakan Rasmi e-Sijil Pengiktirafan 7 Kategori (Dokumentasi SK@S)</p>
 </header>
 
 <nav class="tab-bar no-print">
     <div class="tab-inner">
         <button id="btnTabPortal" class="tab-btn active" onclick="switchTab('portal')">🏠 Portal Utama & Pelaporan</button>
-        <button id="btnTabEsijil" class="tab-btn" onclick="switchTab('esijil')">🏆 Semak & Muat Turun e-Sijil (SK@S)</button>
+        <button id="btnTabEsijil" class="tab-btn" onclick="switchTab('esijil')">🏆 Semak & Muat Turun e-Sijil (7 Kategori SK@S)</button>
         <a href="https://portal-gerbang-adni-bentong.netlify.app/takwim.html" target="_blank" class="tab-btn" style="text-decoration:none;">📅 Takwim ADNI 2027</a>
         <a href="https://portal-gerbang-adni-bentong.netlify.app/almaksurat.html" target="_blank" class="tab-btn" style="text-decoration:none;">📿 Al-Ma'thurat Digital</a>
     </div>
@@ -530,8 +550,8 @@
     <div id="viewPortal" class="section-view active no-print">
         <section class="urgent-banner">
             <div class="urgent-text">
-                <h2>🏆 HEBAHAN RASMI: e-SIJIL PENCAPAIAN TERBAIK ADNI (UNTUK MUAT NAIK SK@S)</h2>
-                <p>Semua sekolah yang telah melaksanakan dan melaporkan program ADNI boleh terus memuat turun & menyimpan PDF e-Sijil rasmi bertandatangan PPD Bentong sebelum tarikh tutup SK@S (4 Disember 2026).</p>
+                <h2>🏆 HEBAHAN RASMI: e-SIJIL PENGIKTIRAFAN 7 KATEGORI ADNI (UNTUK MUAT NAIK SK@S)</h2>
+                <p>Sekolah boleh memilih dan memuat turun PDF e-Sijil rasmi secara berasingan bagi setiap 7 kategori pengiktirafan sebelum tarikh tutup SK@S (4 Disember 2026).</p>
             </div>
             <button class="btn-urgent" onclick="switchTab('esijil')">📜 Buka e-Sijil Sekolah Sekarang →</button>
         </section>
@@ -539,9 +559,9 @@
         <div class="grid-main">
             <div class="card highlight-esijil">
                 <div>
-                    <span class="card-tag tag-sijil">Penting • Evidens SK@S</span>
-                    <h3>e-Sijil Pencapaian Terbaik ADNI</h3>
-                    <p>Pilih nama sekolah anda, semak paparan Sijil Pengiktirafan rasmi bertandatangan Pegawai Pendidikan Daerah Bentong, dan simpan sebagai PDF untuk SK@S.</p>
+                    <span class="card-tag tag-sijil">Penting • 7 Kategori Evidens SK@S</span>
+                    <h3>e-Sijil Pengiktirafan ADNI</h3>
+                    <p>Pilih kategori pengiktirafan (1–7) dan nama sekolah anda, semak paparan Sijil Pengiktirafan rasmi bertandatangan PPD Bentong, dan simpan sebagai PDF untuk SK@S.</p>
                 </div>
                 <div class="btn-group">
                     <button class="btn btn-gold" onclick="switchTab('esijil')">🏆 Semak & Cetak e-Sijil Sekolah</button>
@@ -562,11 +582,12 @@
             <div class="card">
                 <div>
                     <span class="card-tag tag-ppd">Laluan 2 • Peringkat PPD Bentong</span>
-                    <h3>Takwim 2027 & Al-Ma'thurat Digital</h3>
-                    <p>Rujukan jadual pelaksanaan program ADNI peringkat zon, daerah dan negeri secara langsung (Live Sync) serta modul bacaan Al-Ma'thurat digital.</p>
+                    <h3>Dashboard, Takwim & Al-Ma'thurat</h3>
+                    <p>Pautan ke Dashboard & Pelaporan PPD Bentong, jadual Takwim 2027 secara langsung (Live Sync) serta modul bacaan Al-Ma'thurat digital.</p>
                 </div>
                 <div class="btn-group">
-                    <a href="https://portal-gerbang-adni-bentong.netlify.app/takwim.html" target="_blank" class="btn btn-primary">📅 Takwim Program ADNI 2027</a>
+                    <a href="https://portal-gerbang-adni-bentong.netlify.app/" target="_blank" class="btn btn-primary">🚀 Buka Dashboard &amp; Pelaporan PPD Bentong ↗</a>
+                    <a href="https://portal-gerbang-adni-bentong.netlify.app/takwim.html" target="_blank" class="btn btn-secondary">📅 Takwim Program ADNI 2027</a>
                     <a href="https://portal-gerbang-adni-bentong.netlify.app/almaksurat.html" target="_blank" class="btn btn-secondary">📿 Bacaan Al-Ma'thurat Digital</a>
                 </div>
             </div>
@@ -586,17 +607,28 @@
          ========================================== -->
     <div id="viewEsijil" class="section-view">
         <div class="panel no-print">
-            <h2>Semakan & Cetakan Rasmi e-Sijil Sekolah (Dokumentasi SK@S)</h2>
-            <p>Pilih nama sekolah anda di bawah, kemudian tekan butang <strong>Simpan PDF / Cetak e-Sijil (SK@S)</strong> (pilih <em>Save as PDF</em> pada pilihan pencetak).</p>
+            <h2>Semakan & Cetakan Rasmi e-Sijil Sekolah (7 Kategori Pengiktirafan SK@S)</h2>
+            <p>Pilih <strong>Kategori Sijil</strong> dan <strong>Nama Sekolah</strong> anda di bawah satu demi satu, kemudian tekan butang <strong>Simpan PDF / Cetak e-Sijil (SK@S)</strong>.</p>
+
+            <div class="category-box">
+                <label class="field-label" for="categorySelect">1. Pilih Kategori Pengiktirafan (7 Kategori):</label>
+                <select id="categorySelect" class="category-select" onchange="updateCertificate()"></select>
+            </div>
 
             <div class="search-grid">
-                <select id="schoolSelect" onchange="updateCertificate()"></select>
-                <input type="text" id="searchInput" placeholder="Taip nama atau kod sekolah untuk carian pantas..." onkeyup="filterSchools()" autocomplete="off">
+                <div>
+                    <label class="field-label" for="schoolSelect">2. Pilih Nama Sekolah:</label>
+                    <select id="schoolSelect" onchange="updateCertificate()"></select>
+                </div>
+                <div>
+                    <label class="field-label" for="searchInput">Carian Pantas Sekolah:</label>
+                    <input type="text" id="searchInput" placeholder="Taip nama atau kod sekolah..." onkeyup="filterSchools()" autocomplete="off">
+                </div>
             </div>
 
             <div class="action-bar">
-                <span class="status-badge">✅ Sedia dimuat turun (Format A4 Rasmi SK@S)</span>
-                <button class="btn-print" onclick="window.print()">🖨️ Simpan PDF / Cetak e-Sijil (SK@S)</button>
+                <span class="status-badge" id="statusBadge">✅ Sedia dimuat turun (Format A4 Rasmi SK@S)</span>
+                <button class="btn-print" onclick="printCertificate()">🖨️ Simpan PDF / Cetak e-Sijil (SK@S)</button>
             </div>
         </div>
 
@@ -618,7 +650,7 @@
                             <div class="ppd-title">Pejabat Pendidikan Daerah Bentong</div>
                             <div class="divider-gold"></div>
                             <div class="cert-main-title">SIJIL PENGIKTIRAFAN</div>
-                            <div class="cert-sub-title">Pencapaian Terbaik Pelaksanaan Program Adab dan Nilai (ADNI)</div>
+                            <div class="cert-sub-title" id="certCategorySub">PENGHAYATAN HADIS 40 IMAM NAWAWI</div>
                         </div>
 
                         <div class="cert-body">
@@ -630,9 +662,9 @@
                             </div>
 
                             <div class="cert-desc">
-                                atas kejayaan dan komitmen cemerlang dalam melaksanakan serta melengkapkan pelaporan
-                                <span class="cert-program-highlight">Pencapaian Terbaik Pelaksanaan &amp; Pelaporan Program Adab dan Nilai (ADNI) Peringkat Daerah Bentong Tahun 2026</span>
-                                dengan penuh dedikasi dan berimpak tinggi.
+                                atas kejayaan dan komitmen cemerlang dalam melaksanakan serta melengkapkan pelaporan kategori
+                                <span class="cert-program-highlight" id="certCategoryDesc">PENGHAYATAN HADIS 40 IMAM NAWAWI</span>
+                                Peringkat Daerah Bentong Tahun 2026 dengan penuh dedikasi dan berimpak tinggi.
                             </div>
 
                             <div class="cert-date-info">Tarikh Pengiktirafan: 2 Disember 2026</div>
@@ -657,7 +689,7 @@
                             </div>
 
                             <div class="cert-serial">
-                                <span id="certSerialNo">No. Siri Sijil: PPDB/UPI/ADNI/2026/001</span>
+                                <span id="certSerialNo">No. Siri Sijil: PPDB/UPI/ADNI/2026/K1-001</span>
                                 <span>Sah untuk dokumentasi evidens SK@S KPM</span>
                             </div>
                         </div>
@@ -674,6 +706,16 @@
 </footer>
 
 <script>
+    const categoriesData = [
+        { code: "K1", name: "PENGHAYATAN HADIS 40 IMAM NAWAWI" },
+        { code: "K2", name: "MANUAL KESEDARAN SIVIK DAN AMALAN NILAI MURNI" },
+        { code: "K3", name: "AKTIVITI ADAB DAN NILAI" },
+        { code: "K4", name: "PENARAFAN SURAU IMARAH SEKOLAH-SEKOLAH" },
+        { code: "K5", name: "KELAS TAKMIR KPM (SEKOLAH MENENGAH BERASRAMA)" },
+        { code: "K6", name: "SEKOLAH SHOWCASE HADIS 40 IMAM NAWAWI" },
+        { code: "K7", name: "PROGRAM LESTARI ADAB DAN NILAI (SEKOLAH TERPILIH)" }
+    ];
+
     const schoolsData = [
         { code: "CEA0014", name: "SMK SULAIMAN" },
         { code: "CEA0015", name: "SMK KETARI" },
@@ -754,6 +796,17 @@
         }
     }
 
+    function populateCategories() {
+        const catSelect = document.getElementById("categorySelect");
+        catSelect.innerHTML = "";
+        categoriesData.forEach((c, idx) => {
+            const opt = document.createElement("option");
+            opt.value = idx;
+            opt.textContent = `${idx + 1}. ${c.name}`;
+            catSelect.appendChild(opt);
+        });
+    }
+
     function populateDropdown(list) {
         const select = document.getElementById("schoolSelect");
         select.innerHTML = "";
@@ -763,9 +816,7 @@
             opt.textContent = `${s.code} — ${s.name}`;
             select.appendChild(opt);
         });
-        if (list.length > 0) {
-            renderCertificate(list[0], 1);
-        }
+        updateCertificate();
     }
 
     function filterSchools() {
@@ -783,26 +834,43 @@
             select.appendChild(opt);
         });
         if (filtered.length > 0) {
-            const firstIdx = parseInt(select.options[0].value);
-            renderCertificate(schoolsData[firstIdx], firstIdx + 1);
+            updateCertificate();
         }
     }
 
     function updateCertificate() {
-        const select = document.getElementById("schoolSelect");
-        const idx = parseInt(select.value);
-        if (!isNaN(idx) && schoolsData[idx]) {
-            renderCertificate(schoolsData[idx], idx + 1);
+        const schoolSelect = document.getElementById("schoolSelect");
+        const catSelect = document.getElementById("categorySelect");
+        const sIdx = parseInt(schoolSelect.value);
+        const cIdx = parseInt(catSelect.value);
+
+        if (!isNaN(sIdx) && schoolsData[sIdx] && !isNaN(cIdx) && categoriesData[cIdx]) {
+            const school = schoolsData[sIdx];
+            const cat = categoriesData[cIdx];
+            const padded = String(sIdx + 1).padStart(3, "0");
+
+            document.getElementById("certCategorySub").textContent = cat.name;
+            document.getElementById("certCategoryDesc").textContent = cat.name;
+            document.getElementById("certSchoolName").textContent = school.name;
+            document.getElementById("certSchoolCode").textContent = "KOD SEKOLAH: " + school.code;
+            document.getElementById("certSerialNo").textContent = `No. Siri Sijil: PPDB/UPI/ADNI/2026/${cat.code}-${padded}`;
         }
     }
 
-    function renderCertificate(school, serialNum) {
-        document.getElementById("certSchoolName").textContent = school.name;
-        document.getElementById("certSchoolCode").textContent = "KOD SEKOLAH: " + school.code;
-        const padded = String(serialNum).padStart(3, "0");
-        document.getElementById("certSerialNo").textContent = `No. Siri Sijil: PPDB/UPI/ADNI/2026/${padded}`;
+    function printCertificate() {
+        const originalTitle = document.title;
+        const sIdx = parseInt(document.getElementById("schoolSelect").value);
+        const cIdx = parseInt(document.getElementById("categorySelect").value);
+        if (!isNaN(sIdx) && !isNaN(cIdx)) {
+            const s = schoolsData[sIdx];
+            const c = categoriesData[cIdx];
+            document.title = `e-Sijil_${s.code}_${s.name}_${c.name}`.replace(/[^a-zA-Z0-9_-]/g, "_");
+        }
+        window.print();
+        setTimeout(() => { document.title = originalTitle; }, 1000);
     }
 
+    populateCategories();
     populateDropdown(schoolsData);
 </script>
 
