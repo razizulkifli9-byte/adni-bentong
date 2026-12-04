@@ -23,8 +23,11 @@
  line-height: 1.5;
  }
 
- /* Portal Top Bar */
+ /* Portal Top Bar (Sticky at top while scrolling) */
  .adni-portal-nav {
+ position: sticky;
+ top: 0;
+ z-index: 100;
  background: #ffffff;
  border-bottom: 2px solid #cbd5e1;
  padding: 8px 14px;
@@ -63,7 +66,7 @@
  border-color: #0f3d3e;
  }
 
- /* Top Navigation (Non-Sticky — Scrolls naturally with page) */
+ /* Top Navigation (Non-Sticky — Scrolls away with page) */
  .top-nav {
  position: relative;
  z-index: 50;
@@ -177,7 +180,7 @@
  overflow: hidden;
  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
  border: 1px solid #cbd5e1;
- scroll-margin-top: 16px;
+ scroll-margin-top: 64px;
  }
  .doa-header {
  background: linear-gradient(90deg, #0f3d3e 0%, #17595b 100%);
