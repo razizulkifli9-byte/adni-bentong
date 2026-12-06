@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pintu Gerbang ADNI | UPI PPD Bentong</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f3d3e;
+      --gold: #f59e0b;
+      --gold-light: #fde68a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', sans-serif; }
+    
+    body, html {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #072223;
+      color: #ffffff;
+    }
+
+    .gateway-scene {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      background-image: url('https://lh3.googleusercontent.com/d/1yl6f2R5hHLs_t6kIGGIRaLlQBkxwTl0X');
+      background-size: cover;
+      background-position: center 40%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .overlay-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(7, 34, 35, 0.72) 0%,
+        rgba(7, 34, 35, 0.25) 45%,
+        rgba(7, 34, 35, 0.82) 100%
+      );
+      pointer-events: none;
+    }
+
+    .top-header {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 1.5rem 1rem 0.5rem;
+    }
+    .logo-box {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 8px 18px;
+      border-radius: 14px;
+      border: 2.5px solid var(--gold);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+      margin-bottom: 0.65rem;
+    }
+    .logo-box img {
+      height: 68px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+    .unit-tag {
+      display: inline-block;
+      background: rgba(15, 61, 62, 0.85);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      padding: 0.3rem 1rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin-bottom: 0.45rem;
+    }
+    .main-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.35rem, 3.2vw, 2.35rem);
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.75);
+      letter-spacing: 0.04em;
+      line-height: 1.25;
+    }
+    .sub-symbol {
+      font-size: clamp(0.82rem, 1.5vw, 1rem);
+      color: #e2e8f0;
+      max-width: 720px;
+      margin: 0.35rem auto 0;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+    }
+
+    .mountain-click-zone {
+      position: relative;
+      z-index: 5;
+      flex: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hotspot {
+      position: absolute;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .hotspot-fpk { top: 38%; left: 16%; }
+    .hotspot-fpi { top: 56%; right: 16%; }
+
+    .pulse-dot {
+      width: 24px;
+      height: 24px;
+      background: var(--gold);
+      border: 3px solid #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.8);
+      animation: pulseRing 2s infinite;
+      flex-shrink: 0;
+    }
+    .hotspot-label {
+      background: rgba(9, 41, 42, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid var(--gold);
+      color: #ffffff;
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+      transition: all 0.2s ease;
+    }
+    .hotspot:hover .hotspot-label {
+      background: var(--gold);
+      color: #09292a;
+      transform: scale(1.04);
+    }
+
+    .info-card {
+      position: fixed;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.95);
+      z-index: 50;
+      width: 92%;
+      max-width: 680px;
+      max-height: 76vh;
+      overflow-y: auto;
+      background: rgba(9, 41, 42, 0.94);
+      backdrop-filter: blur(14px);
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      padding: 1.5rem 1.75rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    .info-card.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    .info-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(253, 230, 138, 0.3);
+      padding-bottom: 0.65rem;
+      margin-bottom: 0.9rem;
+    }
+    .info-card-header h2 {
+      font-size: 1.12rem;
+      color: var(--gold-light);
+      font-weight: 800;
+    }
+    .btn-close-card {
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: #ffffff;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-close-card:hover { background: #dc2626; }
+    .info-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      color: #f1f5f9;
+      line-height: 1.5;
+    }
+    .info-list li strong { color: #fbbf24; }
+    .relation-box {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      background: rgba(217, 119, 6, 0.18);
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      font-size: 0.86rem;
+      color: #fef3c7;
+    }
+
+    .bottom-dock {
+      position: relative;
+      z-index: 15;
+      text-align: center;
+      padding: 0.75rem 1rem 1.75rem;
+    }
+    .btn-anjung {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, #b45309 0%, #f59e0b 100%);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 0.95rem 2rem;
+      border-radius: 999px;
+      border: 2.5px solid #ffffff;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      transition: all 0.25s ease;
+    }
+    .btn-anjung:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 14px 35px rgba(245, 158, 11, 0.5);
+    }
+    .anjung-icon {
+      font-size: 1.45rem;
+      background: rgba(255, 255, 255, 0.22);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hint-text {
+      margin-top: 0.6rem;
+      font-size: 0.8rem;
+      color: #cbd5e1;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.85); }
+      70% { box-shadow: 0 0 0 16px rgba(245, 158, 11, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+    }
+
+    @media (max-width: 768px) {
+      .hotspot-fpk { top: 34%; left: 6%; }
+      .hotspot-fpi { top: 48%; right: 6%; }
+      .hotspot-label { font-size: 0.76rem; padding: 0.4rem 0.75rem; }
+      .logo-box img { height: 54px; }
+      .btn-anjung { padding: 0.8rem 1.4rem; font-size: 0.95rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="gateway-scene">
+    <div class="overlay-gradient"></div>
+
+    <header class="top-header">
+      <div class="logo-box">
+        <img src="https://lh3.googleusercontent.com/d/1sc4P8Nnx-A5D2SRq4iNbakvk4O4WGF3a" alt="Logo Rasmi PPD Bentong">
+      </div>
+      <br>
+      <div class="unit-tag">UNIT PENDIDIKAN ISLAM • SEKTOR PEMBELAJARAN • PPD BENTONG</div>
+      <h1 class="main-title">PORTAL GERBANG PELAPORAN &amp; e-SIJIL ADNI</h1>
+      <p class="sub-symbol">Gunung Tahan sebagai simbol puncak kemenjadian insan berteraskan Falsafah Program Adab dan Nilai (ADNI) Daerah Bentong &amp; Negeri Pahang</p>
+    </header>
+
+    <div class="mountain-click-zone" onclick="masukPortal()" title="Klik pada Gunung Tahan untuk masuk ke Portal Utama">
+      <div class="hotspot hotspot-fpk" 
+           onmouseenter="bukaKad('cardFPK')" 
+           onclick="event.stopPropagation(); bukaKad('cardFPK')">
+        <span class="pulse-dot"></span>
+        <span class="hotspot-label">🏔️ Puncak Falsafah Pendidikan Kebangsaan (FPK)</span>
+      </div>
+
+      <div class="hotspot hotspot-fpi" 
+           onmouseenter="bukaKad('cardFPI')" 
+           onclick="event.stopPropagation(); bukaKad('cardFPI')">
+        <span class="pulse-dot"></span>
+        <span class="hotspot-label">🕌 Teras Falsafah Pendidikan Islam (FPI)</span>
+      </div>
+    </div>
+
+    <div id="cardFPK" class="info-card" onmouseleave="tutupSemuaKad()">
+      <div class="info-card-header">
+        <h2>🏔️ Elemen Utama dalam Falsafah Pendidikan Kebangsaan (FPK)</h2>
+        <button class="btn-close-card" onclick="tutupSemuaKad()">✕</button>
+      </div>
+      <ul class="info-list">
+        <li>• <strong>Usaha Berterusan:</strong> Proses pembelajaran sepanjang hayat yang membantu individu menyesuaikan diri dengan perubahan zaman.</li>
+        <li>• <strong>Perkembangan JERI:</strong> Pembangunan potensi merangkumi empat aspek seimbang iaitu <strong>Jasmani</strong> (fizikal), <strong>Emosi</strong> (kestabilan perasaan), <strong>Rohani</strong> (nilai dan kerohanian), serta <strong>Intelek</strong> (pemikiran kritis dan kreatif).</li>
+        <li>• <strong>Kepercayaan kepada Tuhan:</strong> Penerimaan terhadap Pencipta dan kepatuhan agama sebagai asas pembentukan moral.</li>
+        <li>• <strong>Hasil Warganegara:</strong> Membentuk individu berilmu, berketerampilan, berakhlak mulia, dan berkeupayaan menyumbang kepada keharmonian keluarga, masyarakat, serta negara.</li>
+      </ul>
+    </div>
+
+    <div id="cardFPI" class="info-card" onmouseleave="tutupSemuaKad()">
+      <div class="info-card-header">
+        <h2>🕌 Elemen Utama dalam Falsafah Pendidikan Islam (FPI) KPM</h2>
+        <button class="btn-close-card" onclick="tutupSemuaKad()">✕</button>
+      </div>
+      <ul class="info-list">
+        <li>• <strong>Usaha Berterusan:</strong> Proses pendidikan sepanjang hayat secara formal dan tidak formal bagi memelihara ilmu serta iman.</li>
+        <li>• <strong>Tiga Teras Utama:</strong> Merangkumi penyampaian ilmu, kemahiran, dan penghayatan Islam.</li>
+        <li>• <strong>Sumber Rujukan:</strong> Berpandukan kepada Al-Quran dan As-Sunnah.</li>
+        <li>• <strong>Peranan Insan:</strong> Membentuk individu dengan tanggungjawab terhadap diri, masyarakat, alam, dan negara.</li>
+        <li>• <strong>Matlamat Keseimbangan:</strong> Mengejar kebaikan di dunia dan kesejahteraan abadi di akhirat (Al-Falah).</li>
+      </ul>
+      <div class="relation-box">
+        <strong>Hubungan dengan Falsafah Pendidikan Kebangsaan (FPK):</strong><br>
+        FPI melengkapi Falsafah Pendidikan Kebangsaan (FPK) untuk melahirkan insan seimbang dari segi jasmani, emosi, rohani, dan intelek (JERI) yang patuh kepada Tuhan. Di peringkat sekolah, ia dilaksanakan menerusi mata pelajaran Pendidikan Islam serta pelbagai program sokongan KPM (ADNI).
+      </div>
+    </div>
+
+    <footer class="bottom-dock">
+      <a href="portal.html" class="btn-anjung">
+        <span class="anjung-icon">🏛️</span>
+        <span>Masuk ke Anjung Utama Portal ADNI →</span>
+      </a>
+      <p class="hint-text">Sentuh titik bercahaya pada Gunung Tahan untuk menghayati FPK &amp; FPI • Klik pada Gunung atau Anjung Utama untuk meneruskan</p>
+    </footer>
+  </div>
+
+  <script>
+    function bukaKad(id) {
+      tutupSemuaKad();
+      document.getElementById(id).classList.add('active');
+    }
+    function tutupSemuaKad() {
+      document.querySelectorAll('.info-card').forEach(el => el.classList.remove('active'));
+    }
+    function masukPortal() {
+      window.location.href = 'portal.html';
+    }
+  </script>
+
+</body>
+</html>
