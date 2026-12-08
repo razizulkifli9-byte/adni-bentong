@@ -36,7 +36,7 @@
  box-shadow: 0 3px 14px rgba(0,0,0,0.16);
  }
  .topbar-inner {
- max-width: 1420px;
+ max-width: 1480px;
  margin: 0 auto;
  display: flex;
  flex-wrap: wrap;
@@ -102,7 +102,7 @@
  .btn-success:hover { background: #047857; }
 
  .container {
- max-width: 1420px;
+ max-width: 1480px;
  margin: 20px auto;
  padding: 0 20px 44px;
  }
@@ -281,8 +281,8 @@
  position: sticky;
  left: 52px;
  z-index: 19;
- min-width: 270px;
- max-width: 360px;
+ min-width: 260px;
+ max-width: 340px;
  }
  #takwimTable thead tr:nth-child(1) th:nth-child(2) {
  z-index: 39;
@@ -444,7 +444,7 @@
  box-shadow: 0 2px 8px rgba(15, 61, 62, 0.06);
  }
  .adni-portal-nav-inner {
- max-width: 1420px;
+ max-width: 1480px;
  margin: 0 auto;
  display: flex;
  flex-wrap: wrap;
@@ -516,7 +516,7 @@
 <main class="container">
  <div class="status-banner no-print">
  <div>
- <strong>📌 Status Draf Takwim 2027:</strong> Senarai program di bawah berasaskan ketetapan tahun 2026 yang dijangka kekal dilaksanakan pada tahun 2027. Tajuk rasmi BPI KPM dan tarikh muktamad akan dikemas kini secara langsung dari semasa ke semasa.
+ <strong>📌 Status Draf Takwim 2027:</strong> Senarai program di bawah berasaskan ketetapan tahun 2026 yang dijangka kekal dilaksanakan pada tahun 2027. Tajuk rasmi BPI KPM, tarikh muktamad dan sekolah tuan rumah akan dikemas kini secara langsung dari semasa ke semasa.
  </div>
  <div class="sync-badge" id="syncStatusPill">⚡ Mod Sedia</div>
  </div>
@@ -526,7 +526,7 @@
  <div class="card">
  <div class="toolbar no-print">
  <div class="filter-inputs">
- <input type="text" id="searchBox" placeholder="🔍 Cari nama aktiviti / program..." style="min-width:250px; flex:1;" oninput="renderTable()">
+ <input type="text" id="searchBox" placeholder="🔍 Cari nama aktiviti / sekolah tuan rumah..." style="min-width:250px; flex:1;" oninput="renderTable()">
  <select id="filterKat" onchange="renderTable()">
  <option value="ALL">Semua Kategori Program</option>
  <option value="Ko-Akademik & Dakwah">Ko-Akademik &amp; Dakwah</option>
@@ -549,7 +549,7 @@
  <div class="legend-box">
  <span><strong>Petunjuk Jadual:</strong></span>
  <span><span class="leg-swatch" style="background:#d9d9d9;"></span> <strong>Kotak Kelabu:</strong> Tiada pelaksanaan di peringkat tersebut bagi program berkenaan</span>
- <span><span class="tbd-pill">Belum Diputuskan</span> Menunggu ketetapan tarikh / tempat</span>
+ <span><span class="tbd-pill">Belum Diputuskan</span> Menunggu ketetapan tarikh / tuan rumah</span>
  <span><span class="date-pill">Tarikh Tetap</span> Sudah dimuktamadkan</span>
  </div>
 
@@ -560,14 +560,15 @@
  <th rowspan="2">BIL.</th>
  <th rowspan="2">AKTIVITI / PROGRAM</th>
  <th>PERINGKAT SEKOLAH / ZON</th>
- <th>PERINGKAT DAERAH BENTONG</th>
+ <th colspan="2">PERINGKAT DAERAH BENTONG</th>
  <th colspan="2">PERINGKAT NEGERI PAHANG</th>
  <th colspan="2">PERINGKAT KEBANGSAAN</th>
  <th rowspan="2" id="thAdminCol" style="display:none; min-width:110px;">TINDAKAN</th>
  </tr>
  <tr>
  <th>TARIKH ZON</th>
- <th>TARIKH DAERAH</th>
+ <th>TARIKH</th>
+ <th>SEKOLAH TUAN RUMAH</th>
  <th>TARIKH</th>
  <th>DAERAH</th>
  <th>TARIKH</th>
@@ -589,7 +590,7 @@
  </div>
 
  <div id="loginSection">
- <p style="font-size:0.85rem; color:var(--muted); margin-bottom:12px;">Masukkan kata laluan pentadbir Unit Pendidikan Islam PPD Bentong (<strong>PPDBentong2026</strong>) untuk mengemas kini tajuk program, tarikh, atau tempat.</p>
+ <p style="font-size:0.85rem; color:var(--muted); margin-bottom:12px;">Masukkan kata laluan pentadbir Unit Pendidikan Islam PPD Bentong (<strong>PPDBentong2026</strong>) untuk mengemas kini tajuk program, tarikh, atau sekolah tuan rumah.</p>
  <div class="form-group" style="margin-bottom:14px;">
  <label>Kata Laluan Pentadbir</label>
  <input type="password" id="pwdInput" placeholder="Masukkan kata laluan..." onkeydown="if(event.key==='Enter') doAdminLogin()">
@@ -603,8 +604,8 @@
  <div id="settingsSection" style="display:none;">
  <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-left:4px solid #059669; padding:10px 14px; border-radius:8px; font-size:0.82rem; color:#14532d; margin-bottom:14px;">
  <strong>💡 Cara Simpan Kekal untuk Semua Pengguna:</strong><br>
- 1. Sunting tarikh terus di jadual takwim (perubahan anda kini dikunci dan tidak akan dipadam oleh Google Sheet kosong).<br>
- 2. Klik butang <strong>"📋 Salin Kod Data untuk GitHub"</strong> di bawah dan gantikan baris <code>const DEFAULT_TAKWIM = [...]</code> di GitHub supaya semua sekolah nampak tarikh terkini!
+ 1. Sunting tarikh dan sekolah tuan rumah terus di jadual takwim (perubahan anda dikunci dan tidak akan dipadam oleh Google Sheet kosong).<br>
+ 2. Klik butang <strong>"📋 Salin Kod Data untuk GitHub"</strong> di bawah dan gantikan baris <code>const DEFAULT_TAKWIM = [...]</code> di GitHub supaya semua sekolah nampak kemas kini terkini!
  </div>
 
  <div class="form-group" style="margin-bottom:12px;">
@@ -672,8 +673,9 @@
  <label class="chk-row"><input type="checkbox" id="edGreyZon"> Tandakan kotak kelabu (Tiada di peringkat ini)</label>
  </div>
  <div class="form-group" style="background:#f8fafc; padding:10px; border-radius:8px; border:1px solid #e2e8f0;">
- <label>2. Peringkat Daerah Bentong (Tarikh)</label>
- <input type="text" id="edTarikhDaerah" placeholder="Cth: 12 Mei 2027">
+ <label>2. Peringkat Daerah Bentong (Tarikh &amp; Sekolah Tuan Rumah)</label>
+ <input type="text" id="edTarikhDaerah" placeholder="Tarikh (cth: 12 Mei 2027)" style="margin-bottom:6px;">
+ <input type="text" id="edSekolahDaerah" placeholder="Sekolah Tuan Rumah (cth: SK Sulaiman)">
  <label class="chk-row"><input type="checkbox" id="edGreyDaerah"> Tandakan kotak kelabu (Tiada di peringkat ini)</label>
  </div>
  </div>
@@ -705,374 +707,18 @@
 
 <script>
 const DEFAULT_TAKWIM = [
-  {
-    "id": "gs_0",
-    "aktiviti": "MAHRAJAN AL-QURAN, NASYID DAN KHAT SEKOLAH-SEKOLAH (MQNKSS) KEMENTERIAN PENDIDIKAN",
-    "kategori": "Ko-Akademik & Dakwah",
-    "catatan": "",
-    "tarikhZon": "FEBRUARI 2027",
-    "greyZon": false,
-    "tarikhDaerah": "MAC 2027",
-    "greyDaerah": false,
-    "tarikhNegeri": "",
-    "daerahNegeri": "",
-    "greyNegeri": false,
-    "tarikhKebangsaan": "",
-    "negeriKebangsaan": "",
-    "greyKebangsaan": false
-  },
-  {
-    "id": "gs_1",
-    "aktiviti": "KARNIVAL FITRAH MURID ORANG ASLI (KAFOA)",
-    "kategori": "Ko-Akademik & Dakwah",
-    "tarikhZon": "",
-    "greyZon": true,
-    "tarikhDaerah": "",
-    "greyDaerah": true,
-    "tarikhNegeri": "",
-    "daerahNegeri": "",
-    "greyNegeri": false,
-    "tarikhKebangsaan": "",
-    "negeriKebangsaan": "",
-    "greyKebangsaan": false,
-    "catatan": ""
-  },
-  {
-    "id": "gs_2",
-    "aktiviti": "KEM DAIE PENA MUDA (KDPM)",
-    "kategori": "Ko-Akademik & Dakwah",
-    "catatan": "",
-    "tarikhZon": "FEBRUARI 2027",
-    "greyZon": false,
-    "tarikhDaerah": "MAC 2027",
-    "greyDaerah": false,
-    "tarikhNegeri": "",
-    "daerahNegeri": "",
-    "greyNegeri": false,
-    "tarikhKebangsaan": "",
-    "negeriKebangsaan": "",
-    "greyKebangsaan": false
-  },
-  {
-    "id": "gs_3",
-    "aktiviti": "MAHRAJAN AL-QURAN, NASYID DAN KHAT SEKOLAH-SEKOLAH JENIS KEBANGSAAN (MQNKSSJK) KEMENTERIAN PENDIDIKAN",
-    "kategori": "Ko-Akademik & Dakwah",
-    "catatan": "",
-    "tarikhZon": "FEBRUARI 2027",
-    "greyZon": false,
-    "tarikhDaerah": "APRIL 2027",
-    "greyDaerah": false,
-    "tarikhNegeri": "",
-    "daerahNegeri": "",
-    "greyNegeri": true,
-    "tarikhKebangsaan": "",
-    "negeriKebangsaan": "",
-    "greyKebangsaan": true
-  },
-  {
-    "id": "gs_4",
-    "aktiviti": "MULTAQA GURU-GURU PENDIDIKAN ISLAM",
-    "kategori": "Profesionalisme Guru",
-    "catatan": "",
-    "tarikhZon": "",
-    "greyZon": true,
-    "tarikhDaerah": "OKTOBER 2027",
-    "greyDaerah": false,
-    "tarikhNegeri": "",
-    "daerahNegeri": "",
-    "greyNegeri": true,
-    "tarikhKebangsaan": "",
-    "negeriKebangsaan": "",
-    "greyKebangsaan": true
-  },
-  {
-    "id": "gs_5",
-    "aktiviti": "AKTIVITI ADAB DAN NILAI",
-    "kategori": "Program ADNI",
-    "catatan": "",
-    "tarikhZon": "FEBRUARI - NOVEMBER 2027",
-    "greyZon": false,
-    "tarikhDaerah": "",
-    "greyDaerah": true,
-    "tarikhNegeri": "",
-    "daerahNegeri": "",
-    "greyNegeri": true,
-    "tarikhKebangsaan": "",
-    "negeriKebangsaan": "",
-    "greyKebangsaan": true
-  },
-  {
-    "id": "gs_6",
-    "aktiviti": "PENGHAYATAN HADIS 40 IMAM NAWAWI",
-    "kategori": "Program ADNI",
-    "catatan": "",
-    "tarikhZon": "FEBRUARI - NOVEMBER 2027",
-    "greyZon": false,
-    "tarikhDaerah": "",
-    "greyDaerah": true,
-    "tarikhNegeri": "",
-    "daerahNegeri": "",
-    "greyNegeri": true,
-    "tarikhKebangsaan": "",
-    "negeriKebangsaan": "",
-    "greyKebangsaan": true
-  },
-  {
-    "id": "gs_7",
-    "aktiviti": "KELAS TAKMIR KPM (SEKOLAH MENENGAH BERASRAMA)",
-    "kategori": "Program ADNI",
-    "catatan": "",
-    "tarikhZon": "SETIAP HARI",
-    "greyZon": false,
-    "tarikhDaerah": "",
-    "greyDaerah": true,
-    "tarikhNegeri": "",
-    "daerahNegeri": "",
-    "greyNegeri": true,
-    "tarikhKebangsaan": "",
-    "negeriKebangsaan": "",
-    "greyKebangsaan": true
-  },
-  {
-    "id": "gs_8",
-    "aktiviti": "MANUAL KESEDARAN SIVIK DAN AMALAN NILAI MURNI",
-    "kategori": "Program ADNI",
-    "catatan": "",
-    "tarikhZon": "WAKTU PERHIMPUNAN SEKOLAH",
-    "greyZon": false,
-    "tarikhDaerah": "",
-    "greyDaerah": true,
-    "tarikhNegeri": "",
-    "daerahNegeri": "",
-    "greyNegeri": true,
-    "tarikhKebangsaan": "",
-    "negeriKebangsaan": "",
-    "greyKebangsaan": true
-  },
-  {
-    "id": "gs_9",
-    "aktiviti": "PENARAFAN SURAU IMARAH SEKOLAH-SEKOLAH (PERSISS)",
-    "kategori": "Program ADNI",
-    "catatan": "",
-    "tarikhZon": "MEI 2027",
-    "greyZon": false,
-    "tarikhDaerah": "",
-    "greyDaerah": true,
-    "tarikhNegeri": "",
-    "daerahNegeri": "",
-    "greyNegeri": true,
-    "tarikhKebangsaan": "",
-    "negeriKebangsaan": "",
-    "greyKebangsaan": true
-  },
-  {
-    "id": "gs_10",
-    "aktiviti": "SEKOLAH SHOWCASE HADIS 40 IMAM NAWAWI (SEKOLAH TERPILIH)",
-    "kategori": "Program ADNI (Terpilih)",
-    "tarikhZon": "",
-    "greyZon": true,
-    "tarikhDaerah": "",
-    "greyDaerah": true,
-    "tarikhNegeri": "",
-    "daerahNegeri": "",
-    "greyNegeri": false,
-    "tarikhKebangsaan": "",
-    "negeriKebangsaan": "",
-    "greyKebangsaan": true,
-    "catatan": ""
-  },
-  {
-    "id": "gs_11",
-    "aktiviti": "PROGRAM LESTARI ADAB DAN NILAI (SEKOLAH TERPILIH)",
-    "kategori": "Program ADNI (Terpilih)",
-    "tarikhZon": "",
-    "greyZon": true,
-    "tarikhDaerah": "",
-    "greyDaerah": true,
-    "tarikhNegeri": "",
-    "daerahNegeri": "",
-    "greyNegeri": false,
-    "tarikhKebangsaan": "",
-    "negeriKebangsaan": "",
-    "greyKebangsaan": true,
-    "catatan": ""
-  },
-  {
-    "id": "gs_12",
-    "aktiviti": "PROGRAM KHATAM AL-QURAN",
-    "kategori": "Program ADNI",
-    "catatan": "",
-    "tarikhZon": "FEBRUARI - OKTOBER 2027",
-    "greyZon": false,
-    "tarikhDaerah": "",
-    "greyDaerah": true,
-    "tarikhNegeri": "",
-    "daerahNegeri": "",
-    "greyNegeri": true,
-    "tarikhKebangsaan": "",
-    "negeriKebangsaan": "",
-    "greyKebangsaan": true
-  },
-  {
-    "id": "gs_13",
-    "aktiviti": "INFAK RAMADAN",
-    "kategori": "Program ADNI",
-    "catatan": "",
-    "tarikhZon": "",
-    "greyZon": true,
-    "tarikhDaerah": "JANUARI 2027",
-    "greyDaerah": false,
-    "tarikhNegeri": "",
-    "daerahNegeri": "",
-    "greyNegeri": false,
-    "tarikhKebangsaan": "",
-    "negeriKebangsaan": "",
-    "greyKebangsaan": true
-  },
-  {
-    "id": "t_1796729674891",
-    "aktiviti": "LIBAT URUS KETUA PANITIA PENDIDIKAN ISLAM BENTONG",
-    "kategori": "Program ADNI",
-    "catatan": "",
-    "tarikhZon": "",
-    "greyZon": true,
-    "tarikhDaerah": "19 JANUARI 2027",
-    "greyDaerah": false,
-    "tarikhNegeri": "",
-    "daerahNegeri": "",
-    "greyNegeri": true,
-    "tarikhKebangsaan": "",
-    "negeriKebangsaan": "",
-    "greyKebangsaan": true
-  },
-  {
-    "id": "t_1796729793990",
-    "aktiviti": "DIALOG PRESTASI PRESTASI AL-QURAN SEKOLAH RENDAH",
-    "kategori": "Profesionalisme Guru",
-    "catatan": "",
-    "tarikhZon": "",
-    "greyZon": true,
-    "tarikhDaerah": "2 FEBRUARI 2027",
-    "greyDaerah": false,
-    "tarikhNegeri": "",
-    "daerahNegeri": "",
-    "greyNegeri": true,
-    "tarikhKebangsaan": "",
-    "negeriKebangsaan": "",
-    "greyKebangsaan": true
-  },
-  {
-    "id": "t_1796729851153",
-    "aktiviti": "DIALOG PRESTASI SPM PENDIDIKAN ISLAM DAN TASAWWUR",
-    "kategori": "Program ADNI",
-    "catatan": "",
-    "tarikhZon": "",
-    "greyZon": true,
-    "tarikhDaerah": "6 APRIL 2027",
-    "greyDaerah": false,
-    "tarikhNegeri": "",
-    "daerahNegeri": "",
-    "greyNegeri": true,
-    "tarikhKebangsaan": "",
-    "negeriKebangsaan": "",
-    "greyKebangsaan": true
-  },
-  {
-    "id": "t_1796729907808",
-    "aktiviti": "MUKHAYYAM ARABI DAERAH BENTONG",
-    "kategori": "Program ADNI",
-    "catatan": "",
-    "tarikhZon": "",
-    "greyZon": true,
-    "tarikhDaerah": "23-24 APRIL 2027",
-    "greyDaerah": false,
-    "tarikhNegeri": "",
-    "daerahNegeri": "BENTONG",
-    "greyNegeri": false,
-    "tarikhKebangsaan": "",
-    "negeriKebangsaan": "",
-    "greyKebangsaan": true
-  },
-  {
-    "id": "t_1796730002469",
-    "aktiviti": "PENGUMPULAN DATA DATA EQUIP",
-    "kategori": "Program ADNI",
-    "catatan": "",
-    "tarikhZon": "",
-    "greyZon": true,
-    "tarikhDaerah": "Mulai 25hb setiap bulan",
-    "greyDaerah": false,
-    "tarikhNegeri": "",
-    "daerahNegeri": "",
-    "greyNegeri": true,
-    "tarikhKebangsaan": "",
-    "negeriKebangsaan": "",
-    "greyKebangsaan": true
-  },
-  {
-    "id": "t_1796730066502",
-    "aktiviti": "BIMBINGAN PENCAPAIAN PENDIDIKAN ISLAM SEKOLAH RENDAH DAN SEKOLAH MENENGAH",
-    "kategori": "Program ADNI",
-    "catatan": "",
-    "tarikhZon": "",
-    "greyZon": true,
-    "tarikhDaerah": "MAC - NOVEMBER 2027",
-    "greyDaerah": false,
-    "tarikhNegeri": "",
-    "daerahNegeri": "",
-    "greyNegeri": true,
-    "tarikhKebangsaan": "",
-    "negeriKebangsaan": "",
-    "greyKebangsaan": true
-  },
-  {
-    "id": "t_1796730132068",
-    "aktiviti": "PROGRAM PENINGKATAN PRESTASI SPM PENDIDIKAN ISLAM DAN TASAWWUR ISLAM",
-    "kategori": "Program ADNI",
-    "catatan": "",
-    "tarikhZon": "",
-    "greyZon": true,
-    "tarikhDaerah": "JUN - SEPTEMBER 2027",
-    "greyDaerah": false,
-    "tarikhNegeri": "",
-    "daerahNegeri": "",
-    "greyNegeri": true,
-    "tarikhKebangsaan": "",
-    "negeriKebangsaan": "",
-    "greyKebangsaan": true
-  },
-  {
-    "id": "t_1796730200905",
-    "aktiviti": "BENGKEL PENINGKATAN PROFESIONALISME GPI: TULISAN JAWI",
-    "kategori": "Profesionalisme Guru",
-    "catatan": "",
-    "tarikhZon": "",
-    "greyZon": true,
-    "tarikhDaerah": "10 OGOS 2027",
-    "greyDaerah": false,
-    "tarikhNegeri": "",
-    "daerahNegeri": "",
-    "greyNegeri": true,
-    "tarikhKebangsaan": "",
-    "negeriKebangsaan": "",
-    "greyKebangsaan": true
-  },
-  {
-    "id": "t_1796730251629",
-    "aktiviti": "BENGKEL PENINGKATAN PROFESIONALISME GPI: KEMAHIRAN AL-QURAN",
-    "kategori": "Profesionalisme Guru",
-    "catatan": "",
-    "tarikhZon": "",
-    "greyZon": true,
-    "tarikhDaerah": "17 OGOS 2027",
-    "greyDaerah": false,
-    "tarikhNegeri": "",
-    "daerahNegeri": "",
-    "greyNegeri": true,
-    "tarikhKebangsaan": "",
-    "negeriKebangsaan": "",
-    "greyKebangsaan": true
-  }
+  {"id": "t1", "aktiviti": "MAHRAJAN AL-QURAN, NASYID DAN KHAT SEKOLAH-SEKOLAH (MQNKSS) KEMENTERIAN PENDIDIKAN", "kategori": "Ko-Akademik & Dakwah", "tarikhZon": "", "greyZon": false, "tarikhDaerah": "", "sekolahDaerah": "", "greyDaerah": false, "tarikhNegeri": "", "daerahNegeri": "", "greyNegeri": false, "tarikhKebangsaan": "", "negeriKebangsaan": "", "greyKebangsaan": false, "catatan": ""},
+  {"id": "t2", "aktiviti": "KARNIVAL FITRAH MURID ORANG ASLI (KAFOA)", "kategori": "Ko-Akademik & Dakwah", "tarikhZon": "", "greyZon": true, "tarikhDaerah": "", "sekolahDaerah": "", "greyDaerah": true, "tarikhNegeri": "", "daerahNegeri": "", "greyNegeri": false, "tarikhKebangsaan": "", "negeriKebangsaan": "", "greyKebangsaan": false, "catatan": ""},
+  {"id": "t3", "aktiviti": "KEM DAIE PENA MUDA (KDPM)", "kategori": "Ko-Akademik & Dakwah", "tarikhZon": "", "greyZon": false, "tarikhDaerah": "", "sekolahDaerah": "", "greyDaerah": false, "tarikhNegeri": "", "daerahNegeri": "", "greyNegeri": false, "tarikhKebangsaan": "", "negeriKebangsaan": "", "greyKebangsaan": false, "catatan": ""},
+  {"id": "t4", "aktiviti": "MAHRAJAN AL-QURAN, NASYID DAN KHAT SEKOLAH-SEKOLAH JENIS KEBANGSAAN (MQNKSSJK) KEMENTERIAN PENDIDIKAN", "kategori": "Ko-Akademik & Dakwah", "tarikhZon": "", "greyZon": false, "tarikhDaerah": "", "sekolahDaerah": "", "greyDaerah": false, "tarikhNegeri": "", "daerahNegeri": "", "greyNegeri": true, "tarikhKebangsaan": "", "negeriKebangsaan": "", "greyKebangsaan": true, "catatan": ""},
+  {"id": "t5", "aktiviti": "MULTAQA GURU-GURU PENDIDIKAN ISLAM", "kategori": "Profesionalisme Guru", "tarikhZon": "", "greyZon": true, "tarikhDaerah": "", "sekolahDaerah": "", "greyDaerah": false, "tarikhNegeri": "", "daerahNegeri": "", "greyNegeri": true, "tarikhKebangsaan": "", "negeriKebangsaan": "", "greyKebangsaan": true, "catatan": ""},
+  {"id": "t6", "aktiviti": "AKTIVITI ADAB DAN NILAI", "kategori": "Program Unit Adab dan Nilai Islam (ADNI) (Semua Sekolah)", "tarikhZon": "", "greyZon": false, "tarikhDaerah": "", "sekolahDaerah": "", "greyDaerah": true, "tarikhNegeri": "", "daerahNegeri": "", "greyNegeri": true, "tarikhKebangsaan": "", "negeriKebangsaan": "", "greyKebangsaan": true, "catatan": ""},
+  {"id": "t7", "aktiviti": "PENGHAYATAN HADIS 40 IMAM NAWAWI", "kategori": "Program Unit Adab dan Nilai Islam (ADNI) (Semua Sekolah)", "tarikhZon": "", "greyZon": false, "tarikhDaerah": "", "sekolahDaerah": "", "greyDaerah": true, "tarikhNegeri": "", "daerahNegeri": "", "greyNegeri": true, "tarikhKebangsaan": "", "negeriKebangsaan": "", "greyKebangsaan": true, "catatan": ""},
+  {"id": "t8", "aktiviti": "KELAS TAKMIR KPM (SEKOLAH MENENGAH BERASRAMA)", "kategori": "Program Unit Adab dan Nilai Islam (ADNI) (Semua Sekolah)", "tarikhZon": "", "greyZon": false, "tarikhDaerah": "", "sekolahDaerah": "", "greyDaerah": true, "tarikhNegeri": "", "daerahNegeri": "", "greyNegeri": true, "tarikhKebangsaan": "", "negeriKebangsaan": "", "greyKebangsaan": true, "catatan": ""},
+  {"id": "t9", "aktiviti": "MANUAL KESEDARAN SIVIK DAN AMALAN NILAI MURNI", "kategori": "Program Unit Adab dan Nilai Islam (ADNI) (Semua Sekolah)", "tarikhZon": "", "greyZon": false, "tarikhDaerah": "", "sekolahDaerah": "", "greyDaerah": true, "tarikhNegeri": "", "daerahNegeri": "", "greyNegeri": true, "tarikhKebangsaan": "", "negeriKebangsaan": "", "greyKebangsaan": true, "catatan": ""},
+  {"id": "t10", "aktiviti": "PENARAFAN SURAU IMARAH SEKOLAH-SEKOLAH (PERSISS)", "kategori": "Program Unit Adab dan Nilai Islam (ADNI) (Semua Sekolah)", "tarikhZon": "", "greyZon": false, "tarikhDaerah": "", "sekolahDaerah": "", "greyDaerah": true, "tarikhNegeri": "", "daerahNegeri": "", "greyNegeri": true, "tarikhKebangsaan": "", "negeriKebangsaan": "", "greyKebangsaan": true, "catatan": ""},
+  {"id": "t11", "aktiviti": "SEKOLAH SHOWCASE HADIS 40 IMAM NAWAWI (SEKOLAH TERPILIH)", "kategori": "Program Unit Adab dan Nilai Islam (ADNI) (Sekolah Terpilih)", "tarikhZon": "", "greyZon": true, "tarikhDaerah": "", "sekolahDaerah": "", "greyDaerah": true, "tarikhNegeri": "", "daerahNegeri": "", "greyNegeri": false, "tarikhKebangsaan": "", "negeriKebangsaan": "", "greyKebangsaan": true, "catatan": ""},
+  {"id": "t12", "aktiviti": "PROGRAM LESTARI ADAB DAN NILAI (SEKOLAH TERPILIH)", "kategori": "Program Unit Adab dan Nilai Islam (ADNI) (Sekolah Terpilih)", "tarikhZon": "", "greyZon": true, "tarikhDaerah": "", "sekolahDaerah": "", "greyDaerah": true, "tarikhNegeri": "", "daerahNegeri": "", "greyNegeri": false, "tarikhKebangsaan": "", "negeriKebangsaan": "", "greyKebangsaan": true, "catatan": ""}
 ];
 
 const TAKWIM_DATA_KEY = 'ppd_bentong_takwim_2027_data_v2';
@@ -1121,6 +767,7 @@ function loadLocalTakwim() {
  const parsed = JSON.parse(raw);
  if (Array.isArray(parsed) && parsed.length > 0) {
  takwimList = parsed.map(item => ({
+ sekolahDaerah: '',
  ...item,
  kategori: normalizeCategory(item.kategori)
  }));
@@ -1187,7 +834,12 @@ function renderTable() {
 
  const filtered = takwimList.filter(item => {
  const itemKat = normalizeCategory(item.kategori);
- if (q && !item.aktiviti.toUpperCase().includes(q) && !(item.catatan || '').toUpperCase().includes(q)) return false;
+ const matchText =
+ item.aktiviti.toUpperCase().includes(q) ||
+ (item.catatan || '').toUpperCase().includes(q) ||
+ (item.sekolahDaerah || '').toUpperCase().includes(q) ||
+ (item.daerahNegeri || '').toUpperCase().includes(q);
+ if (q && !matchText) return false;
  if (fKat !== 'ALL' && itemKat !== fKat) return false;
  if (fPer === 'ZON' && item.greyZon) return false;
  if (fPer === 'DAERAH' && item.greyDaerah) return false;
@@ -1201,7 +853,7 @@ function renderTable() {
 
  const tbody = document.getElementById('takwimBody');
  if (filtered.length === 0) {
- tbody.innerHTML = `<tr><td colspan="${isAdmin ? 9 : 8}" style="text-align:center; padding:24px; color:var(--muted);">Tiada program ditemui berdasarkan carian atau penapis dipilih.</td></tr>`;
+ tbody.innerHTML = `<tr><td colspan="${isAdmin ? 10 : 9}" style="text-align:center; padding:24px; color:var(--muted);">Tiada program ditemui berdasarkan carian atau penapis dipilih.</td></tr>`;
  return;
  }
 
@@ -1211,8 +863,8 @@ function renderTable() {
  : `<td class="cell-open">${formatCellValue(item.tarikhZon, true)}</td>`;
 
  const cDaerah = item.greyDaerah
- ? `<td class="cell-grey">—</td>`
- : `<td class="cell-open">${formatCellValue(item.tarikhDaerah, true)}</td>`;
+ ? `<td class="cell-grey">—</td><td class="cell-grey">—</td>`
+ : `<td class="cell-open">${formatCellValue(item.tarikhDaerah, true)}</td><td class="cell-open">${formatCellValue(item.sekolahDaerah, false)}</td>`;
 
  const cNegeri = item.greyNegeri
  ? `<td class="cell-grey">—</td><td class="cell-grey">—</td>`
@@ -1323,6 +975,7 @@ function openRowEditor(id) {
  document.getElementById('edTarikhZon').value = item.tarikhZon || '';
  document.getElementById('edGreyZon').checked = !!item.greyZon;
  document.getElementById('edTarikhDaerah').value = item.tarikhDaerah || '';
+ document.getElementById('edSekolahDaerah').value = item.sekolahDaerah || '';
  document.getElementById('edGreyDaerah').checked = !!item.greyDaerah;
  document.getElementById('edTarikhNegeri').value = item.tarikhNegeri || '';
  document.getElementById('edDaerahNegeri').value = item.daerahNegeri || '';
@@ -1339,6 +992,7 @@ function openRowEditor(id) {
  document.getElementById('edTarikhZon').value = '';
  document.getElementById('edGreyZon').checked = false;
  document.getElementById('edTarikhDaerah').value = '';
+ document.getElementById('edSekolahDaerah').value = '';
  document.getElementById('edGreyDaerah').checked = false;
  document.getElementById('edTarikhNegeri').value = '';
  document.getElementById('edDaerahNegeri').value = '';
@@ -1360,6 +1014,7 @@ function saveRowEdit(e) {
  tarikhZon: document.getElementById('edTarikhZon').value.trim(),
  greyZon: document.getElementById('edGreyZon').checked,
  tarikhDaerah: document.getElementById('edTarikhDaerah').value.trim(),
+ sekolahDaerah: document.getElementById('edSekolahDaerah').value.trim().toUpperCase(),
  greyDaerah: document.getElementById('edGreyDaerah').checked,
  tarikhNegeri: document.getElementById('edTarikhNegeri').value.trim(),
  daerahNegeri: document.getElementById('edDaerahNegeri').value.trim().toUpperCase(),
@@ -1380,7 +1035,7 @@ function saveRowEdit(e) {
  closeModal('rowModal');
  renderKPIs();
  renderTable();
- showToast('✅ Tarikh & program disimpan dan dikunci daripada ditimpa!');
+ showToast('✅ Tarikh & sekolah tuan rumah disimpan dan dikunci!');
 }
 
 function deleteRow(id) {
@@ -1405,6 +1060,7 @@ function resetTakwimDefault() {
 
 function copyJsonForGitHub() {
  const cleanList = takwimList.map(item => ({
+ sekolahDaerah: '',
  ...item,
  kategori: normalizeCategory(item.kategori)
  }));
@@ -1423,6 +1079,7 @@ function exportTakwimExcel() {
  'KATEGORI': normalizeCategory(x.kategori),
  'TARIKH ZON': x.greyZon ? 'TIADA' : (x.tarikhZon || 'BELUM DIPUTUSKAN'),
  'TARIKH DAERAH': x.greyDaerah ? 'TIADA' : (x.tarikhDaerah || 'BELUM DIPUTUSKAN'),
+ 'SEKOLAH TUAN RUMAH': x.greyDaerah ? 'TIADA' : (x.sekolahDaerah || '-'),
  'TARIKH NEGERI': x.greyNegeri ? 'TIADA' : (x.tarikhNegeri || 'BELUM DIPUTUSKAN'),
  'DAERAH TUAN RUMAH': x.greyNegeri ? 'TIADA' : (x.daerahNegeri || '-'),
  'TARIKH KEBANGSAAN': x.greyKebangsaan ? 'TIADA' : (x.tarikhKebangsaan || 'BELUM DIPUTUSKAN'),
@@ -1443,6 +1100,7 @@ function exportTakwimCsvForSheet() {
  'KATEGORI': normalizeCategory(x.kategori),
  'TARIKH_ZON': x.greyZon ? 'TIADA' : x.tarikhZon,
  'TARIKH_DAERAH': x.greyDaerah ? 'TIADA' : x.tarikhDaerah,
+ 'SEKOLAH_DAERAH': x.greyDaerah ? 'TIADA' : (x.sekolahDaerah || ''),
  'TARIKH_NEGERI': x.greyNegeri ? 'TIADA' : x.tarikhNegeri,
  'DAERAH_NEGERI': x.greyNegeri ? 'TIADA' : x.daerahNegeri,
  'TARIKH_KEBANGSAAN': x.greyKebangsaan ? 'TIADA' : x.tarikhKebangsaan,
@@ -1496,6 +1154,7 @@ async function syncSheetData(manual) {
  tarikhZon: cleanVal(r['TARIKH_ZON'] || r['TARIKH ZON']),
  greyZon: isGrey(r['TARIKH_ZON'] || r['TARIKH ZON']),
  tarikhDaerah: cleanVal(r['TARIKH_DAERAH'] || r['TARIKH DAERAH']),
+ sekolahDaerah: cleanVal(r['SEKOLAH_DAERAH'] || r['SEKOLAH TUAN RUMAH']),
  greyDaerah: isGrey(r['TARIKH_DAERAH'] || r['TARIKH DAERAH']),
  tarikhNegeri: cleanVal(r['TARIKH_NEGERI'] || r['TARIKH NEGERI']),
  daerahNegeri: cleanVal(r['DAERAH_NEGERI'] || r['DAERAH']),
