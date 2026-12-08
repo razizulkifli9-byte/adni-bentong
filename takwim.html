@@ -276,4 +276,920 @@
  font-weight: 800;
  color: var(--primary);
  }
- #
+ #takwimTable thead tr:nth-child(1) th:nth-child(2),
+ #takwimTable tbody td:nth-child(2) {
+ position: sticky;
+ left: 52px;
+ z-index: 19;
+ min-width: 260px;
+ max-width: 340px;
+ }
+ #takwimTable thead tr:nth-child(1) th:nth-child(2) {
+ z-index: 39;
+ background: #09292a;
+ text-align: left;
+ }
+ #takwimTable tbody td:nth-child(2) {
+ background: #ffffff;
+ font-weight: 700;
+ color: #0f172a;
+ border-right: 2px solid #94a3b8;
+ }
+ #takwimTable tbody tr:hover td:nth-child(2) {
+ background: #f0fdf4;
+ }
+
+ td.cell-grey {
+ background-color: var(--grey-cell) !important;
+ background-image: repeating-linear-gradient(
+ 45deg,
+ rgba(255,255,255,0.18),
+ rgba(255,255,255,0.18) 6px,
+ transparent 6px,
+ transparent 12px
+ );
+ text-align: center;
+ color: #64748b;
+ font-size: 0.74rem;
+ }
+ td.cell-open {
+ background: #ffffff;
+ text-align: center;
+ min-width: 120px;
+ }
+ .tbd-pill {
+ display: inline-block;
+ background: #fef3c7;
+ color: #92400e;
+ border: 1px dashed #f59e0b;
+ padding: 2px 8px;
+ border-radius: 999px;
+ font-size: 0.73rem;
+ font-weight: 600;
+ }
+ .date-pill {
+ display: inline-block;
+ background: #d1fae5;
+ color: #065f46;
+ border: 1px solid #6ee7b7;
+ padding: 3px 9px;
+ border-radius: 6px;
+ font-size: 0.78rem;
+ font-weight: 700;
+ }
+ .loc-text {
+ font-weight: 600;
+ color: #1e3a8a;
+ font-size: 0.8rem;
+ }
+ .cat-sub {
+ display: inline-block;
+ margin-top: 4px;
+ font-size: 0.71rem;
+ font-weight: 600;
+ color: #0f766e;
+ background: #f0fdfa;
+ border: 1px solid #ccfbf1;
+ padding: 1px 7px;
+ border-radius: 999px;
+ }
+
+ /* Modal */
+ .modal-backdrop {
+ display: none;
+ position: fixed;
+ inset: 0;
+ background: rgba(15, 23, 42, 0.65);
+ z-index: 200;
+ align-items: center;
+ justify-content: center;
+ padding: 16px;
+ }
+ .modal-backdrop.open { display: flex; }
+ .modal-box {
+ background: #fff;
+ border-radius: 14px;
+ max-width: 740px;
+ width: 100%;
+ max-height: 90vh;
+ overflow-y: auto;
+ padding: 22px 24px;
+ box-shadow: 0 20px 45px rgba(0,0,0,0.28);
+ }
+ .modal-header {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ border-bottom: 1px solid #e2e8f0;
+ padding-bottom: 10px;
+ margin-bottom: 14px;
+ }
+ .modal-header h3 { color: var(--primary); font-size: 1.05rem; }
+ .form-grid-2 {
+ display: grid;
+ grid-template-columns: 1fr 1fr;
+ gap: 12px;
+ margin-bottom: 12px;
+ }
+ @media (max-width: 640px) {
+ .form-grid-2 { grid-template-columns: 1fr; }
+ }
+ .form-group label {
+ display: block;
+ font-size: 0.75rem;
+ font-weight: 700;
+ color: var(--muted);
+ text-transform: uppercase;
+ margin-bottom: 4px;
+ }
+ .form-group input, .form-group select {
+ width: 100%;
+ }
+ .chk-row {
+ display: flex;
+ align-items: center;
+ gap: 6px;
+ margin-top: 5px;
+ font-size: 0.78rem;
+ color: #475569;
+ cursor: pointer;
+ }
+ .toast {
+ position: fixed;
+ bottom: 20px;
+ right: 20px;
+ background: #0f3d3e;
+ color: #fff;
+ padding: 12px 18px;
+ border-radius: 10px;
+ font-size: 0.85rem;
+ font-weight: 600;
+ box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+ z-index: 999;
+ display: none;
+ }
+
+ @media print {
+ .no-print { display: none !important; }
+ .table-scroll { max-height: none !important; overflow: visible !important; border: none !important; }
+ #takwimTable thead tr th { position: static !important; }
+ #takwimTable tbody td:nth-child(1), #takwimTable tbody td:nth-child(2) { position: static !important; }
+ @page { size: A4 landscape; margin: 10mm; }
+ }
+
+ .adni-portal-nav {
+ background: #ffffff;
+ border-bottom: 2px solid #cbd5e1;
+ padding: 8px 14px;
+ box-shadow: 0 2px 8px rgba(15, 61, 62, 0.06);
+ }
+ .adni-portal-nav-inner {
+ max-width: 1520px;
+ margin: 0 auto;
+ display: flex;
+ flex-wrap: wrap;
+ gap: 7px;
+ justify-content: center;
+ align-items: center;
+ }
+ .adni-nav-link {
+ text-decoration: none;
+ border: 1.5px solid #cbd5e1;
+ background: #f8fafc;
+ color: #0f3d3e;
+ padding: 6px 13px;
+ border-radius: 9px;
+ font-weight: 700;
+ font-size: 0.82rem;
+ display: inline-flex;
+ align-items: center;
+ gap: 5px;
+ transition: all 0.15s ease;
+ font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+ }
+ .adni-nav-link:hover {
+ background: #e2e8f0;
+ }
+ .adni-nav-link.adni-active {
+ background: #0f3d3e;
+ color: #ffffff;
+ border-color: #0f3d3e;
+ }
+ @media print {
+ .adni-portal-nav { display: none !important; }
+ }
+</style>
+</head>
+<body>
+<nav class="adni-portal-nav no-print" aria-label="Navigasi Portal ADNI">
+ <div class="adni-portal-nav-inner">
+ <a href="index.html" class="adni-nav-link">🏔️ Pintu Gerbang ADNI</a>
+ <a href="portal.html" class="adni-nav-link">🏠 Portal Utama</a>
+ <a href="portal.html?tab=esijil" class="adni-nav-link">🏆 e-Sijil (SK@S)</a>
+ <a href="dashboard.html" class="adni-nav-link">🚀 Dashboard PPD Bentong</a>
+ <a href="takwim.html" class="adni-nav-link adni-active">📅 Takwim ADNI 2027</a>
+ <a href="almaksurat.html" class="adni-nav-link">📿 Al-Ma'thurat Digital</a>
+ <a href="https://online.anyflip.com/yjgqi/qcmk/mobile/index.html" target="_blank" rel="noopener" class="adni-nav-link">📖 Surah Al-Kahfi (1–10)</a>
+ <a href="https://online.anyflip.com/wcrlv/ssvh/mobile/index.html" target="_blank" rel="noopener" class="adni-nav-link">🤲 Surah Yasin &amp; Tahlil</a>
+ </div>
+</nav>
+
+<header class="topbar">
+ <div class="topbar-inner">
+ <div class="brand-wrap">
+ <img class="brand-logo" src="https://lh3.googleusercontent.com/d/1sc4P8Nnx-A5D2SRq4iNbakvk4O4WGF3a" alt="Logo PPD Bentong">
+ <div class="brand">
+ <h1 id="uiTitle">TAKWIM UNIT PENDIDIKAN ISLAM, SEKTOR PEMBELAJARAN, PPD BENTONG TAHUN 2027</h1>
+ <p id="uiSub">Pejabat Pendidikan Daerah Bentong, Kementerian Pendidikan Malaysia</p>
+ </div>
+ </div>
+ <div class="top-actions no-print">
+ <a href="portal.html" class="btn btn-light">🏠 Portal Utama</a>
+ <button class="btn btn-light" onclick="syncSheetData(true)">🔄 Segerak Google Sheet</button>
+ <button class="btn btn-light" onclick="exportTakwimExcel()">📊 Eksport Excel</button>
+ <button class="btn btn-light" onclick="window.print()">🖨️ Cetak Takwim</button>
+ <button id="btnAdmin" class="btn btn-gold" onclick="openAdminPanel()">🔐 Pentadbir</button>
+ </div>
+ </div>
+</header>
+
+<main class="container">
+ <div class="status-banner no-print">
+ <div>
+ <strong>📌 Status Draf Takwim 2027:</strong> Senarai program di bawah berasaskan ketetapan tahun 2026 yang dijangka kekal dilaksanakan pada tahun 2027. Tajuk rasmi BPI KPM, tarikh muktamad dan tuan rumah akan dikemas kini secara langsung dari semasa ke semasa.
+ </div>
+ <div class="sync-badge" id="syncStatusPill">⚡ Mod Sedia</div>
+ </div>
+
+ <div class="kpi-row no-print" id="kpiRow"></div>
+
+ <div class="card">
+ <div class="toolbar no-print">
+ <div class="filter-inputs">
+ <input type="text" id="searchBox" placeholder="🔍 Cari nama aktiviti / tuan rumah..." style="min-width:250px; flex:1;" oninput="renderTable()">
+ <select id="filterKat" onchange="renderTable()">
+ <option value="ALL">Semua Kategori Program</option>
+ <option value="Ko-Akademik & Dakwah">Ko-Akademik &amp; Dakwah</option>
+ <option value="Profesionalisme Guru">Profesionalisme Guru</option>
+ <option value="Program Unit Perancangan dan Pembangunan Pendidikan Islam">Program Unit Perancangan dan Pembangunan Pendidikan Islam</option>
+ <option value="Program Unit Adab dan Nilai Islam (ADNI) (Semua Sekolah)">Program Unit Adab dan Nilai Islam (ADNI) (Semua Sekolah)</option>
+ <option value="Program Unit Adab dan Nilai Islam (ADNI) (Sekolah Terpilih)">Program Unit Adab dan Nilai Islam (ADNI) (Sekolah Terpilih)</option>
+ </select>
+ <select id="filterPeringkat" onchange="renderTable()">
+ <option value="ALL">Semua Peringkat Pelaksanaan</option>
+ <option value="ZON">Ada Peringkat Sekolah / Zon</option>
+ <option value="DAERAH">Ada Peringkat Daerah Bentong</option>
+ <option value="NEGERI">Ada Peringkat Negeri Pahang</option>
+ <option value="KEBANGSAAN">Ada Peringkat Kebangsaan</option>
+ </select>
+ <button id="btnAddProg" class="btn btn-success" style="display:none;" onclick="openRowEditor(null)">➕ Tambah Program</button>
+ </div>
+ </div>
+
+ <div class="legend-box">
+ <span><strong>Petunjuk Jadual:</strong></span>
+ <span><span class="leg-swatch" style="background:#d9d9d9;"></span> <strong>Kotak Kelabu:</strong> Tiada pelaksanaan di peringkat tersebut bagi program berkenaan</span>
+ <span><span class="tbd-pill">Belum Diputuskan</span> Menunggu ketetapan tarikh / tuan rumah</span>
+ <span><span class="date-pill">Tarikh Tetap</span> Sudah dimuktamadkan</span>
+ </div>
+
+ <div class="table-scroll">
+ <table id="takwimTable">
+ <thead>
+ <tr>
+ <th rowspan="2">BIL.</th>
+ <th rowspan="2">AKTIVITI / PROGRAM</th>
+ <th>PERINGKAT SEKOLAH / ZON</th>
+ <th colspan="2">PERINGKAT DAERAH BENTONG</th>
+ <th colspan="2">PERINGKAT NEGERI PAHANG</th>
+ <th colspan="2">PERINGKAT KEBANGSAAN</th>
+ <th rowspan="2" id="thAdminCol" style="display:none; min-width:110px;">TINDAKAN</th>
+ </tr>
+ <tr>
+ <th>TARIKH ZON</th>
+ <th>TARIKH</th>
+ <th>SEKOLAH TUAN RUMAH</th>
+ <th>TARIKH</th>
+ <th>DAERAH TUAN RUMAH</th>
+ <th>TARIKH</th>
+ <th>NEGERI TUAN RUMAH</th>
+ </tr>
+ </thead>
+ <tbody id="takwimBody"></tbody>
+ </table>
+ </div>
+ </div>
+</main>
+
+<!-- ADMIN MODAL -->
+<div id="adminModal" class="modal-backdrop">
+ <div class="modal-box">
+ <div class="modal-header">
+ <h3>🔐 Panel Pentadbir Takwim 2027 (PPD Bentong)</h3>
+ <button class="btn btn-outline btn-sm" onclick="closeModal('adminModal')">✕</button>
+ </div>
+
+ <div id="loginSection">
+ <p style="font-size:0.85rem; color:var(--muted); margin-bottom:12px;">Masukkan kata laluan pentadbir Unit Pendidikan Islam PPD Bentong (<strong>PPDBentong2026</strong>) untuk mengemas kini tajuk program, tarikh, atau tuan rumah.</p>
+ <div class="form-group" style="margin-bottom:14px;">
+ <label>Kata Laluan Pentadbir</label>
+ <input type="password" id="pwdInput" placeholder="Masukkan kata laluan..." onkeydown="if(event.key==='Enter') doAdminLogin()">
+ </div>
+ <div style="display:flex; justify-content:flex-end; gap:8px;">
+ <button class="btn btn-outline" onclick="closeModal('adminModal')">Batal</button>
+ <button class="btn btn-primary" onclick="doAdminLogin()">🔓 Log Masuk</button>
+ </div>
+ </div>
+
+ <div id="settingsSection" style="display:none;">
+ <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-left:4px solid #059669; padding:10px 14px; border-radius:8px; font-size:0.82rem; color:#14532d; margin-bottom:14px;">
+ <strong>💡 Cara Simpan Kekal untuk Semua Pengguna:</strong><br>
+ 1. Sunting tarikh dan tuan rumah terus di jadual takwim (perubahan anda dikunci dan tidak akan dipadam oleh Google Sheet kosong).<br>
+ 2. Klik butang <strong>"📋 Salin Kod Data untuk GitHub"</strong> di bawah dan gantikan baris <code>const DEFAULT_TAKWIM = [...]</code> di GitHub supaya semua sekolah nampak kemas kini terkini!
+ </div>
+
+ <div class="form-group" style="margin-bottom:12px;">
+ <label>Pautan CSV Google Sheet Takwim 2027 (Pilihan - Jika Guna Google Sheet)</label>
+ <input type="text" id="cfgCsvUrl" placeholder="Kosongkan jika edit terus di portal ini">
+ </div>
+
+ <div class="form-grid-2">
+ <div class="form-group">
+ <label>Tukar Kata Laluan Pentadbir (Pilihan)</label>
+ <input type="password" id="cfgNewPwd" placeholder="Biarkan kosong jika kekal">
+ </div>
+ <div class="form-group" style="display:flex; align-items:end;">
+ <button class="btn btn-primary" style="width:100%;" onclick="saveAdminSettings()">💾 Simpan Tetapan</button>
+ </div>
+ </div>
+
+ <hr style="border:none; border-top:1px solid #e2e8f0; margin:14px 0;">
+ <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center;">
+ <div style="display:flex; gap:8px; flex-wrap:wrap;">
+ <button class="btn btn-success btn-sm" onclick="copyJsonForGitHub()">📋 Salin Kod Data untuk GitHub</button>
+ <button class="btn btn-outline btn-sm" onclick="exportTakwimCsvForSheet()">⬇️ Templat CSV Google Sheet</button>
+ <button class="btn btn-outline btn-sm" onclick="resetTakwimDefault()">↺ Reset Draf Asal</button>
+ </div>
+ <button class="btn btn-danger btn-sm" onclick="doAdminLogout()">🔒 Log Keluar Admin</button>
+ </div>
+ </div>
+ </div>
+</div>
+
+<!-- ROW EDITOR MODAL -->
+<div id="rowModal" class="modal-backdrop">
+ <div class="modal-box">
+ <div class="modal-header">
+ <h3 id="rowModalTitle">✏️ Kemas Kini Program &amp; Tarikh Takwim 2027</h3>
+ <button class="btn btn-outline btn-sm" onclick="closeModal('rowModal')">✕</button>
+ </div>
+ <form onsubmit="saveRowEdit(event)">
+ <input type="hidden" id="editRowId">
+ <div class="form-group" style="margin-bottom:10px;">
+ <label>Nama Aktiviti / Program (Tajuk Rasmi BPI KPM) *</label>
+ <input type="text" id="edAktiviti" required>
+ </div>
+ <div class="form-grid-2">
+ <div class="form-group">
+ <label>Kategori Program</label>
+ <select id="edKategori">
+ <option value="Ko-Akademik & Dakwah">Ko-Akademik &amp; Dakwah</option>
+ <option value="Profesionalisme Guru">Profesionalisme Guru</option>
+ <option value="Program Unit Perancangan dan Pembangunan Pendidikan Islam">Program Unit Perancangan dan Pembangunan Pendidikan Islam</option>
+ <option value="Program Unit Adab dan Nilai Islam (ADNI) (Semua Sekolah)">Program Unit Adab dan Nilai Islam (ADNI) (Semua Sekolah)</option>
+ <option value="Program Unit Adab dan Nilai Islam (ADNI) (Sekolah Terpilih)">Program Unit Adab dan Nilai Islam (ADNI) (Sekolah Terpilih)</option>
+ </select>
+ </div>
+ <div class="form-group">
+ <label>Catatan Tambahan (Pilihan)</label>
+ <input type="text" id="edCatatan" placeholder="Cth: Tertakluk surat siaran BPI">
+ </div>
+ </div>
+
+ <div class="form-grid-2">
+ <div class="form-group" style="background:#f8fafc; padding:10px; border-radius:8px; border:1px solid #e2e8f0;">
+ <label>1. Peringkat Sekolah / Zon (Tarikh)</label>
+ <input type="text" id="edTarikhZon" placeholder="Cth: 15 - 20 April 2027">
+ <label class="chk-row"><input type="checkbox" id="edGreyZon"> Tandakan kotak kelabu (Tiada di peringkat ini)</label>
+ </div>
+ <div class="form-group" style="background:#f8fafc; padding:10px; border-radius:8px; border:1px solid #e2e8f0;">
+ <label>2. Peringkat Daerah Bentong (Tarikh &amp; Sekolah Tuan Rumah)</label>
+ <input type="text" id="edTarikhDaerah" placeholder="Tarikh (cth: 12 Mei 2027)" style="margin-bottom:6px;">
+ <input type="text" id="edSekolahDaerah" placeholder="Sekolah Tuan Rumah (cth: SK Sulaiman)">
+ <label class="chk-row"><input type="checkbox" id="edGreyDaerah"> Tandakan kotak kelabu (Tiada di peringkat ini)</label>
+ </div>
+ </div>
+
+ <div class="form-grid-2">
+ <div class="form-group" style="background:#f8fafc; padding:10px; border-radius:8px; border:1px solid #e2e8f0;">
+ <label>3. Peringkat Negeri Pahang (Tarikh &amp; Daerah Tuan Rumah)</label>
+ <input type="text" id="edTarikhNegeri" placeholder="Tarikh (cth: 24 Jun 2027)" style="margin-bottom:6px;">
+ <input type="text" id="edDaerahNegeri" placeholder="Daerah Tuan Rumah (cth: Kuantan)">
+ <label class="chk-row"><input type="checkbox" id="edGreyNegeri"> Tandakan kotak kelabu (Tiada di peringkat ini)</label>
+ </div>
+ <div class="form-group" style="background:#f8fafc; padding:10px; border-radius:8px; border:1px solid #e2e8f0;">
+ <label>4. Peringkat Kebangsaan (Tarikh &amp; Negeri Tuan Rumah)</label>
+ <input type="text" id="edTarikhKeb" placeholder="Tarikh (cth: 18 Ogos 2027)" style="margin-bottom:6px;">
+ <input type="text" id="edNegeriKeb" placeholder="Negeri Tuan Rumah (cth: Selangor)">
+ <label class="chk-row"><input type="checkbox" id="edGreyKeb"> Tandakan kotak kelabu (Tiada di peringkat ini)</label>
+ </div>
+ </div>
+
+ <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+ <button type="button" class="btn btn-outline" onclick="closeModal('rowModal')">Batal</button>
+ <button type="submit" class="btn btn-primary">💾 Simpan Perubahan</button>
+ </div>
+ </form>
+ </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const DEFAULT_TAKWIM = [
+  {"id": "t1", "aktiviti": "MAHRAJAN AL-QURAN, NASYID DAN KHAT SEKOLAH-SEKOLAH (MQNKSS) KEMENTERIAN PENDIDIKAN", "kategori": "Ko-Akademik & Dakwah", "tarikhZon": "", "greyZon": false, "tarikhDaerah": "", "sekolahDaerah": "", "greyDaerah": false, "tarikhNegeri": "", "daerahNegeri": "", "greyNegeri": false, "tarikhKebangsaan": "", "negeriKebangsaan": "", "greyKebangsaan": false, "catatan": ""},
+  {"id": "t2", "aktiviti": "KARNIVAL FITRAH MURID ORANG ASLI (KAFOA)", "kategori": "Ko-Akademik & Dakwah", "tarikhZon": "", "greyZon": true, "tarikhDaerah": "", "sekolahDaerah": "", "greyDaerah": true, "tarikhNegeri": "", "daerahNegeri": "", "greyNegeri": false, "tarikhKebangsaan": "", "negeriKebangsaan": "", "greyKebangsaan": false, "catatan": ""},
+  {"id": "t3", "aktiviti": "KEM DAIE PENA MUDA (KDPM)", "kategori": "Ko-Akademik & Dakwah", "tarikhZon": "", "greyZon": false, "tarikhDaerah": "", "sekolahDaerah": "", "greyDaerah": false, "tarikhNegeri": "", "daerahNegeri": "", "greyNegeri": false, "tarikhKebangsaan": "", "negeriKebangsaan": "", "greyKebangsaan": false, "catatan": ""},
+  {"id": "t4", "aktiviti": "MAHRAJAN AL-QURAN, NASYID DAN KHAT SEKOLAH-SEKOLAH JENIS KEBANGSAAN (MQNKSSJK) KEMENTERIAN PENDIDIKAN", "kategori": "Ko-Akademik & Dakwah", "tarikhZon": "", "greyZon": false, "tarikhDaerah": "", "sekolahDaerah": "", "greyDaerah": false, "tarikhNegeri": "", "daerahNegeri": "", "greyNegeri": true, "tarikhKebangsaan": "", "negeriKebangsaan": "", "greyKebangsaan": true, "catatan": ""},
+  {"id": "t5", "aktiviti": "MULTAQA GURU-GURU PENDIDIKAN ISLAM", "kategori": "Profesionalisme Guru", "tarikhZon": "", "greyZon": true, "tarikhDaerah": "", "sekolahDaerah": "", "greyDaerah": false, "tarikhNegeri": "", "daerahNegeri": "", "greyNegeri": true, "tarikhKebangsaan": "", "negeriKebangsaan": "", "greyKebangsaan": true, "catatan": ""},
+  {"id": "t6", "aktiviti": "AKTIVITI ADAB DAN NILAI", "kategori": "Program Unit Adab dan Nilai Islam (ADNI) (Semua Sekolah)", "tarikhZon": "", "greyZon": false, "tarikhDaerah": "", "sekolahDaerah": "", "greyDaerah": true, "tarikhNegeri": "", "daerahNegeri": "", "greyNegeri": true, "tarikhKebangsaan": "", "negeriKebangsaan": "", "greyKebangsaan": true, "catatan": ""},
+  {"id": "t7", "aktiviti": "PENGHAYATAN HADIS 40 IMAM NAWAWI", "kategori": "Program Unit Adab dan Nilai Islam (ADNI) (Semua Sekolah)", "tarikhZon": "", "greyZon": false, "tarikhDaerah": "", "sekolahDaerah": "", "greyDaerah": true, "tarikhNegeri": "", "daerahNegeri": "", "greyNegeri": true, "tarikhKebangsaan": "", "negeriKebangsaan": "", "greyKebangsaan": true, "catatan": ""},
+  {"id": "t8", "aktiviti": "KELAS TAKMIR KPM (SEKOLAH MENENGAH BERASRAMA)", "kategori": "Program Unit Adab dan Nilai Islam (ADNI) (Semua Sekolah)", "tarikhZon": "", "greyZon": false, "tarikhDaerah": "", "sekolahDaerah": "", "greyDaerah": true, "tarikhNegeri": "", "daerahNegeri": "", "greyNegeri": true, "tarikhKebangsaan": "", "negeriKebangsaan": "", "greyKebangsaan": true, "catatan": ""},
+  {"id": "t9", "aktiviti": "MANUAL KESEDARAN SIVIK DAN AMALAN NILAI MURNI", "kategori": "Program Unit Adab dan Nilai Islam (ADNI) (Semua Sekolah)", "tarikhZon": "", "greyZon": false, "tarikhDaerah": "", "sekolahDaerah": "", "greyDaerah": true, "tarikhNegeri": "", "daerahNegeri": "", "greyNegeri": true, "tarikhKebangsaan": "", "negeriKebangsaan": "", "greyKebangsaan": true, "catatan": ""},
+  {"id": "t10", "aktiviti": "PENARAFAN SURAU IMARAH SEKOLAH-SEKOLAH (PERSISS)", "kategori": "Program Unit Adab dan Nilai Islam (ADNI) (Semua Sekolah)", "tarikhZon": "", "greyZon": false, "tarikhDaerah": "", "sekolahDaerah": "", "greyDaerah": true, "tarikhNegeri": "", "daerahNegeri": "", "greyNegeri": true, "tarikhKebangsaan": "", "negeriKebangsaan": "", "greyKebangsaan": true, "catatan": ""},
+  {"id": "t11", "aktiviti": "SEKOLAH SHOWCASE HADIS 40 IMAM NAWAWI (SEKOLAH TERPILIH)", "kategori": "Program Unit Adab dan Nilai Islam (ADNI) (Sekolah Terpilih)", "tarikhZon": "", "greyZon": true, "tarikhDaerah": "", "sekolahDaerah": "", "greyDaerah": true, "tarikhNegeri": "", "daerahNegeri": "", "greyNegeri": false, "tarikhKebangsaan": "", "negeriKebangsaan": "", "greyKebangsaan": true, "catatan": ""},
+  {"id": "t12", "aktiviti": "PROGRAM LESTARI ADAB DAN NILAI (SEKOLAH TERPILIH)", "kategori": "Program Unit Adab dan Nilai Islam (ADNI) (Sekolah Terpilih)", "tarikhZon": "", "greyZon": true, "tarikhDaerah": "", "sekolahDaerah": "", "greyDaerah": true, "tarikhNegeri": "", "daerahNegeri": "", "greyNegeri": false, "tarikhKebangsaan": "", "negeriKebangsaan": "", "greyKebangsaan": true, "catatan": ""}
+];
+
+const TAKWIM_DATA_KEY = 'ppd_bentong_takwim_2027_data_v2';
+const TAKWIM_CFG_KEY = 'ppd_bentong_takwim_2027_cfg_v2';
+const TAKWIM_LOCK_KEY = 'ppd_bentong_takwim_2027_local_override_v2';
+const DEFAULT_PWD = 'PPDBentong2026';
+
+let takwimList = [];
+let isAdmin = false;
+let lastHash = '';
+
+function normalizeCategory(kat) {
+ const k = (kat || '').trim();
+ if (k === 'Program ADNI' || k === 'Program ADNI (Semua Sekolah)') {
+ return 'Program Unit Adab dan Nilai Islam (ADNI) (Semua Sekolah)';
+ }
+ if (k === 'Program ADNI (Terpilih)' || k === 'Program ADNI (Sekolah Terpilih)') {
+ return 'Program Unit Adab dan Nilai Islam (ADNI) (Sekolah Terpilih)';
+ }
+ return k || 'Program Unit Adab dan Nilai Islam (ADNI) (Semua Sekolah)';
+}
+
+function showToast(msg) {
+ const t = document.getElementById('toast');
+ t.textContent = msg;
+ t.style.display = 'block';
+ setTimeout(() => { t.style.display = 'none'; }, 3500);
+}
+
+function getConfig() {
+ try {
+ const raw = localStorage.getItem(TAKWIM_CFG_KEY);
+ if (raw) return JSON.parse(raw);
+ } catch (e) {}
+ return { pwd: DEFAULT_PWD, csvUrl: 'https://docs.google.com/spreadsheets/d/139JEvsHMH9fagXkQzZmdw73NUfZRpRylo2C8rl31f7A/gviz/tq?tqx=out:csv' };
+}
+
+function saveConfig(cfg) {
+ localStorage.setItem(TAKWIM_CFG_KEY, JSON.stringify(cfg));
+}
+
+function loadLocalTakwim() {
+ try {
+ const raw = localStorage.getItem(TAKWIM_DATA_KEY);
+ if (raw) {
+ const parsed = JSON.parse(raw);
+ if (Array.isArray(parsed) && parsed.length > 0) {
+ takwimList = parsed.map(item => ({
+ sekolahDaerah: '',
+ ...item,
+ kategori: normalizeCategory(item.kategori)
+ }));
+ return;
+ }
+ }
+ } catch (e) {}
+ takwimList = JSON.parse(JSON.stringify(DEFAULT_TAKWIM));
+}
+
+function saveLocalTakwim(isManualEdit) {
+ localStorage.setItem(TAKWIM_DATA_KEY, JSON.stringify(takwimList));
+ if (isManualEdit) {
+ localStorage.setItem(TAKWIM_LOCK_KEY, 'true');
+ document.getElementById('syncStatusPill').textContent = '💾 Disimpan Secara Tempatan (Dikunci)';
+ }
+}
+
+function renderKPIs() {
+ const total = takwimList.length;
+ const daerahCount = takwimList.filter(x => !x.greyDaerah).length;
+ const negeriCount = takwimList.filter(x => !x.greyNegeri).length;
+ const confirmedCount = takwimList.filter(x =>
+ (x.tarikhZon && x.tarikhZon.trim()) ||
+ (x.tarikhDaerah && x.tarikhDaerah.trim()) ||
+ (x.tarikhNegeri && x.tarikhNegeri.trim()) ||
+ (x.tarikhKebangsaan && x.tarikhKebangsaan.trim())
+ ).length;
+
+ document.getElementById('kpiRow').innerHTML = `
+ <div class="kpi-card">
+ <div class="kpi-title">Jumlah Program Takwim</div>
+ <div class="kpi-val">${total}</div>
+ <div class="kpi-sub">Program utama UPI PPD Bentong</div>
+ </div>
+ <div class="kpi-card emerald">
+ <div class="kpi-title">Peringkat Daerah Bentong</div>
+ <div class="kpi-val">${daerahCount}</div>
+ <div class="kpi-sub">Program dilaksanakan di peringkat daerah</div>
+ </div>
+ <div class="kpi-card blue">
+ <div class="kpi-title">Peringkat Negeri Pahang</div>
+ <div class="kpi-val">${negeriCount}</div>
+ <div class="kpi-sub">Melibatkan kontinjen / sekolah Bentong</div>
+ </div>
+ <div class="kpi-card gold">
+ <div class="kpi-title">Tarikh Telah Ditetapkan</div>
+ <div class="kpi-val">${confirmedCount} <span style="font-size:0.9rem; color:var(--muted);">/ ${total}</span></div>
+ <div class="kpi-sub">Status pengemaskinian tarikh 2027</div>
+ </div>
+ `;
+}
+
+function formatCellValue(val, isDate) {
+ const v = (val || '').trim();
+ if (!v) return `<span class="tbd-pill">Belum Diputuskan</span>`;
+ return isDate ? `<span class="date-pill">${v}</span>` : `<span class="loc-text">${v}</span>`;
+}
+
+function renderTable() {
+ const q = (document.getElementById('searchBox').value || '').toUpperCase();
+ const fKat = document.getElementById('filterKat').value;
+ const fPer = document.getElementById('filterPeringkat').value;
+
+ const filtered = takwimList.filter(item => {
+ const itemKat = normalizeCategory(item.kategori);
+ const matchText =
+ item.aktiviti.toUpperCase().includes(q) ||
+ (item.catatan || '').toUpperCase().includes(q) ||
+ (item.sekolahDaerah || '').toUpperCase().includes(q) ||
+ (item.daerahNegeri || '').toUpperCase().includes(q) ||
+ (item.negeriKebangsaan || '').toUpperCase().includes(q);
+ if (q && !matchText) return false;
+ if (fKat !== 'ALL' && itemKat !== fKat) return false;
+ if (fPer === 'ZON' && item.greyZon) return false;
+ if (fPer === 'DAERAH' && item.greyDaerah) return false;
+ if (fPer === 'NEGERI' && item.greyNegeri) return false;
+ if (fPer === 'KEBANGSAAN' && item.greyKebangsaan) return false;
+ return true;
+ });
+
+ document.getElementById('thAdminCol').style.display = isAdmin ? 'table-cell' : 'none';
+ document.getElementById('btnAddProg').style.display = isAdmin ? 'inline-flex' : 'none';
+
+ const tbody = document.getElementById('takwimBody');
+ if (filtered.length === 0) {
+ tbody.innerHTML = `<tr><td colspan="${isAdmin ? 10 : 9}" style="text-align:center; padding:24px; color:var(--muted);">Tiada program ditemui berdasarkan carian atau penapis dipilih.</td></tr>`;
+ return;
+ }
+
+ tbody.innerHTML = filtered.map((item, idx) => {
+ const cZon = item.greyZon
+ ? `<td class="cell-grey">—</td>`
+ : `<td class="cell-open">${formatCellValue(item.tarikhZon, true)}</td>`;
+
+ const cDaerah = item.greyDaerah
+ ? `<td class="cell-grey">—</td><td class="cell-grey">—</td>`
+ : `<td class="cell-open">${formatCellValue(item.tarikhDaerah, true)}</td><td class="cell-open">${formatCellValue(item.sekolahDaerah, false)}</td>`;
+
+ const cNegeri = item.greyNegeri
+ ? `<td class="cell-grey">—</td><td class="cell-grey">—</td>`
+ : `<td class="cell-open">${formatCellValue(item.tarikhNegeri, true)}</td><td class="cell-open">${formatCellValue(item.daerahNegeri, false)}</td>`;
+
+ const cKeb = item.greyKebangsaan
+ ? `<td class="cell-grey">—</td><td class="cell-grey">—</td>`
+ : `<td class="cell-open">${formatCellValue(item.tarikhKebangsaan, true)}</td><td class="cell-open">${formatCellValue(item.negeriKebangsaan, false)}</td>`;
+
+ const adminCol = isAdmin
+ ? `<td style="text-align:center; white-space:nowrap;">
+ <button class="btn btn-outline btn-sm" onclick="openRowEditor('${item.id}')" title="Sunting">✏️</button>
+ <button class="btn btn-danger btn-sm" onclick="deleteRow('${item.id}')" title="Padam">🗑️</button>
+ </td>`
+ : '';
+
+ return `
+ <tr>
+ <td>${idx + 1}</td>
+ <td>
+ <div>${item.aktiviti}</div>
+ <div>
+ <span class="cat-sub">${normalizeCategory(item.kategori)}</span>
+ ${item.catatan ? `<span style="font-size:0.73rem; color:#b45309; margin-left:6px;">• ${item.catatan}</span>` : ''}
+ </div>
+ </td>
+ ${cZon}
+ ${cDaerah}
+ ${cNegeri}
+ ${cKeb}
+ ${adminCol}
+ </tr>
+ `;
+ }).join('');
+}
+
+function openAdminPanel() {
+ const cfg = getConfig();
+ document.getElementById('adminModal').classList.add('open');
+ if (isAdmin) {
+ document.getElementById('loginSection').style.display = 'none';
+ document.getElementById('settingsSection').style.display = 'block';
+ document.getElementById('cfgCsvUrl').value = cfg.csvUrl || '';
+ document.getElementById('cfgNewPwd').value = '';
+ } else {
+ document.getElementById('loginSection').style.display = 'block';
+ document.getElementById('settingsSection').style.display = 'none';
+ document.getElementById('pwdInput').value = '';
+ setTimeout(() => document.getElementById('pwdInput').focus(), 80);
+ }
+}
+
+function closeModal(id) {
+ document.getElementById(id).classList.remove('open');
+}
+
+function doAdminLogin() {
+ const pwd = document.getElementById('pwdInput').value.trim();
+ const cfg = getConfig();
+ if (pwd === (cfg.pwd || DEFAULT_PWD) || pwd === DEFAULT_PWD) {
+ isAdmin = true;
+ document.getElementById('btnAdmin').textContent = '⚙️ Mod Pentadbir Aktif';
+ document.getElementById('btnAdmin').classList.remove('btn-gold');
+ document.getElementById('btnAdmin').classList.add('btn-success');
+ renderTable();
+ openAdminPanel();
+ showToast('🔓 Log masuk pentadbir berjaya!');
+ } else {
+ alert('❌ Kata laluan tidak tepat. Kata laluan asal ialah: PPDBentong2026');
+ }
+}
+
+function doAdminLogout() {
+ isAdmin = false;
+ document.getElementById('btnAdmin').textContent = '🔐 Pentadbir';
+ document.getElementById('btnAdmin').classList.remove('btn-success');
+ document.getElementById('btnAdmin').classList.add('btn-gold');
+ closeModal('adminModal');
+ renderTable();
+ showToast('🔒 Mod pentadbir telah dikunci.');
+}
+
+function saveAdminSettings() {
+ const cfg = getConfig();
+ cfg.csvUrl = document.getElementById('cfgCsvUrl').value.trim();
+ const np = document.getElementById('cfgNewPwd').value.trim();
+ if (np.length >= 4) cfg.pwd = np;
+ saveConfig(cfg);
+ closeModal('adminModal');
+ showToast('💾 Tetapan pentadbir disimpan!');
+ if (cfg.csvUrl) {
+ localStorage.removeItem(TAKWIM_LOCK_KEY);
+ syncSheetData(true);
+ }
+}
+
+function openRowEditor(id) {
+ if (!isAdmin) return;
+ document.getElementById('rowModal').classList.add('open');
+ if (id) {
+ const item = takwimList.find(x => x.id === id);
+ if (!item) return;
+ document.getElementById('rowModalTitle').textContent = '✏️ Kemas Kini Program & Tarikh Takwim 2027';
+ document.getElementById('editRowId').value = item.id;
+ document.getElementById('edAktiviti').value = item.aktiviti;
+ document.getElementById('edKategori').value = normalizeCategory(item.kategori);
+ document.getElementById('edCatatan').value = item.catatan || '';
+ document.getElementById('edTarikhZon').value = item.tarikhZon || '';
+ document.getElementById('edGreyZon').checked = !!item.greyZon;
+ document.getElementById('edTarikhDaerah').value = item.tarikhDaerah || '';
+ document.getElementById('edSekolahDaerah').value = item.sekolahDaerah || '';
+ document.getElementById('edGreyDaerah').checked = !!item.greyDaerah;
+ document.getElementById('edTarikhNegeri').value = item.tarikhNegeri || '';
+ document.getElementById('edDaerahNegeri').value = item.daerahNegeri || '';
+ document.getElementById('edGreyNegeri').checked = !!item.greyNegeri;
+ document.getElementById('edTarikhKeb').value = item.tarikhKebangsaan || '';
+ document.getElementById('edNegeriKeb').value = item.negeriKebangsaan || '';
+ document.getElementById('edGreyKeb').checked = !!item.greyKebangsaan;
+ } else {
+ document.getElementById('rowModalTitle').textContent = '➕ Tambah Program Baharu Takwim 2027';
+ document.getElementById('editRowId').value = '';
+ document.getElementById('edAktiviti').value = '';
+ document.getElementById('edKategori').value = 'Program Unit Perancangan dan Pembangunan Pendidikan Islam';
+ document.getElementById('edCatatan').value = '';
+ document.getElementById('edTarikhZon').value = '';
+ document.getElementById('edGreyZon').checked = false;
+ document.getElementById('edTarikhDaerah').value = '';
+ document.getElementById('edSekolahDaerah').value = '';
+ document.getElementById('edGreyDaerah').checked = false;
+ document.getElementById('edTarikhNegeri').value = '';
+ document.getElementById('edDaerahNegeri').value = '';
+ document.getElementById('edGreyNegeri').checked = false;
+ document.getElementById('edTarikhKeb').value = '';
+ document.getElementById('edNegeriKeb').value = '';
+ document.getElementById('edGreyKeb').checked = false;
+ }
+}
+
+function saveRowEdit(e) {
+ e.preventDefault();
+ const id = document.getElementById('editRowId').value;
+ const obj = {
+ id: id || ('t_' + Date.now()),
+ aktiviti: document.getElementById('edAktiviti').value.trim().toUpperCase(),
+ kategori: document.getElementById('edKategori').value,
+ catatan: document.getElementById('edCatatan').value.trim(),
+ tarikhZon: document.getElementById('edTarikhZon').value.trim(),
+ greyZon: document.getElementById('edGreyZon').checked,
+ tarikhDaerah: document.getElementById('edTarikhDaerah').value.trim(),
+ sekolahDaerah: document.getElementById('edSekolahDaerah').value.trim().toUpperCase(),
+ greyDaerah: document.getElementById('edGreyDaerah').checked,
+ tarikhNegeri: document.getElementById('edTarikhNegeri').value.trim(),
+ daerahNegeri: document.getElementById('edDaerahNegeri').value.trim().toUpperCase(),
+ greyNegeri: document.getElementById('edGreyNegeri').checked,
+ tarikhKebangsaan: document.getElementById('edTarikhKeb').value.trim(),
+ negeriKebangsaan: document.getElementById('edNegeriKeb').value.trim().toUpperCase(),
+ greyKebangsaan: document.getElementById('edGreyKeb').checked
+ };
+
+ if (id) {
+ const idx = takwimList.findIndex(x => x.id === id);
+ if (idx !== -1) takwimList[idx] = obj;
+ } else {
+ takwimList.push(obj);
+ }
+
+ saveLocalTakwim(true);
+ closeModal('rowModal');
+ renderKPIs();
+ renderTable();
+ showToast('✅ Tarikh & tuan rumah disimpan dan dikunci!');
+}
+
+function deleteRow(id) {
+ if (!confirm('Padam program ini daripada Takwim 2027?')) return;
+ takwimList = takwimList.filter(x => x.id !== id);
+ saveLocalTakwim(true);
+ renderKPIs();
+ renderTable();
+ showToast('🗑️ Program telah dipadam.');
+}
+
+function resetTakwimDefault() {
+ if (!confirm('Kembalikan senarai takwim kepada draf asal?')) return;
+ localStorage.removeItem(TAKWIM_DATA_KEY);
+ localStorage.removeItem(TAKWIM_LOCK_KEY);
+ loadLocalTakwim();
+ renderKPIs();
+ renderTable();
+ closeModal('adminModal');
+ showToast('↺ Takwim dikembalikan kepada draf asal.');
+}
+
+function copyJsonForGitHub() {
+ const cleanList = takwimList.map(item => ({
+ sekolahDaerah: '',
+ ...item,
+ kategori: normalizeCategory(item.kategori)
+ }));
+ const codeStr = 'const DEFAULT_TAKWIM = ' + JSON.stringify(cleanList, null, 2) + ';';
+ navigator.clipboard.writeText(codeStr).then(() => {
+ alert('✅ Kod data takwim terkini telah disalin!\n\nLangkah seterusnya untuk memaparkannya kepada SEMUA orang:\n1. Buka fail takwim.html di GitHub (klik ikon pensel).\n2. Cari baris "const DEFAULT_TAKWIM = [" di bahagian bawah.\n3. Gantikan blok tersebut dengan kod yang baru disalin ini, kemudian tekan Commit changes.');
+ }).catch(() => {
+ prompt('Salin kod di bawah secara manual (Ctrl+C):', codeStr);
+ });
+}
+
+function exportTakwimExcel() {
+ const rows = takwimList.map((x, i) => ({
+ 'BIL.': i + 1,
+ 'AKTIVITI': x.aktiviti,
+ 'KATEGORI': normalizeCategory(x.kategori),
+ 'TARIKH ZON': x.greyZon ? 'TIADA' : (x.tarikhZon || 'BELUM DIPUTUSKAN'),
+ 'TARIKH DAERAH': x.greyDaerah ? 'TIADA' : (x.tarikhDaerah || 'BELUM DIPUTUSKAN'),
+ 'SEKOLAH TUAN RUMAH': x.greyDaerah ? 'TIADA' : (x.sekolahDaerah || '-'),
+ 'TARIKH NEGERI': x.greyNegeri ? 'TIADA' : (x.tarikhNegeri || 'BELUM DIPUTUSKAN'),
+ 'DAERAH TUAN RUMAH': x.greyNegeri ? 'TIADA' : (x.daerahNegeri || '-'),
+ 'TARIKH KEBANGSAAN': x.greyKebangsaan ? 'TIADA' : (x.tarikhKebangsaan || 'BELUM DIPUTUSKAN'),
+ 'NEGERI TUAN RUMAH': x.greyKebangsaan ? 'TIADA' : (x.negeriKebangsaan || '-'),
+ 'CATATAN': x.catatan || ''
+ }));
+ const ws = XLSX.utils.json_to_sheet(rows);
+ const wb = XLSX.utils.book_new();
+ XLSX.utils.book_append_sheet(wb, ws, 'Takwim_UPI_2027');
+ XLSX.writeFile(wb, 'Takwim_UPI_PPD_Bentong_2027.xlsx');
+ showToast('📊 Fail Excel Takwim 2027 berjaya dimuat turun!');
+}
+
+function exportTakwimCsvForSheet() {
+ const rows = takwimList.map((x, i) => ({
+ 'BIL': i + 1,
+ 'AKTIVITI': x.aktiviti,
+ 'KATEGORI': normalizeCategory(x.kategori),
+ 'TARIKH_ZON': x.greyZon ? 'TIADA' : x.tarikhZon,
+ 'TARIKH_DAERAH': x.greyDaerah ? 'TIADA' : x.tarikhDaerah,
+ 'SEKOLAH_DAERAH': x.greyDaerah ? 'TIADA' : (x.sekolahDaerah || ''),
+ 'TARIKH_NEGERI': x.greyNegeri ? 'TIADA' : x.tarikhNegeri,
+ 'DAERAH_NEGERI': x.greyNegeri ? 'TIADA' : x.daerahNegeri,
+ 'TARIKH_KEBANGSAAN': x.greyKebangsaan ? 'TIADA' : x.tarikhKebangsaan,
+ 'NEGERI_KEBANGSAAN': x.greyKebangsaan ? 'TIADA' : x.negeriKebangsaan,
+ 'CATATAN': x.catatan || ''
+ }));
+ const ws = XLSX.utils.json_to_sheet(rows);
+ const csv = XLSX.utils.sheet_to_csv(ws);
+ const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+ const a = document.createElement('a');
+ a.href = URL.createObjectURL(blob);
+ a.download = 'Templat_GoogleSheet_Takwim_2027.csv';
+ a.click();
+ showToast('⬇️ Templat CSV untuk Google Sheet dimuat turun!');
+}
+
+async function syncSheetData(manual) {
+ if (!manual && localStorage.getItem(TAKWIM_LOCK_KEY) === 'true') {
+ return;
+ }
+ const cfg = getConfig();
+ const pill = document.getElementById('syncStatusPill');
+ if (!cfg.csvUrl || !cfg.csvUrl.startsWith('http')) {
+ if (manual) showToast('ℹ️ Tiada pautan Google Sheet CSV ditetapkan (Mod Tempatan).');
+ return;
+ }
+ try {
+ const sep = cfg.csvUrl.includes('?') ? '&' : '?';
+ const res = await fetch(cfg.csvUrl + sep + '_t=' + Date.now());
+ if (!res.ok) throw new Error('Ralat rangkaian');
+ const csvText = await res.text();
+ if (csvText === lastHash && !manual) return;
+ lastHash = csvText;
+
+ const wb = XLSX.read(csvText, { type: 'string' });
+ const sheet = wb.Sheets[wb.SheetNames[0]];
+ const rows = XLSX.utils.sheet_to_json(sheet);
+ const validRows = (rows || []).filter(r => {
+ const akt = r['AKTIVITI'] || r['AKTIVITI / PROGRAM'] || r['PROGRAM'] || r['Aktiviti'];
+ return akt && String(akt).trim().length > 0;
+ });
+ if (validRows.length > 0) {
+ const isGrey = v => String(v || '').trim().toUpperCase() === 'TIADA' || String(v || '').trim() === '-';
+ const cleanVal = v => isGrey(v) ? '' : String(v || '').trim();
+ takwimList = validRows.map((r, idx) => {
+ const akt = r['AKTIVITI'] || r['AKTIVITI / PROGRAM'] || r['PROGRAM'] || r['Aktiviti'];
+ return {
+ id: 'gs_' + idx,
+ aktiviti: String(akt || '').trim().toUpperCase(),
+ kategori: normalizeCategory(r['KATEGORI'] || r['Kategori']),
+ tarikhZon: cleanVal(r['TARIKH_ZON'] || r['TARIKH ZON']),
+ greyZon: isGrey(r['TARIKH_ZON'] || r['TARIKH ZON']),
+ tarikhDaerah: cleanVal(r['TARIKH_DAERAH'] || r['TARIKH DAERAH']),
+ sekolahDaerah: cleanVal(r['SEKOLAH_DAERAH'] || r['SEKOLAH TUAN RUMAH']),
+ greyDaerah: isGrey(r['TARIKH_DAERAH'] || r['TARIKH DAERAH']),
+ tarikhNegeri: cleanVal(r['TARIKH_NEGERI'] || r['TARIKH NEGERI']),
+ daerahNegeri: cleanVal(r['DAERAH_NEGERI'] || r['DAERAH TUAN RUMAH'] || r['DAERAH']),
+ greyNegeri: isGrey(r['TARIKH_NEGERI'] || r['TARIKH NEGERI']),
+ tarikhKebangsaan: cleanVal(r['TARIKH_KEBANGSAAN'] || r['TARIKH KEBANGSAAN']),
+ negeriKebangsaan: cleanVal(r['NEGERI_KEBANGSAAN'] || r['NEGERI TUAN RUMAH'] || r['NEGERI']),
+ greyKebangsaan: isGrey(r['TARIKH_KEBANGSAAN'] || r['TARIKH KEBANGSAAN']),
+ catatan: String(r['CATATAN'] || r['Catatan'] || '').trim()
+ };
+ });
+ localStorage.removeItem(TAKWIM_LOCK_KEY);
+ saveLocalTakwim(false);
+ renderKPIs();
+ renderTable();
+ const nowStr = new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+ pill.textContent = '🟢 Kemas Kini Langsung: ' + nowStr;
+ if (manual) showToast('✅ Takwim 2027 berjaya disegerakkan daripada Google Sheet!');
+ }
+ } catch (err) {
+ if (manual) alert('⚠️ Gagal menyegerakkan Google Sheet. Pastikan pautan telah di-Publish to Web sebagai CSV.');
+ }
+}
+
+setInterval(() => syncSheetData(false), 20000);
+window.addEventListener('storage', () => {
+ loadLocalTakwim();
+ renderKPIs();
+ renderTable();
+});
+
+loadLocalTakwim();
+renderKPIs();
+renderTable();
+syncSheetData(false);
+</script>
+</body>
+</html>
