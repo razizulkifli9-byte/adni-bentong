@@ -107,7 +107,7 @@
     transition: all 0.15s ease;
     text-decoration: none;
   }
-  .btn-sm { padding: 0.4rem 0.75rem; font-size: 0.76rem; border-radius: 8px; }
+  .btn-sm { padding: 0.42rem 0.78rem; font-size: 0.76rem; border-radius: 8px; }
   .btn-gold { background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 100%); color: #fff; box-shadow: 0 4px 12px rgba(217,119,6,0.3); }
   .btn-gold:hover { filter: brightness(1.06); }
   .btn-primary { background: var(--primary); color: #fff; }
@@ -171,7 +171,6 @@
   .kpi-card.gold { border-left-color: var(--gold); }
   .kpi-card.green { border-left-color: var(--green); }
   .kpi-card.blue { border-left-color: #2563eb; }
-  .kpi-card.red { border-left-color: var(--red); }
   .kpi-lbl { font-size: 0.73rem; font-weight: 800; color: var(--muted); text-transform: uppercase; }
   .kpi-num { font-size: 1.6rem; font-weight: 800; color: var(--text); margin: 0.15rem 0; }
   .kpi-sub { font-size: 0.77rem; color: var(--muted); }
@@ -196,26 +195,39 @@
   }
   .panel-head h2 { font-size: 1.12rem; color: var(--primary); font-weight: 800; }
 
-  .filter-bar {
-    display: grid;
-    grid-template-columns: 1.6fr 1fr 1fr 1fr;
-    gap: 0.7rem;
+  .privacy-search-box {
+    background: linear-gradient(135deg, #f0fdfa 0%, #f8fafc 100%);
+    border: 2px solid #0f3d3e;
+    border-radius: 14px;
+    padding: 1.15rem;
     margin-bottom: 1rem;
   }
-  @media (max-width: 900px) { .filter-bar { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 560px) { .filter-bar { grid-template-columns: 1fr; } }
+  .privacy-search-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    gap: 0.7rem;
+    margin-top: 0.65rem;
+  }
+  .opr-controls-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 0.9rem;
+  }
+  @media (max-width: 780px) {
+    .privacy-search-row, .opr-controls-grid { grid-template-columns: 1fr; }
+  }
 
   input, select {
     width: 100%;
-    padding: 0.62rem 0.85rem;
+    padding: 0.65rem 0.88rem;
     border: 1.5px solid #cbd5e1;
     border-radius: 10px;
-    font-size: 0.86rem;
+    font-size: 0.88rem;
     font-weight: 600;
     color: var(--text);
-    background: #f8fafc;
+    background: #ffffff;
   }
-  input:focus, select:focus { outline: none; border-color: var(--primary); background: #fff; }
+  input:focus, select:focus { outline: none; border-color: var(--primary); }
 
   .table-wrap { overflow-x: auto; border: 1px solid #cbd5e1; border-radius: 12px; }
   table { width: 100%; border-collapse: collapse; font-size: 0.83rem; }
@@ -227,7 +239,7 @@
   .st-lulus { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
   .st-pending { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
   .st-tolak { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
-  .admin-note-box { margin-top: 4px; font-size: 0.75rem; color: #991b1b; background: #fef2f2; border-left: 3px solid #dc2626; padding: 3px 7px; border-radius: 4px; }
+  .admin-note-box { margin-top: 5px; font-size: 0.75rem; color: #991b1b; background: #fef2f2; border-left: 3px solid #dc2626; padding: 4px 8px; border-radius: 4px; }
 
   .gold-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 1.2rem; margin-bottom: 1.4rem; }
   .gold-card { background: linear-gradient(180deg, #fffbeb 0%, #ffffff 100%); border: 2px solid var(--gold); border-radius: 16px; padding: 1.2rem; box-shadow: 0 6px 18px rgba(217, 119, 6, 0.12); }
@@ -340,9 +352,10 @@
   }
   .opr-header { display: flex; align-items: center; gap: 14px; border-bottom: 3px solid #d97706; padding-bottom: 8px; margin-bottom: 10px; }
   .opr-header img { height: 54px; width: auto; object-fit: contain; }
-  .opr-header h2 { font-size: 12.5pt; color: #0f3d3e; font-weight: 800; line-height: 1.25; }
+  .opr-header h2 { font-size: 12.2pt; color: #0f3d3e; font-weight: 800; line-height: 1.25; }
   .opr-header p { font-size: 8.6pt; color: #475569; font-weight: 600; }
   .opr-school-banner { background: #f8fafc; border: 1.5px solid #cbd5e1; border-left: 5px solid #0f3d3e; padding: 8px 12px; border-radius: 8px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+  .opr-activity-tag { background: #fffbeb; border: 1px solid #f59e0b; color: #92400e; padding: 5px 10px; border-radius: 6px; font-size: 8.2pt; font-weight: 800; margin-bottom: 10px; }
   .opr-stats-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-bottom: 12px; }
   .opr-stat { border: 1px solid #cbd5e1; border-radius: 8px; padding: 7px 6px; text-align: center; background: #fff; }
   .opr-stat .n { font-size: 14pt; font-weight: 800; color: #0f3d3e; }
@@ -415,33 +428,23 @@
   <div id="viewSemakan" class="view-pane active no-print">
     <div class="panel">
       <div class="panel-head">
-        <h2>Senarai Permohonan &amp; Status Pengesahan Admin PPD Bentong</h2>
+        <h2>Semakan Status Permohonan &amp; Muat Turun e-Sijil ADNI</h2>
         <span id="syncPill" style="font-size:0.78rem; font-weight:700; color:#065f46; background:#ecfdf5; border:1px solid #a7f3d0; padding:4px 10px; border-radius:999px;">⏳ Menyegerak Google Sheet...</span>
       </div>
 
-      <div class="filter-bar">
-        <input type="text" id="qSearch" placeholder="🔍 Cari nama murid / guru / sekolah / pertandingan..." oninput="renderApplications()">
-        <select id="fStatus" onchange="renderApplications()">
-          <option value="ALL">Semua Status Permohonan</option>
-          <option value="LULUS">✅ Diluluskan (Sedia Dicetak)</option>
-          <option value="PENDING">⏳ Menunggu Pengesahan Admin</option>
-          <option value="DITOLAK">❌ Perlu Pembetulan / Ditolak</option>
-        </select>
-        <select id="fKategori" onchange="renderApplications()">
-          <option value="ALL">Semua Kategori Penerima</option>
-          <option value="MURID">Murid</option>
-          <option value="GURU">Guru</option>
-          <option value="HAKIM / JURI">Hakim / Juri</option>
-          <option value="SEKOLAH">Sekolah</option>
-        </select>
-        <select id="fPeringkat" onchange="renderApplications()">
-          <option value="ALL">Semua Peringkat</option>
-          <option value="PERINGKAT SEKOLAH">Peringkat Sekolah</option>
-          <option value="PERINGKAT DAERAH">Peringkat Daerah</option>
-          <option value="PERINGKAT NEGERI">Peringkat Negeri</option>
-          <option value="PERINGKAT KEBANGSAAN">Peringkat Kebangsaan</option>
-          <option value="PERINGKAT ANTARABANGSA">Peringkat Antarabangsa</option>
-        </select>
+      <div class="privacy-search-box">
+        <div style="font-size:0.86rem; font-weight:800; color:var(--primary);">🔒 SEMAKAN KHUSUS PEMOHON (PERLINDUNGAN PRIVASI DATA)</div>
+        <div style="font-size:0.79rem; color:var(--muted); margin-top:2px;">Masukkan <strong>No. Kad Pengenalan Penerima (tanpa sengkang)</strong> atau <strong>Kod Sekolah (cth: CBA0009)</strong> untuk memaparkan permohonan anda sahaja.</div>
+        <div class="privacy-search-row">
+          <input type="text" id="adniKeyInput" name="adni_key_lookup" autocomplete="off" spellcheck="false" placeholder="Taip No. Kad Pengenalan (cth: 880101065432) atau Kod Sekolah..." oninput="renderApplications()">
+          <select id="fStatus" onchange="renderApplications()">
+            <option value="ALL">Semua Status Permohonan</option>
+            <option value="LULUS">✅ Diluluskan (Sedia Dicetak)</option>
+            <option value="PENDING">⏳ Menunggu Pengesahan Admin</option>
+            <option value="DITOLAK">❌ Perlu Pembetulan / Ditolak</option>
+          </select>
+          <button type="button" class="btn btn-primary" onclick="renderApplications()">🔍 Semak Rekod</button>
+        </div>
       </div>
 
       <div class="table-wrap">
@@ -480,9 +483,17 @@
         <h2>📄 Penjana One-Page Report (OPR) Keaktifan ADNI Sekolah</h2>
         <button type="button" class="btn btn-gold" onclick="printOprReport()">🖨️ Cetak / Simpan PDF One-Page Report</button>
       </div>
-      <div style="max-width:540px;">
-        <label style="display:block; font-size:0.78rem; font-weight:800; color:var(--primary); margin-bottom:0.35rem;">PILIH SEKOLAH UNTUK MENJANA ONE-PAGE REPORT:</label>
-        <select id="oprSchoolSelect" onchange="renderOprSheet()"></select>
+      <div class="opr-controls-grid">
+        <div>
+          <label style="display:block; font-size:0.78rem; font-weight:800; color:var(--primary); margin-bottom:0.35rem;">1. PILIH SEKOLAH:</label>
+          <select id="oprSchoolSelect" onchange="onOprSchoolChange()"></select>
+        </div>
+        <div>
+          <label style="display:block; font-size:0.78rem; font-weight:800; color:var(--primary); margin-bottom:0.35rem;">2. SKOP LAPORAN OPR (SEMUA AKTIVITI / SATU AKTIVITI SAHAJA):</label>
+          <select id="oprActivitySelect" onchange="renderOprSheet()">
+            <option value="ALL">📊 SEMUA AKTIVITI / PROGRAM ADNI (LAPORAN KESELURUHAN)</option>
+          </select>
+        </div>
       </div>
     </div>
     <div class="a4-wrapper" id="viewOprReport">
@@ -498,7 +509,7 @@
         <div style="font-size:0.78rem; color:#cbd5e1;">Tip: Tetapkan saiz kertas kepada <strong>A4 (Portrait)</strong> dan matikan <em>Headers and footers</em> semasa menyimpan PDF.</div>
       </div>
       <div style="display:flex; gap:8px;">
-        <button type="button" class="btn btn-light btn-sm" onclick="switchView('semakan')">← Kembali ke Senarai</button>
+        <button type="button" class="btn btn-light btn-sm" onclick="switchView('semakan')">← Kembali ke Semakan</button>
         <button type="button" class="btn btn-gold" onclick="printA4Cert()">🖨️ Simpan PDF / Cetak Sijil</button>
       </div>
     </div>
@@ -560,8 +571,8 @@
     </div>
 
     <div id="adminLoginBox">
-      <p style="font-size:0.86rem; color:var(--muted); margin-bottom:12px;">Masukkan kata laluan pentadbir Unit Pendidikan Islam PPD Bentong (<strong>PPDBentong2026</strong>) untuk mengurus pengesahan permohonan sijil.</p>
-      <input type="password" id="adminPwdInput" placeholder="Kata laluan pentadbir..." style="margin-bottom:12px;" onkeydown="if(event.key==='Enter') doAdminLogin()">
+      <p style="font-size:0.86rem; color:var(--muted); margin-bottom:12px;">Masukkan kata laluan pentadbir Unit Pendidikan Islam PPD Bentong (<strong>PPDBentong2026</strong>) untuk memaparkan semua senarai permohonan dan mengurus kelulusan.</p>
+      <input type="password" id="adminPwdInput" autocomplete="new-password" placeholder="Kata laluan pentadbir..." style="margin-bottom:12px;" onkeydown="if(event.key==='Enter') doAdminLogin()">
       <div style="display:flex; justify-content:flex-end; gap:8px;">
         <button type="button" class="btn btn-outline" onclick="closeAdminModal()">Batal</button>
         <button type="button" class="btn btn-primary" onclick="doAdminLogin()">🔓 Log Masuk</button>
@@ -570,12 +581,12 @@
 
     <div id="adminPanelBox" style="display:none;">
       <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-left:4px solid #059669; padding:12px; border-radius:10px; font-size:0.84rem; color:#14532d; margin-bottom:14px;">
-        <strong>📋 Panduan Pengesahan Sijil di Google Sheet:</strong>
+        <strong>📋 Panduan Pengesahan &amp; Pembetulan Sijil di Google Sheet:</strong>
         <ol style="margin-left:18px; margin-top:6px; line-height:1.6;">
-          <li>Klik butang <strong>"📊 Buka Google Sheet Kelulusan Admin"</strong> di bawah.</li>
-          <li>Pastikan anda berada pada tab <strong>Form responses 1</strong> dan semak pautan evidens pada Lajur K.</li>
+          <li>Klik butang <strong>"📊 Buka Google Sheet Kelulusan Admin"</strong> di bawah dan buka tab <strong>Form responses 1</strong>.</li>
           <li>Pada <strong>Lajur M (STATUS ADMIN)</strong>, taip <code>LULUS</code> (sijil terus aktif) atau taip <code>DITOLAK</code>.</li>
-          <li>Jika <code>DITOLAK</code>, taip sebab pembetulan pada <strong>Lajur N (CATATAN ADMIN)</strong> (cth: <em>Sila perbetulkan TAJUK sijil</em> / <em>Sila nyatakan No. KP</em>).</li>
+          <li>Jika <code>DITOLAK</code>, taip sebab pembetulan pada <strong>Lajur N (CATATAN ADMIN)</strong> (cth: <em>No. KP salah, sila kemas kini melalui pautan Edit Google Form</em>).</li>
+          <li><em>Tip:</em> Aktifkan <strong>Allow response editing</strong> di Settings Google Form supaya guru boleh membaiki jawapan yang salah tanpa isi borang dari awal.</li>
         </ol>
       </div>
 
@@ -591,6 +602,7 @@
 <script>
 const SHEET_ID = "1DQTYDDUgrw4SHpCWb7vF7_iPAyP2Oyv1_IvcBgrGbeg";
 const GID_FORM = "733696569";
+const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfDy82XSfQpOlB72lBzPx9slQMSI0Oxmp99Nuu5fcBbswoEiA/viewform?usp=header";
 const CSV_SOURCES = [
   `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&gid=${GID_FORM}`,
   `https://docs.google.com/spreadsheets/d/e/2PACX-1vT-YZBJh7GifgP1eDQpK9BouxZwe05NE9kepPLXGvvrvK0HHwPGJpBtc3KbXR2fnT8bMmRcAcRaQpFh/pub?gid=${GID_FORM}&single=true&output=csv`,
@@ -660,6 +672,18 @@ const schoolsData = [
 let applications = [];
 let isAdmin = false;
 
+function formatExcelDate(val) {
+  const s = String(val || "").trim();
+  if (/^\d{5}$/.test(s)) {
+    const num = parseInt(s, 10);
+    const dt = new Date(Math.round((num - 25569) * 86400 * 1000));
+    if (!isNaN(dt.getTime())) {
+      return dt.toLocaleDateString("ms-MY", { day: "2-digit", month: "long", year: "numeric" }).toUpperCase();
+    }
+  }
+  return s.toUpperCase();
+}
+
 function getSchoolGroup(jenis) {
   if (jenis === "SK") return "RENDAH";
   if (jenis === "SJKC" || jenis === "SJKT") return "SJK";
@@ -678,7 +702,7 @@ function switchView(viewName) {
   } else if (viewName === "opr") {
     document.getElementById("viewOpr").classList.add("active");
     document.getElementById("tabOpr").classList.add("active");
-    renderOprSheet();
+    onOprSchoolChange();
   } else if (viewName === "cert") {
     document.getElementById("viewCertPreview").classList.add("active");
     document.getElementById("tabCertPreview").style.display = "inline-flex";
@@ -727,6 +751,7 @@ async function syncSheetData(manual) {
       const rawSek = String(r[4] || "").trim().toUpperCase();
       const kodPart = rawSek.split("-")[0].trim();
       const schObj = schoolsData.find(s => s.code === kodPart) || { code: kodPart || "-", name: rawSek || "-", jenis: "SK" };
+      const rawIc = String(r[6] || "-").trim().toUpperCase().replace(/[^A-Z0-9-]/g, "");
       return {
         idx: idx + 1,
         timestamp: String(r[0] || "").trim(),
@@ -737,9 +762,9 @@ async function syncSheetData(manual) {
         schoolName: schObj.name,
         schoolJenis: schObj.jenis,
         recipient: String(r[5] || "").trim().toUpperCase(),
-        ic: String(r[6] || "-").trim().toUpperCase(),
+        ic: rawIc || "-",
         program: String(r[7] || "").trim().toUpperCase(),
-        tarikh: String(r[8] || "").trim().toUpperCase(),
+        tarikh: formatExcelDate(r[8]),
         catatanKejayaan: String(r[9] || "").trim().toUpperCase(),
         evidens: String(r[10] || "").trim(),
         status: normalizeStatus(r[12]),
@@ -753,7 +778,6 @@ async function syncSheetData(manual) {
   } catch (e) {
     pill.textContent = "🔴 Ralat Akses Sheet";
     renderAll();
-    if (manual) alert("⚠️ Google Sheet belum dapat dibaca (" + e.message + "). Pastikan tetapan Share Google Sheet ialah 'Anyone with the link'.");
   }
 }
 
@@ -761,7 +785,7 @@ function renderAll() {
   renderKPIs();
   renderApplications();
   renderGoldLeaderboard();
-  renderOprSheet();
+  onOprSchoolChange();
 }
 
 function renderKPIs() {
@@ -801,25 +825,32 @@ function renderKPIs() {
 }
 
 function renderApplications() {
-  const q = (document.getElementById("qSearch").value || "").toUpperCase();
+  const keyRaw = (document.getElementById("adniKeyInput").value || "").trim().toUpperCase().replace(/\s+/g, "");
   const fs = document.getElementById("fStatus").value;
-  const fk = document.getElementById("fKategori").value;
-  const fp = document.getElementById("fPeringkat").value;
+  const tbody = document.getElementById("appTableBody");
+
+  if (!isAdmin && keyRaw.length < 6) {
+    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:28px; color:var(--muted);">🔒 Sila masukkan <strong>No. Kad Pengenalan (tanpa sengkang)</strong> atau <strong>Kod Sekolah (cth: CBA0009)</strong> pada kotak semakan di atas untuk melihat status permohonan dan mencetak sijil anda.</td></tr>`;
+    return;
+  }
 
   const list = applications.filter(a => {
     if (fs !== "ALL" && a.status !== fs) return false;
-    if (fk !== "ALL" && a.kategori !== fk) return false;
-    if (fp !== "ALL" && a.peringkat !== fp) return false;
-    if (q) {
-      const hay = `${a.recipient} ${a.ic} ${a.schoolCode} ${a.schoolName} ${a.program} ${a.jenisSijil}`.toUpperCase();
-      if (!hay.includes(q)) return false;
+    if (!isAdmin) {
+      const cleanIc = a.ic.replace(/[^A-Z0-9]/g, "");
+      const cleanKey = keyRaw.replace(/[^A-Z0-9]/g, "");
+      const matchIc = cleanIc.length >= 6 && cleanIc === cleanKey;
+      const matchSchool = a.schoolCode === cleanKey;
+      if (!matchIc && !matchSchool) return false;
+    } else if (keyRaw.length > 0) {
+      const hay = `${a.recipient} ${a.ic} ${a.schoolCode} ${a.schoolName} ${a.program}`.toUpperCase();
+      if (!hay.includes(keyRaw)) return false;
     }
     return true;
   });
 
-  const tbody = document.getElementById("appTableBody");
   if (list.length === 0) {
-    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:24px; color:var(--muted);">Tiada rekod permohonan ditemui. Sekolah boleh menghantar permohonan baharu melalui butang <strong>✍️ Mohon e-Sijil Baharu</strong> di atas.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:24px; color:var(--muted);">Tiada rekod ditemui bagi carian <strong>${keyRaw}</strong>. Sila pastikan No. Kad Pengenalan (tanpa sengkang) atau Kod Sekolah adalah tepat.</td></tr>`;
     return;
   }
 
@@ -828,7 +859,7 @@ function renderApplications() {
     if (a.status === "LULUS") stHtml = `<span class="badge-status st-lulus">✅ Lulus</span>`;
     if (a.status === "DITOLAK") {
       stHtml = `<span class="badge-status st-tolak">❌ Perlu Pembetulan</span>` +
-               (a.adminNote ? `<div class="admin-note-box"><strong>Sebab:</strong> ${a.adminNote}</div>` : "");
+               (a.adminNote ? `<div class="admin-note-box"><strong>Sebab:</strong> ${a.adminNote}<br><a href="${FORM_URL}" target="_blank" rel="noopener" style="color:#b91c1c; font-weight:800; text-decoration:underline;">✍️ Klik di sini untuk baiki / kemas kini borang ↗</a></div>` : "");
     }
 
     const canPrint = a.status === "LULUS" || isAdmin;
@@ -968,16 +999,53 @@ function initOprDropdown() {
   sel.innerHTML = schoolsData.map(s => `<option value="${s.code}">${s.code} — ${s.name} (${s.jenis})</option>`).join("");
 }
 
+function onOprSchoolChange() {
+  const code = document.getElementById("oprSchoolSelect").value || "CBA0001";
+  const actSel = document.getElementById("oprActivitySelect");
+  const prevChoice = actSel.value;
+
+  const schoolApproved = applications.filter(a => a.status === "LULUS" && a.schoolCode === code);
+  const uniquePrograms = [...new Set(schoolApproved.map(a => a.program).filter(Boolean))];
+
+  let opts = `<option value="ALL">📊 SEMUA AKTIVITI / PROGRAM ADNI (${schoolApproved.length} Rekod Keseluruhan)</option>`;
+  uniquePrograms.forEach(prog => {
+    const cnt = schoolApproved.filter(a => a.program === prog).length;
+    opts += `<option value="${prog}">📌 SATU AKTIVITI: ${prog} (${cnt} Rekod)</option>`;
+  });
+  actSel.innerHTML = opts;
+
+  if (prevChoice && (prevChoice === "ALL" || uniquePrograms.includes(prevChoice))) {
+    actSel.value = prevChoice;
+  } else {
+    actSel.value = "ALL";
+  }
+  renderOprSheet();
+}
+
 function renderOprSheet() {
   const code = document.getElementById("oprSchoolSelect").value || "CBA0001";
+  const selectedAct = document.getElementById("oprActivitySelect").value || "ALL";
   const s = schoolsData.find(x => x.code === code) || schoolsData[0];
-  const approved = applications.filter(a => a.status === "LULUS" && a.schoolCode === s.code);
+
+  let approved = applications.filter(a => a.status === "LULUS" && a.schoolCode === s.code);
+  if (selectedAct !== "ALL") {
+    approved = approved.filter(a => a.program === selectedAct);
+  }
 
   const murid = approved.filter(a => a.kategori === "MURID").length;
   const guru = approved.filter(a => a.kategori === "GURU").length;
   const hakim = approved.filter(a => a.kategori === "HAKIM / JURI").length;
   const kem = approved.filter(a => a.jenisSijil.includes("KEM")).length;
   const menang = approved.filter(a => ["JOHAN", "NAIB JOHAN", "TEMPAT KETIGA", "TEMPAT KEEMPAT", "TEMPAT KELIMA"].includes(a.jenisSijil)).length;
+
+  const isSingle = selectedAct !== "ALL";
+  const reportTitle = isSingle
+    ? `ONE-PAGE REPORT (OPR) PENGLIBATAN AKTIVITI ADNI`
+    : `ONE-PAGE REPORT (OPR) KEAKTIFAN PROGRAM ADNI SEKOLAH`;
+
+  const scopeBannerHtml = isSingle
+    ? `<div class="opr-activity-tag">📌 SKOP LAPORAN KHUSUS AKTIVITI: ${selectedAct}</div>`
+    : `<div class="opr-activity-tag">📊 SKOP LAPORAN: KESELURUHAN PENGLIBATAN &amp; PENCAPAIAN AKTIVITI ADNI SEKOLAH</div>`;
 
   const rowsHtml = approved.length > 0
     ? approved.map((a, i) => `
@@ -990,14 +1058,14 @@ function renderOprSheet() {
         <td>${a.tarikh}</td>
       </tr>
     `).join("")
-    : `<tr><td colspan="6" style="text-align:center; padding:14px; color:#64748b;">Belum ada rekod permohonan e-Sijil yang diluluskan bagi sekolah ini.</td></tr>`;
+    : `<tr><td colspan="6" style="text-align:center; padding:14px; color:#64748b;">Belum ada rekod permohonan e-Sijil yang diluluskan bagi pilihan ini.</td></tr>`;
 
   document.getElementById("oprSheetArea").innerHTML = `
     <div>
       <div class="opr-header">
         <img src="https://lh3.googleusercontent.com/d/1sc4P8Nnx-A5D2SRq4iNbakvk4O4WGF3a" alt="Logo PPD Bentong">
         <div>
-          <h2>ONE-PAGE REPORT (OPR) KEAKTIFAN PROGRAM ADNI SEKOLAH</h2>
+          <h2>${reportTitle}</h2>
           <p>Unit Pendidikan Islam, Sektor Pembelajaran • Pejabat Pendidikan Daerah Bentong, Pahang</p>
         </div>
       </div>
@@ -1012,6 +1080,8 @@ function renderOprSheet() {
           <div style="font-size:8pt; font-weight:700; color:#64748b;">KATEGORI: ${s.jenis}</div>
         </div>
       </div>
+
+      ${scopeBannerHtml}
 
       <div class="opr-stats-row">
         <div class="opr-stat"><div class="n">${approved.length}</div><div class="l">Jumlah Rekod</div></div>
@@ -1076,7 +1146,7 @@ function doAdminLogin() {
   const val = document.getElementById("adminPwdInput").value.trim();
   if (val === ADMIN_PWD) {
     isAdmin = true;
-    document.getElementById("btnAdminHeader").textContent = "⚙️ Pentadbir Aktif";
+    document.getElementById("btnAdminHeader").textContent = "⚙️ Pentadbir Aktif (Semua Rekod)";
     openAdminModal();
     renderApplications();
   } else {
@@ -1090,6 +1160,11 @@ function doAdminLogout() {
   closeAdminModal();
   renderApplications();
 }
+
+window.addEventListener("DOMContentLoaded", () => {
+  const keyInput = document.getElementById("adniKeyInput");
+  if (keyInput) keyInput.value = "";
+});
 
 initOprDropdown();
 syncSheetData(false);
