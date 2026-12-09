@@ -322,7 +322,16 @@
 
   .cert-footer { margin-top: 2mm; display: flex; justify-content: center; align-items: flex-end; text-align: center; }
   .sig-block-center { width: 80%; display: flex; flex-direction: column; align-items: center; }
-  .sig-stamp {
+  .sig-img-ppd {
+    height: 24mm;
+    width: auto;
+    max-width: 80mm;
+    object-fit: contain;
+    margin-bottom: -2.5mm;
+    display: block;
+    mix-blend-mode: multiply;
+  }
+  .sig-stamp-fallback {
     border: 2px solid #0f3d3e;
     color: #0f3d3e;
     padding: 4px 14px;
@@ -543,7 +552,8 @@
             <div>
               <div class="cert-footer">
                 <div class="sig-block-center">
-                  <div class="sig-stamp">CETAKAN DIGITAL RASMI • UNIT PENDIDIKAN ISLAM PPD BENTONG</div>
+                  <img id="ppdSignatureImg" alt="Tandatangan Pegawai Pendidikan Daerah Bentong" class="sig-img-ppd" style="display:none;">
+                  <div id="ppdSignatureFallback" class="sig-stamp-fallback">CETAKAN DIGITAL RASMI • UNIT PENDIDIKAN ISLAM PPD BENTONG</div>
                   <div class="sig-line">
                     <div class="sig-name">HANIFAH BIN VEERANKUTTY, SMP</div>
                     <div class="sig-role">Pegawai Pendidikan Daerah<br>Pejabat Pendidikan Daerah Bentong<br>28700 Bentong, Pahang Darul Makmur</div>
@@ -586,7 +596,6 @@
           <li>Klik butang <strong>"📊 Buka Google Sheet Kelulusan Admin"</strong> di bawah dan buka tab <strong>Form responses 1</strong>.</li>
           <li>Pada <strong>Lajur M (STATUS ADMIN)</strong>, taip <code>LULUS</code> (sijil terus aktif) atau taip <code>DITOLAK</code>.</li>
           <li>Jika <code>DITOLAK</code>, taip sebab pembetulan pada <strong>Lajur N (CATATAN ADMIN)</strong> (cth: <em>No. KP salah, sila kemas kini melalui pautan Edit Google Form</em>).</li>
-          <li><em>Tip:</em> Aktifkan <strong>Allow response editing</strong> di Settings Google Form supaya guru boleh membaiki jawapan yang salah tanpa isi borang dari awal.</li>
         </ol>
       </div>
 
@@ -671,6 +680,41 @@ const schoolsData = [
 
 let applications = [];
 let isAdmin = false;
+
+// Tarik gambar tandatangan rasmi PPD secara automatik daripada portal.html
+async function loadPpdSignatureFromPortal() {
+  try {
+    const res = await fetch("portal.html?_t=" + Date.now());
+    if (!res.ok) return;
+    const html = await res.text();
+    let sigSrc = "";
+
+    const m1 = html.match(/certSigImg[\s\S]{0,120}?\.src\s*=\s*["']([^"']+)["']/);
+    if (m1 && m1[1]) {
+      sigSrc = m1[1];
+    } else {
+      const m2 = html.match(/<img[^>]*id=["']certSigImg["'][^>]*src=["']([^"']+)["']/i);
+      if (m2 && m2[1]) {
+        sigSrc = m2[1];
+      } else {
+        const m3 = html.match(/["'](data:image\/[^"']+|https:\/\/lh3\.googleusercontent\.com\/d\/[^"']+)["'][\s\S]{0,200}?certSigImg/);
+        if (m3 && m3[1]) sigSrc = m3[1];
+      }
+    }
+
+    if (sigSrc) {
+      const imgEl = document.getElementById("ppdSignatureImg");
+      const fbEl = document.getElementById("ppdSignatureFallback");
+      imgEl.onload = function() {
+        imgEl.style.display = "block";
+        if (fbEl) fbEl.style.display = "none";
+      };
+      imgEl.src = sigSrc;
+    }
+  } catch (e) {
+    console.warn("Tandatangan PPD menggunakan mod fallback.");
+  }
+}
 
 function formatExcelDate(val) {
   const s = String(val || "").trim();
@@ -1166,6 +1210,7 @@ window.addEventListener("DOMContentLoaded", () => {
   if (keyInput) keyInput.value = "";
 });
 
+loadPpdSignatureFromPortal();
 initOprDropdown();
 syncSheetData(false);
 setInterval(() => syncSheetData(false), 30000);
