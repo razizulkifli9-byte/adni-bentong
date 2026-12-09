@@ -589,7 +589,13 @@
 </div>
 
 <script>
-const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT-YZBJh7GifgP1eDQpK9BouxZwe05NE9kepPLXGvvrvK0HHwPGJpBtc3KbXR2fnT8bMmRcAcRaQpFh/pub?gid=733696569&single=true&output=csv";
+const SHEET_ID = "1DQTYDDUgrw4SHpCWb7vF7_iPAyP2Oyv1_IvcBgrGbeg";
+const GID_FORM = "733696569";
+const CSV_SOURCES = [
+  `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&gid=${GID_FORM}`,
+  `https://docs.google.com/spreadsheets/d/e/2PACX-1vT-YZBJh7GifgP1eDQpK9BouxZwe05NE9kepPLXGvvrvK0HHwPGJpBtc3KbXR2fnT8bMmRcAcRaQpFh/pub?gid=${GID_FORM}&single=true&output=csv`,
+  `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${GID_FORM}`
+];
 const ADMIN_PWD = "PPDBentong2026";
 
 const schoolsData = [
@@ -688,13 +694,30 @@ function normalizeStatus(raw) {
   return "PENDING";
 }
 
+async function fetchFirstAvailableCsv() {
+  let lastErr = "";
+  for (let i = 0; i < CSV_SOURCES.length; i++) {
+    try {
+      const sep = CSV_SOURCES[i].includes("?") ? "&" : "?";
+      const res = await fetch(CSV_SOURCES[i] + sep + "_t=" + Date.now());
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const txt = await res.text();
+      if (txt && !txt.trim().startsWith("<!DOCTYPE") && !txt.trim().startsWith("<html")) {
+        return txt;
+      }
+      throw new Error("Respons HTML diterima");
+    } catch (err) {
+      lastErr = err.message || String(err);
+    }
+  }
+  throw new Error(lastErr || "Semua laluan CSV disekat");
+}
+
 async function syncSheetData(manual) {
   const pill = document.getElementById("syncPill");
   pill.textContent = "⏳ Menyegerak Google Sheet...";
   try {
-    const res = await fetch(SHEET_CSV_URL + "&_t=" + Date.now());
-    if (!res.ok) throw new Error("Ralat rangkaian");
-    const csv = await res.text();
+    const csv = await fetchFirstAvailableCsv();
     const wb = XLSX.read(csv, { type: "string" });
     const matrix = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1 });
 
@@ -728,9 +751,9 @@ async function syncSheetData(manual) {
     renderAll();
     if (manual) alert(`✅ Berjaya menyegerak ${applications.length} rekod permohonan!`);
   } catch (e) {
-    pill.textContent = "🔴 Gagal Capai CSV Sheet";
-    console.error(e);
+    pill.textContent = "🔴 Ralat Akses Sheet";
     renderAll();
+    if (manual) alert("⚠️ Google Sheet belum dapat dibaca (" + e.message + "). Pastikan tetapan Share Google Sheet ialah 'Anyone with the link'.");
   }
 }
 
