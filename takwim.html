@@ -518,7 +518,7 @@
  <div>
  <strong>📌 Status Draf Takwim 2027:</strong> Senarai program di bawah berasaskan ketetapan tahun 2026 yang dijangka kekal dilaksanakan pada tahun 2027. Tajuk rasmi BPI KPM, tarikh muktamad dan tuan rumah akan dikemas kini secara langsung dari semasa ke semasa.
  </div>
- <div class="sync-badge" id="syncStatusPill">⚡ Mod Sedia</div>
+ <div class="sync-badge" id="syncStatusPill">⚡ Takwim Rasmi Aktif</div>
  </div>
 
  <div class="kpi-row no-print" id="kpiRow"></div>
@@ -604,13 +604,13 @@
  <div id="settingsSection" style="display:none;">
  <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-left:4px solid #059669; padding:10px 14px; border-radius:8px; font-size:0.82rem; color:#14532d; margin-bottom:14px;">
  <strong>💡 Cara Simpan Kekal untuk Semua Pengguna:</strong><br>
- 1. Sunting tarikh dan tuan rumah terus di jadual takwim (perubahan anda dikunci dan tidak akan dipadam oleh Google Sheet kosong).<br>
- 2. Klik butang <strong>"📋 Salin Kod Data untuk GitHub"</strong> di bawah dan gantikan baris <code>const DEFAULT_TAKWIM = [...]</code> di GitHub supaya semua sekolah nampak kemas kini terkini!
+1. Sunting tarikh dan tuan rumah terus di jadual takwim.<br>
+2. Klik butang <strong>"📋 Salin Kod Data untuk GitHub"</strong> di bawah dan gantikan baris <code>const DEFAULT_TAKWIM = [...]</code> di GitHub supaya semua sekolah nampak kemas kini terkini!
  </div>
 
  <div class="form-group" style="margin-bottom:12px;">
  <label>Pautan CSV Google Sheet Takwim 2027 (Pilihan - Jika Guna Google Sheet)</label>
- <input type="text" id="cfgCsvUrl" placeholder="Kosongkan jika edit terus di portal ini">
+ <input type="text" id="cfgCsvUrl" placeholder="Biarkan kosong untuk paparan terus daripada portal">
  </div>
 
  <div class="form-grid-2">
@@ -1100,9 +1100,9 @@ const DEFAULT_TAKWIM = [
   }
 ];
 
-const TAKWIM_DATA_KEY = 'ppd_bentong_takwim_2027_data_v2';
-const TAKWIM_CFG_KEY = 'ppd_bentong_takwim_2027_cfg_v2';
-const TAKWIM_LOCK_KEY = 'ppd_bentong_takwim_2027_local_override_v2';
+const TAKWIM_DATA_KEY = 'ppd_bentong_takwim_2027_data_v3';
+const TAKWIM_CFG_KEY = 'ppd_bentong_takwim_2027_cfg_v3';
+const TAKWIM_LOCK_KEY = 'ppd_bentong_takwim_2027_local_override_v3';
 const DEFAULT_PWD = 'PPDBentong2026';
 
 let takwimList = [];
@@ -1132,7 +1132,7 @@ function getConfig() {
  const raw = localStorage.getItem(TAKWIM_CFG_KEY);
  if (raw) return JSON.parse(raw);
  } catch (e) {}
- return { pwd: DEFAULT_PWD, csvUrl: 'https://docs.google.com/spreadsheets/d/139JEvsHMH9fagXkQzZmdw73NUfZRpRylo2C8rl31f7A/gviz/tq?tqx=out:csv' };
+ return { pwd: DEFAULT_PWD, csvUrl: '' };
 }
 
 function saveConfig(cfg) {
@@ -1428,14 +1428,14 @@ function deleteRow(id) {
 }
 
 function resetTakwimDefault() {
- if (!confirm('Kembalikan senarai takwim kepada draf asal?')) return;
+ if (!confirm('Kembalikan senarai takwim kepada draf rasmi?')) return;
  localStorage.removeItem(TAKWIM_DATA_KEY);
  localStorage.removeItem(TAKWIM_LOCK_KEY);
  loadLocalTakwim();
  renderKPIs();
  renderTable();
  closeModal('adminModal');
- showToast('↺ Takwim dikembalikan kepada draf asal.');
+ showToast('↺ Takwim dikembalikan kepada draf rasmi.');
 }
 
 function copyJsonForGitHub() {
@@ -1504,7 +1504,7 @@ async function syncSheetData(manual) {
  const cfg = getConfig();
  const pill = document.getElementById('syncStatusPill');
  if (!cfg.csvUrl || !cfg.csvUrl.startsWith('http')) {
- if (manual) showToast('ℹ️ Tiada pautan Google Sheet CSV ditetapkan (Mod Tempatan).');
+ if (manual) showToast('ℹ️ Tiada pautan Google Sheet CSV ditetapkan (Mod Rasmi Portal).');
  return;
  }
  try {
@@ -1568,7 +1568,6 @@ window.addEventListener('storage', () => {
 loadLocalTakwim();
 renderKPIs();
 renderTable();
-syncSheetData(false);
 </script>
 </body>
 </html>
