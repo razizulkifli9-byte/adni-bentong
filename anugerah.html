@@ -573,14 +573,15 @@
         <strong>📋 Panduan Pengesahan Sijil di Google Sheet:</strong>
         <ol style="margin-left:18px; margin-top:6px; line-height:1.6;">
           <li>Klik butang <strong>"📊 Buka Google Sheet Kelulusan Admin"</strong> di bawah.</li>
-          <li>Semak pautan evidens pada Lajur K bagi permohonan baharu.</li>
+          <li>Pastikan anda berada pada tab <strong>Form responses 1</strong> dan semak pautan evidens pada Lajur K.</li>
           <li>Pada <strong>Lajur M (STATUS ADMIN)</strong>, taip <code>LULUS</code> (sijil terus aktif) atau taip <code>DITOLAK</code>.</li>
           <li>Jika <code>DITOLAK</code>, taip sebab pembetulan pada <strong>Lajur N (CATATAN ADMIN)</strong> (cth: <em>Sila perbetulkan TAJUK sijil</em> / <em>Sila nyatakan No. KP</em>).</li>
         </ol>
       </div>
 
       <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center;">
-       <a href="https://docs.google.com/spreadsheets/d/1DQTYDDUgrw4SHpCWb7vF7_iPAyP2Oyv1_IvcBgrGbeg/edit?usp=sharing" target="_blank" rel="noopener" class="btn btn-success">📊 Buka Google Sheet Kelulusan Admin ↗</a>        <button type="button" class="btn btn-primary" onclick="syncSheetData(true); closeAdminModal();">🔄 Segerak Sekarang</button>
+        <a href="https://docs.google.com/spreadsheets/d/1DQTYDDUgrw4SHpCWb7vF7_iPAyP2Oyv1_IvcBgrGbeg/edit?usp=sharing" target="_blank" rel="noopener" class="btn btn-success">📊 Buka Google Sheet Kelulusan Admin ↗</a>
+        <button type="button" class="btn btn-primary" onclick="syncSheetData(true); closeAdminModal();">🔄 Segerak Sekarang</button>
         <button type="button" class="btn btn-danger btn-sm" onclick="doAdminLogout()">🔒 Log Keluar</button>
       </div>
     </div>
@@ -695,37 +696,40 @@ async function syncSheetData(manual) {
     if (!res.ok) throw new Error("Ralat rangkaian");
     const csv = await res.text();
     const wb = XLSX.read(csv, { type: "string" });
-    const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
+    const matrix = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1 });
 
-    applications = (rows || []).map((r, idx) => {
-      const rawSek = String(r["Kod & Nama Sekolah"] || "").trim().toUpperCase();
+    const dataRows = (matrix || []).slice(1).filter(r => r && r.length > 1 && String(r[5] || r[1] || "").trim() !== "");
+
+    applications = dataRows.map((r, idx) => {
+      const rawSek = String(r[4] || "").trim().toUpperCase();
       const kodPart = rawSek.split("-")[0].trim();
       const schObj = schoolsData.find(s => s.code === kodPart) || { code: kodPart || "-", name: rawSek || "-", jenis: "SK" };
       return {
         idx: idx + 1,
-        timestamp: String(r["Timestamp"] || "").trim(),
-        kategori: String(r["Kategori Penerima"] || "MURID").trim().toUpperCase(),
-        peringkat: String(r["Peringkat Pelaksanaan"] || "PERINGKAT DAERAH").trim().toUpperCase(),
-        jenisSijil: String(r["Jenis Pengiktirafan & Tahap Kejayaan"] || "").trim().toUpperCase(),
+        timestamp: String(r[0] || "").trim(),
+        kategori: String(r[1] || "MURID").trim().toUpperCase(),
+        peringkat: String(r[2] || "PERINGKAT DAERAH").trim().toUpperCase(),
+        jenisSijil: String(r[3] || "").trim().toUpperCase(),
         schoolCode: schObj.code,
         schoolName: schObj.name,
         schoolJenis: schObj.jenis,
-        recipient: String(r["Nama Penuh Penerima Sijil (Murid / Guru / Hakim / Nama Sekolah)"] || "").trim().toUpperCase(),
-        ic: String(r["No. Kad Pengenalan (Tanpa Sengkang / Taip - Jika Sijil Sekolah)"] || "-").trim().toUpperCase(),
-        program: String(r["Nama Pertandingan / Kem ADNI / Program"] || "").trim().toUpperCase(),
-        tarikh: String(r["Tarikh Pelaksanaan Program"] || "").trim().toUpperCase(),
-        catatanKejayaan: String(r["Catatan Tambahan Tahap Kejayaan / Wakil (Pilihan)"] || "").trim().toUpperCase(),
-        evidens: String(r["Pautan Evidens / Surat Lantikan / Keputusan Rasmi (Google Drive)"] || "").trim(),
-        status: normalizeStatus(r["STATUS ADMIN"]),
-        adminNote: String(r["CATATAN ADMIN"] || "").trim()
+        recipient: String(r[5] || "").trim().toUpperCase(),
+        ic: String(r[6] || "-").trim().toUpperCase(),
+        program: String(r[7] || "").trim().toUpperCase(),
+        tarikh: String(r[8] || "").trim().toUpperCase(),
+        catatanKejayaan: String(r[9] || "").trim().toUpperCase(),
+        evidens: String(r[10] || "").trim(),
+        status: normalizeStatus(r[12]),
+        adminNote: String(r[13] || "").trim()
       };
-    }).filter(a => a.recipient.length > 0);
+    });
 
     pill.textContent = `🟢 Live Sync (${applications.length} Permohonan)`;
     renderAll();
-    if (manual) alert("✅ Data permohonan berjaya disegerakkan daripada Google Sheet!");
+    if (manual) alert(`✅ Berjaya menyegerak ${applications.length} rekod permohonan!`);
   } catch (e) {
-    pill.textContent = "🟡 Sedia (0 Rekod Ditemui)";
+    pill.textContent = "🔴 Gagal Capai CSV Sheet";
+    console.error(e);
     renderAll();
   }
 }
