@@ -322,26 +322,14 @@
 
   .cert-footer { margin-top: 2mm; display: flex; justify-content: center; align-items: flex-end; text-align: center; }
   .sig-block-center { width: 80%; display: flex; flex-direction: column; align-items: center; }
-  .sig-img-ppd {
-    height: 62mm;
+  .sig-svg-ppd {
+    height: 34mm;
     width: auto;
-    max-width: 155mm;
-    object-fit: contain;
-    margin-top: -16mm;
-    margin-bottom: -14mm;
+    max-width: 90mm;
+    margin-top: -2mm;
+    margin-bottom: -3mm;
     display: block;
-    mix-blend-mode: multiply;
-  }
-  .sig-stamp-fallback {
-    border: 2px solid #0f3d3e;
-    color: #0f3d3e;
-    padding: 4px 14px;
-    border-radius: 6px;
-    font-size: 8.5pt;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    margin-bottom: 3mm;
-    background: rgba(15, 61, 62, 0.04);
+    overflow: visible;
   }
   .sig-line { width: 100%; border-top: 1.5px solid #0f3d3e; padding-top: 2mm; }
   .sig-name { font-size: 10.5pt; font-weight: 800; color: #0f3d3e; text-transform: uppercase; letter-spacing: 0.03em; }
@@ -553,8 +541,19 @@
             <div>
               <div class="cert-footer">
                 <div class="sig-block-center">
-                  <img id="ppdSignatureImg" src="https://lh3.googleusercontent.com/d/175eBfOWb8V5zO_HHSkaZ8YsWpxzd9wka" alt="Tandatangan Pegawai Pendidikan Daerah Bentong" class="sig-img-ppd" onerror="this.style.display='none'; document.getElementById('ppdSignatureFallback').style.display='block';">
-                  <div id="ppdSignatureFallback" class="sig-stamp-fallback" style="display:none;">CETAKAN DIGITAL RASMI • UNIT PENDIDIKAN ISLAM PPD BENTONG</div>
+                  <svg class="sig-svg-ppd" viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tandatangan Pegawai Pendidikan Daerah Bentong">
+                    <g fill="none" stroke="#1e293b" stroke-linecap="round" stroke-linejoin="round">
+                      <!-- Garisan melintang panjang tandatangan -->
+                      <path d="M 16 144 C 95 133, 195 123, 286 117" stroke-width="3.2" />
+                      <!-- Tiang menegak berkembar huruf H -->
+                      <path d="M 212 34 C 194 74, 174 118, 162 156" stroke-width="3.4" />
+                      <path d="M 222 28 C 204 72, 184 118, 166 158" stroke-width="3.6" />
+                      <!-- Lengkungan huruf tengah hingga gelung tinggi sebelah kanan -->
+                      <path d="M 171 96 C 182 90, 194 88, 202 93 C 205 97, 208 99, 213 94 C 217 89, 222 90, 224 96 C 228 103, 244 103, 260 96 C 288 83, 315 58, 317 42 C 318 32, 304 32, 290 48 C 272 70, 256 122, 240 162 C 235 173, 226 175, 217 171" stroke-width="3.4" />
+                      <!-- Titik di atas -->
+                      <circle cx="238" cy="76" r="2.7" fill="#1e293b" stroke="none" />
+                    </g>
+                  </svg>
                   <div class="sig-line">
                     <div class="sig-name">HANIFAH BIN VEERANKUTTY, SMP</div>
                     <div class="sig-role">Pegawai Pendidikan Daerah<br>Pejabat Pendidikan Daerah Bentong<br>28700 Bentong, Pahang Darul Makmur</div>
