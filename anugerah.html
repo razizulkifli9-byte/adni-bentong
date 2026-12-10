@@ -620,6 +620,7 @@ const CSV_SOURCES = [
 ];
 const ADMIN_PWD = "PPDBentong2026";
 
+// Senarai rasmi 56 buah sekolah Daerah Bentong (dikemas kini mengikut pautan kod sekolah rasmi)
 const schoolsData = [
   { code: "CBA0001", name: "SK FELDA LURAH BILUT", jenis: "SK" },
   { code: "CBA0002", name: "SK LEBU", jenis: "SK" },
@@ -631,39 +632,39 @@ const schoolsData = [
   { code: "CBA0008", name: "SK JAMBU RIAS", jenis: "SK" },
   { code: "CBA0009", name: "SK PELANGAI", jenis: "SK" },
   { code: "CBA0010", name: "SK SIMPANG PELANGAI", jenis: "SK" },
-  { code: "CBA0011", name: "SK KAMPUNG SHAFIE", jenis: "SK" },
+  { code: "CBA0011", name: "SK KG SHAFIE", jenis: "SK" },
   { code: "CBA0013", name: "SK JANDA BAIK", jenis: "SK" },
-  { code: "CBA0015", name: "SK FELDA MEMPAGA 1", jenis: "SK" },
-  { code: "CBA0016", name: "SK FELDA KEMASUL", jenis: "SK" },
-  { code: "CBA0017", name: "SK FELDA MEMPAGA 2", jenis: "SK" },
+  { code: "CBA0015", name: "SK (FELDA) MEMPAGA 1", jenis: "SK" },
+  { code: "CBA0016", name: "SK (FELDA) KEMASUL", jenis: "SK" },
+  { code: "CBA0017", name: "SK (FELDA) MEMPAGA 2", jenis: "SK" },
   { code: "CBA0018", name: "SK LENTANG", jenis: "SK" },
   { code: "CBA0019", name: "SK BUKIT PIATU", jenis: "SK" },
-  { code: "CBA0020", name: "SK FELDA CHEMOMOI", jenis: "SK" },
-  { code: "CBA0021", name: "SK FELDA SG KEMAHAL", jenis: "SK" },
+  { code: "CBA0020", name: "SK (FELDA) CHEMOMOI", jenis: "SK" },
+  { code: "CBA0021", name: "SK (FELDA) SG KEMAHAL", jenis: "SK" },
   { code: "CBB0015", name: "SK SULAIMAN", jenis: "SK" },
   { code: "CBB0054", name: "SK SG MARONG", jenis: "SK" },
-  { code: "CBC0023", name: "SJKC KHAI MUN PAGI", jenis: "SJKC" },
-  { code: "CBC0024", name: "SJKC KHAI MUN REPAS", jenis: "SJKC" },
-  { code: "CBC0025", name: "SJKC KHAI MUN CHAMANG", jenis: "SJKC" },
-  { code: "CBC0027", name: "SJKC KETARI", jenis: "SJKC" },
-  { code: "CBC0028", name: "SJKC PERTING", jenis: "SJKC" },
-  { code: "CBC0029", name: "SJKC SUNGAI DUA", jenis: "SJKC" },
-  { code: "CBC0030", name: "SJKC KARAK", jenis: "SJKC" },
-  { code: "CBC0033", name: "SJKC TELEMONG", jenis: "SJKC" },
-  { code: "CBC0034", name: "SJKC MANCHIS", jenis: "SJKC" },
-  { code: "CBC0035", name: "SJKC BUKIT TINGGI", jenis: "SJKC" },
-  { code: "CBC0036", name: "SJKC LURAH BILUT", jenis: "SJKC" },
-  { code: "CBD0038", name: "SJKT BENTONG", jenis: "SJKT" },
-  { code: "CBD0039", name: "SJKT SRI TELEMONG", jenis: "SJKT" },
-  { code: "CBD0040", name: "SJKT LADANG RENJOK", jenis: "SJKT" },
-  { code: "CBD0041", name: "SJKT KARAK", jenis: "SJKT" },
-  { code: "CBD0042", name: "SJKT LURAH BILUT", jenis: "SJKT" },
-  { code: "CBK0026", name: "SJKC SG PENJURING", jenis: "SJKC" },
+  { code: "CBC0023", name: "SJK(C) KHAI MUN PAGI", jenis: "SJKC" },
+  { code: "CBC0024", name: "SJK(C) KHAI MUN REPAS", jenis: "SJKC" },
+  { code: "CBC0025", name: "SJK(C) KHAI MUN CHAMANG", jenis: "SJKC" },
+  { code: "CBC0027", name: "SJK(C) KETARI", jenis: "SJKC" },
+  { code: "CBC0028", name: "SJK(C) PERTING", jenis: "SJKC" },
+  { code: "CBC0029", name: "SJK(C) SUNGAI DUA", jenis: "SJKC" },
+  { code: "CBC0030", name: "SJK(C) KARAK", jenis: "SJKC" },
+  { code: "CBC0033", name: "SJK(C) TELEMONG", jenis: "SJKC" },
+  { code: "CBC0034", name: "SJK(C) MANCHIS", jenis: "SJKC" },
+  { code: "CBC0035", name: "SJK(C) BUKIT TINGGI", jenis: "SJKC" },
+  { code: "CBC0036", name: "SJK(C) LURAH BILUT", jenis: "SJKC" },
+  { code: "CBK0026", name: "SJK(C) SG PENJURING", jenis: "SJKC" },
+  { code: "CBD0038", name: "SJK(T) BENTONG", jenis: "SJKT" },
+  { code: "CBD0039", name: "SJK(T) SRI TELEMONG", jenis: "SJKT" },
+  { code: "CBD0040", name: "SJK(T) LADANG RENJOK", jenis: "SJKT" },
+  { code: "CBD0041", name: "SJK(T) KARAK", jenis: "SJKT" },
+  { code: "CBD0042", name: "SJK(T) LURAH BILUT", jenis: "SJKT" },
   { code: "CEA0014", name: "SMK BENTONG", jenis: "SMK" },
-  { code: "CEA0015", name: "SMK (LKTP) KG SERTIK", jenis: "SMK" },
+  { code: "CEA0015", name: "SMK(LKTP)KG SERTIK", jenis: "SMK" },
   { code: "CEA0053", name: "SMK (FELDA) LURAH BILUT", jenis: "SMK" },
   { code: "CEA0055", name: "SMK SERI PELANGAI", jenis: "SMK" },
-  { code: "CEA0056", name: "SMK SERI BENTONG", jenis: "SMK" },
+  { code: "CEA0056", name: "SEKOLAH INDERA SHAHBANDAR PAHANG (SISP) / SMK SERI BENTONG", jenis: "SMK" },
   { code: "CEA0057", name: "SMK BUKIT TINGGI", jenis: "SMK" },
   { code: "CEA0058", name: "SMK KUALA REPAS", jenis: "SMK" },
   { code: "CEA0059", name: "SMK KARAK SETIA", jenis: "SMK" },
@@ -675,7 +676,7 @@ const schoolsData = [
   { code: "CEB0021", name: "SMK KHAI MUN", jenis: "SMK" },
   { code: "CEE0016", name: "SMK KARAK", jenis: "SMK" },
   { code: "CEE0018", name: "SMK SULAIMAN", jenis: "SMK" },
-  { code: "CHA0002", name: "KV TENGKU AMPUAN AFZAN BENTONG", jenis: "KV" },
+  { code: "CHA0002", name: "KOLEJ VOKASIONAL TENGKU AMPUAN AFZAN", jenis: "KV" },
   { code: "CRA0001", name: "SM AGAMA PERSEKUTUAN BENTONG", jenis: "SBP" }
 ];
 
@@ -760,7 +761,9 @@ async function syncSheetData(manual) {
     applications = dataRows.map((r, idx) => {
       const rawSek = String(r[4] || "").trim().toUpperCase();
       const kodPart = rawSek.split("-")[0].trim();
-      const schObj = schoolsData.find(s => s.code === kodPart) || { code: kodPart || "-", name: rawSek || "-", jenis: "SK" };
+      const namaPart = rawSek.includes("-") ? rawSek.split("-").slice(1).join("-").trim() : "";
+      const schObj = schoolsData.find(s => s.code === kodPart) || { code: kodPart || "-", name: namaPart || rawSek || "-", jenis: "SK" };
+      const displaySchoolName = namaPart || schObj.name;
       const rawIc = String(r[6] || "-").trim().toUpperCase().replace(/[^A-Z0-9-]/g, "");
       return {
         idx: idx + 1,
@@ -769,7 +772,7 @@ async function syncSheetData(manual) {
         peringkat: String(r[2] || "PERINGKAT DAERAH").trim().toUpperCase(),
         jenisSijil: String(r[3] || "").trim().toUpperCase(),
         schoolCode: schObj.code,
-        schoolName: schObj.name,
+        schoolName: displaySchoolName,
         schoolJenis: schObj.jenis,
         recipient: String(r[5] || "").trim().toUpperCase(),
         ic: rawIc || "-",
